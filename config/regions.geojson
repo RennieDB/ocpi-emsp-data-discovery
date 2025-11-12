@@ -1,0 +1,38 @@
+{
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "East Midlands"
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            -1.90,
+                            52.70
+                        ],
+                        [
+                            -0.15,
+                            52.70
+                        ],
+                        [
+                            -0.15,
+                            53.50
+                        ],
+                        [
+                            -1.90,
+                            53.50
+                        ],
+                        [
+                            -1.90,
+                            52.70
+                        ]
+                    ]
+                ]
+            }
+        }
+    ]
+}

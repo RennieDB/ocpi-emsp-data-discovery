@@ -1,0 +1,11 @@
+cpo_id,cpo_name,id,name,address,city,postal_code,country,coordinates_lat,coordinates_lon,last_updated,opening_times,parking_type,owner,charging_when_closed
+GB-CPI,ChargePoint,GBCPIL6520385,G BLOCK UPPER GLYNTAFF1,9 Graig Fach,Pontypridd,CF37 4BB,GBR,51.59613100,-3.32025000,2025-11-10T19:04:32Z,"{""twentyfourseven"": true}",,ChargePoint,True
+GB-CPI,ChargePoint,GBCPIL6496345,VALUE CAR PARKS 627 628,19-31 Grosvenor Rd,Belfast,BT12 4GN,GBR,54.59579000,-5.93740200,2025-11-10T19:59:25Z,"{""twentyfourseven"": true}",,ChargePoint,True
+GB-CPI,ChargePoint,GBCPIL7140915,GOLDINGS WRENCHARGER3,Wrens Cross,Maidstone,ME15,GBR,51.26976600,0.52568000,2025-11-10T19:30:37Z,"{""twentyfourseven"": true}",,ChargePoint,True
+GB-CPI,ChargePoint,GBCPIL6991885,EV OTM MY LAHORE 2,98 Whitebirk Road,Blackburn,BB1 3HY,GBR,53.75403300,-2.44621500,2025-11-10T23:33:32Z,"{""twentyfourseven"": true}",,ChargePoint,True
+GB-CPI,ChargePoint,GBCPIL6493065,CARDEN PARK LEFT SIDE,Carden Park - Cheshire's Country EstateBroxto,Chester,CH3 9DQ,GBR,53.07401300,-2.80763500,2025-11-10T19:02:47Z,"{""twentyfourseven"": true}",,ChargePoint,True
+GB-CPI,ChargePoint,GBCPIL7176205,APEX HOTELS APEX CITY QUAY3,Apex hotel and spa,Dundee,DD1 3JP,GBR,56.46093000,-2.96384900,2025-11-10T19:31:03Z,"{""twentyfourseven"": true}",,ChargePoint,True
+GB-CPI,ChargePoint,GBCPIL7207565,APEX HOTELS GRASSMARKET 01,Grassmarket APEX,Edinburgh,EH1 2HS,GBR,55.94691200,-3.19669100,2025-11-10T19:31:23Z,"{""twentyfourseven"": true}",,ChargePoint,True
+GB-CPI,ChargePoint,GBCPIL7232465,BBF HULL CHARGER 3,Amsterdam Road,Kingston upon Hull,HU7 0XS,GBR,53.77577900,-0.31896900,2025-11-10T19:31:46Z,"{""twentyfourseven"": true}",,ChargePoint,True
+GB-CPI,ChargePoint,GBCPIL7087555,ROSSLYN STATION 1,Rosslyn Crescent,Harrow,HA1 2SA,GBR,51.58911800,-0.33014000,2025-11-10T19:30:00Z,"{""twentyfourseven"": true}",,ChargePoint,True
+GB-CPI,ChargePoint,GBCPIL7237725,EVIELIFE NEW FOREST 01,New forest lodge inn,Landford,SP5 2ED,GBR,50.97897800,-1.63359500,2025-11-10T19:32:03Z,"{""twentyfourseven"": true}",,ChargePoint,True

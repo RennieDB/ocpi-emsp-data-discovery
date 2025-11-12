@@ -1,0 +1,495 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-CPS",
+        "cpo_name": "ChargePlace Scotland",
+        "location_id": "96214",
+        "name": "Centre Street, Glasgow",
+        "address": "101 Centre Street",
+        "city": "Glasgow",
+        "postal_code": "G5 8DU",
+        "country": "GBR",
+        "last_updated": "2025-11-12T00:03:32",
+        "evses_total": 4,
+        "connectors_total": 4,
+        "status_site_bucket": "On Site",
+        "has_tariffs": true,
+        "max_kw": 22,
+        "avg_kw": 22.0,
+        "dominant_level": "AC_22kW",
+        "style_fill": "#1F77B4",
+        "style_stroke": "#FFFFFF",
+        "summary_hr": "4×Type 2 (socket) (up to 22 kW)",
+        "status_bucket_counts": {
+          "On Site": 4,
+          "InOperative": 0,
+          "Planned": 0,
+          "Removed": 0,
+          "Unknown": 0
+        },
+        "by_level": {
+          "DC_50-149": 0,
+          "AC_22kW": 4,
+          "AC_<=7kW": 0,
+          "Unknown": 0
+        },
+        "by_standard": {
+          "IEC_62196_T2": 4,
+          "IEC_62196_T2_COMBO": 0,
+          "CHADEMO": 0
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.261707,
+          55.853724
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-CPS",
+        "cpo_name": "ChargePlace Scotland",
+        "location_id": "422017",
+        "name": "Castleview Park & Ride",
+        "address": "Castleview Park & Ride",
+        "city": "Stirling",
+        "postal_code": "FK9 4TW",
+        "country": "GBR",
+        "last_updated": "2025-11-12T00:04:09",
+        "evses_total": 2,
+        "connectors_total": 2,
+        "status_site_bucket": "On Site",
+        "has_tariffs": true,
+        "max_kw": 7,
+        "avg_kw": 7.0,
+        "dominant_level": "AC_<=7kW",
+        "style_fill": "#2CA02C",
+        "style_stroke": "#FFFFFF",
+        "summary_hr": "2×Type 2 (socket) (up to 7 kW)",
+        "status_bucket_counts": {
+          "On Site": 2,
+          "InOperative": 0,
+          "Planned": 0,
+          "Removed": 0,
+          "Unknown": 0
+        },
+        "by_level": {
+          "DC_50-149": 0,
+          "AC_22kW": 0,
+          "AC_<=7kW": 2,
+          "Unknown": 0
+        },
+        "by_standard": {
+          "IEC_62196_T2": 2,
+          "IEC_62196_T2_COMBO": 0,
+          "CHADEMO": 0
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.967462,
+          56.131199
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-CPS",
+        "cpo_name": "ChargePlace Scotland",
+        "location_id": "426959",
+        "name": "Mar Place",
+        "address": "Mar Place",
+        "city": "Sauchie",
+        "postal_code": "FK10 3EA",
+        "country": "GBR",
+        "last_updated": "2025-11-12T00:04:04",
+        "evses_total": 3,
+        "connectors_total": 3,
+        "status_site_bucket": "On Site",
+        "has_tariffs": true,
+        "max_kw": 50,
+        "avg_kw": 40.666666666666664,
+        "dominant_level": "DC_50-149",
+        "style_fill": "#8A2BE2",
+        "style_stroke": "#FFFFFF",
+        "summary_hr": "1×CHAdeMO (up to 50 kW), 1×Type 2 (socket) (up to 22 kW), 1×CCS (Type 2) (up to 50 kW)",
+        "status_bucket_counts": {
+          "On Site": 3,
+          "InOperative": 0,
+          "Planned": 0,
+          "Removed": 0,
+          "Unknown": 0
+        },
+        "by_level": {
+          "DC_50-149": 2,
+          "AC_22kW": 1,
+          "AC_<=7kW": 0,
+          "Unknown": 0
+        },
+        "by_standard": {
+          "IEC_62196_T2": 1,
+          "IEC_62196_T2_COMBO": 1,
+          "CHADEMO": 1
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.78299,
+          56.12658
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-CPS",
+        "cpo_name": "ChargePlace Scotland",
+        "location_id": "426964",
+        "name": "Garden place, Clackmannanshire",
+        "address": "Garden Place",
+        "city": "Clackmannan",
+        "postal_code": "FK10 4JX",
+        "country": "GBR",
+        "last_updated": "2025-11-12T00:04:10",
+        "evses_total": 2,
+        "connectors_total": 2,
+        "status_site_bucket": "InOperative",
+        "has_tariffs": true,
+        "max_kw": 7,
+        "avg_kw": 7.0,
+        "dominant_level": "AC_<=7kW",
+        "style_fill": "#2CA02C",
+        "style_stroke": "#FFFFFF",
+        "summary_hr": "2×Type 2 (socket) (up to 7 kW)",
+        "status_bucket_counts": {
+          "On Site": 0,
+          "InOperative": 2,
+          "Planned": 0,
+          "Removed": 0,
+          "Unknown": 0
+        },
+        "by_level": {
+          "DC_50-149": 0,
+          "AC_22kW": 0,
+          "AC_<=7kW": 2,
+          "Unknown": 0
+        },
+        "by_standard": {
+          "IEC_62196_T2": 2,
+          "IEC_62196_T2_COMBO": 0,
+          "CHADEMO": 0
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.75129,
+          56.10712
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-CPS",
+        "cpo_name": "ChargePlace Scotland",
+        "location_id": "429362",
+        "name": "School Road, Comrie",
+        "address": "School Road",
+        "city": "Comrie",
+        "postal_code": "PH6 2LZ",
+        "country": "GBR",
+        "last_updated": "2025-11-12T00:03:45",
+        "evses_total": 2,
+        "connectors_total": 2,
+        "status_site_bucket": "On Site",
+        "has_tariffs": true,
+        "max_kw": 22,
+        "avg_kw": 22.0,
+        "dominant_level": "AC_22kW",
+        "style_fill": "#1F77B4",
+        "style_stroke": "#FFFFFF",
+        "summary_hr": "2×Type 2 (socket) (up to 22 kW)",
+        "status_bucket_counts": {
+          "On Site": 2,
+          "InOperative": 0,
+          "Planned": 0,
+          "Removed": 0,
+          "Unknown": 0
+        },
+        "by_level": {
+          "DC_50-149": 0,
+          "AC_22kW": 2,
+          "AC_<=7kW": 0,
+          "Unknown": 0
+        },
+        "by_standard": {
+          "IEC_62196_T2": 2,
+          "IEC_62196_T2_COMBO": 0,
+          "CHADEMO": 0
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.98804,
+          56.37559
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-CPS",
+        "cpo_name": "ChargePlace Scotland",
+        "location_id": "429581",
+        "name": "Shewalton Waste Depot",
+        "address": "Shewalton Waste Depot",
+        "city": "Irvine",
+        "postal_code": "KA11 5DF",
+        "country": "GBR",
+        "last_updated": "2025-03-18T00:02:42",
+        "evses_total": 0,
+        "connectors_total": 0,
+        "status_site_bucket": "Unknown",
+        "has_tariffs": true,
+        "max_kw": 0,
+        "avg_kw": 0.0,
+        "dominant_level": "Unknown",
+        "style_fill": "#7F7F7F",
+        "style_stroke": "#FFFFFF",
+        "summary_hr": null,
+        "status_bucket_counts": {
+          "On Site": 0,
+          "InOperative": 0,
+          "Planned": 0,
+          "Removed": 0,
+          "Unknown": 0
+        },
+        "by_level": {
+          "DC_50-149": 0,
+          "AC_22kW": 0,
+          "AC_<=7kW": 0,
+          "Unknown": 0
+        },
+        "by_standard": {
+          "IEC_62196_T2": 0,
+          "IEC_62196_T2_COMBO": 0,
+          "CHADEMO": 0
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.62813,
+          55.59682
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-CPS",
+        "cpo_name": "ChargePlace Scotland",
+        "location_id": "429709",
+        "name": "Calderglen Country Park",
+        "address": "Strathaven Road",
+        "city": "East Kilbride",
+        "postal_code": "G75 0QZ",
+        "country": "GBR",
+        "last_updated": "2025-11-12T00:03:51",
+        "evses_total": 7,
+        "connectors_total": 7,
+        "status_site_bucket": "On Site",
+        "has_tariffs": true,
+        "max_kw": 50,
+        "avg_kw": 30.0,
+        "dominant_level": "AC_22kW",
+        "style_fill": "#1F77B4",
+        "style_stroke": "#FFFFFF",
+        "summary_hr": "5×Type 2 (socket) (up to 22 kW), 1×CHAdeMO (up to 50 kW), 1×CCS (Type 2) (up to 50 kW)",
+        "status_bucket_counts": {
+          "On Site": 7,
+          "InOperative": 0,
+          "Planned": 0,
+          "Removed": 0,
+          "Unknown": 0
+        },
+        "by_level": {
+          "DC_50-149": 2,
+          "AC_22kW": 5,
+          "AC_<=7kW": 0,
+          "Unknown": 0
+        },
+        "by_standard": {
+          "IEC_62196_T2": 5,
+          "IEC_62196_T2_COMBO": 1,
+          "CHADEMO": 1
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.146671,
+          55.748285
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-CPS",
+        "cpo_name": "ChargePlace Scotland",
+        "location_id": "439491",
+        "name": "King Street, Coatbridge",
+        "address": "King Street",
+        "city": "Coatbridge",
+        "postal_code": "ML5 1JE",
+        "country": "GBR",
+        "last_updated": "2025-11-12T00:03:51",
+        "evses_total": 7,
+        "connectors_total": 7,
+        "status_site_bucket": "On Site",
+        "has_tariffs": true,
+        "max_kw": 50,
+        "avg_kw": 30.0,
+        "dominant_level": "AC_22kW",
+        "style_fill": "#1F77B4",
+        "style_stroke": "#FFFFFF",
+        "summary_hr": "5×Type 2 (socket) (up to 22 kW), 1×CHAdeMO (up to 50 kW), 1×CCS (Type 2) (up to 50 kW)",
+        "status_bucket_counts": {
+          "On Site": 7,
+          "InOperative": 0,
+          "Planned": 0,
+          "Removed": 0,
+          "Unknown": 0
+        },
+        "by_level": {
+          "DC_50-149": 2,
+          "AC_22kW": 5,
+          "AC_<=7kW": 0,
+          "Unknown": 0
+        },
+        "by_standard": {
+          "IEC_62196_T2": 5,
+          "IEC_62196_T2_COMBO": 1,
+          "CHADEMO": 1
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.03989,
+          55.86087
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-CPS",
+        "cpo_name": "ChargePlace Scotland",
+        "location_id": "441263",
+        "name": "Strathaven Park",
+        "address": "Threestanes Road",
+        "city": "Strathaven",
+        "postal_code": "ML10 6EB",
+        "country": "GBR",
+        "last_updated": "2025-11-12T00:02:27",
+        "evses_total": 13,
+        "connectors_total": 13,
+        "status_site_bucket": "On Site",
+        "has_tariffs": true,
+        "max_kw": 51,
+        "avg_kw": 35.38461538461539,
+        "dominant_level": "AC_22kW",
+        "style_fill": "#1F77B4",
+        "style_stroke": "#FFFFFF",
+        "summary_hr": "7×Type 2 (socket) (up to 22 kW), 3×CHAdeMO (up to 51 kW), 3×CCS (Type 2) (up to 51 kW)",
+        "status_bucket_counts": {
+          "On Site": 13,
+          "InOperative": 0,
+          "Planned": 0,
+          "Removed": 0,
+          "Unknown": 0
+        },
+        "by_level": {
+          "DC_50-149": 6,
+          "AC_22kW": 7,
+          "AC_<=7kW": 0,
+          "Unknown": 0
+        },
+        "by_standard": {
+          "IEC_62196_T2": 7,
+          "IEC_62196_T2_COMBO": 3,
+          "CHADEMO": 3
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.07228,
+          55.68197
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-CPS",
+        "cpo_name": "ChargePlace Scotland",
+        "location_id": "441276",
+        "name": "Skye Bridge Toll Office in Kyle",
+        "address": "Toll Office",
+        "city": "Kyle of Lochalsh",
+        "postal_code": "IV40 8BY",
+        "country": "GBR",
+        "last_updated": "2025-11-12T00:03:38",
+        "evses_total": 3,
+        "connectors_total": 3,
+        "status_site_bucket": "On Site",
+        "has_tariffs": true,
+        "max_kw": 50,
+        "avg_kw": 40.666666666666664,
+        "dominant_level": "DC_50-149",
+        "style_fill": "#8A2BE2",
+        "style_stroke": "#FFFFFF",
+        "summary_hr": "1×CHAdeMO (up to 50 kW), 1×Type 2 (socket) (up to 22 kW), 1×CCS (Type 2) (up to 50 kW)",
+        "status_bucket_counts": {
+          "On Site": 3,
+          "InOperative": 0,
+          "Planned": 0,
+          "Removed": 0,
+          "Unknown": 0
+        },
+        "by_level": {
+          "DC_50-149": 2,
+          "AC_22kW": 1,
+          "AC_<=7kW": 0,
+          "Unknown": 0
+        },
+        "by_standard": {
+          "IEC_62196_T2": 1,
+          "IEC_62196_T2_COMBO": 1,
+          "CHADEMO": 1
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.726534,
+          57.281749
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "run_timestamp": "20251112T100641Z",
+  "total_cpos": 1,
+  "successful_cpos": 1,
+  "failed_cpos": 0,
+  "total_sites": 10,
+  "total_evses": 43,
+  "total_connectors": 43,
+  "results": [
+    {
+      "cpo_id": "GB-CPS",
+      "cpo_name": "ChargePlace Scotland",
+      "success": true,
+      "sites": 10,
+      "evses": 43,
+      "connectors": 43,
+      "error": null
+    }
+  ]
+}

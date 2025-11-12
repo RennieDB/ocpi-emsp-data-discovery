@@ -1,0 +1,104 @@
+overrides:
+  # -----------------------------
+# E.ON Drive Solutions UK Limited (UK)
+# -----------------------------  
+GB-EON:
+  operator_name: "E.ON Drive Solutions UK Limited"
+  operator_id: "GB*EON"
+  website: "https://www.eonenergy.com/electric-vehicle-charging.html"
+  ocpi_base: "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations"
+  headers:
+    Authorization: "Token {{SECRET:ECO_MOVEMENT_TOKEN_EON}}"
+    Accept: "application/json"
+  enable_pagination: true
+  pagination_size: 1000
+  notes: "E.ON operates via Virta backend + OCPI hub/proxy internally; Eco‑Movement Data API (OCPI 2.2) with pagination support. https://developers.eco-movement.com/v2.2.1/reference/locations-pcpr-api"
+  # -----------------------------
+  # Applegreen Electric (UK/IE)
+  # -----------------------------
+  GB-APG:
+    operator_name: "Applegreen Electric"
+    website: "https://www.applegreenelectric.com/"
+    operator_id: "GB-APG"
+    ocpi_base: ""      # TODO: OCPI base URL not publicly documented; obtain via CPO or OCPI Register
+    headers: {}        # Keep empty unless CPO requires custom headers
+    notes: "CPO ID from EV Roam. Contact Applegreen or check OCPI Register for their public OCPI Locations endpoint."
+  # -----------------------------
+  # Tesla Supercharger (UK)
+  # -----------------------------
+  # NB: Tesla exposes roaming/OCPI via their Roaming Portal (pilot/invite). You’ll need to onboard to obtain the endpoint.
+  GB-TES:
+    operator_name: "Tesla Supercharger"
+    website: "https://www.tesla.com/"
+    operator_id: "TBD (EV Roam)"     # Resolve the exact CPO ID via EV Roam register/API before first run
+    ocpi_base: ""                    # Will be provided after onboarding via Tesla Roaming Portal
+    headers: {}
+    notes: "Request access via charging-roaming@tesla.com (Tesla Roaming Portal). Once approved, add the OCPI base URL here."
+
+# -----------------------------
+# GRIDSERVE (UK)
+# -----------------------------
+GB-GRD:
+  operator_name: "GRIDSERVE"
+  website: "https://www.gridserve.com/"
+  operator_id: "GB-GRD"
+  ocpi_base: "https://api.gridserve.com/ocpi/v1"
+  # GRIDSERVE 'Open Data' requires a subscription key header.
+  headers:
+    ec-subscription-key: "{{SECRET:GRIDSERVE_SUBSCRIPTION_KEY}}"
+  notes: "Add your subscription key to the secrets file."
+
+# -----------------------------
+# JOLT Charge (UK)
+# -----------------------------
+GB-JLT:
+  operator_name: "Jolt Charge"
+  operator_id: "GB-JLT"
+  website: "https://joltcharge.com/uk/"
+  # Use the PUBLIC API base that already ends with /locations  (no suffix will be added)
+  ocpi_base: "https://api.joltcharge.com/v1/uk/public/locations"
+  headers: {}
+  query_params:
+    apiKey: "{{SECRET:JOLT_API_KEY}}"
+  notes: "Public API with OCPI-like structure; requires apiKey as query param."
+
+# -----------------------------
+# IONITY via Eco-Movement (UK)
+# -----------------------------
+GB-IOY:
+  operator_name: "IONITY"
+  operator_id: "GB-IOY"    # pick a canonical ID for your outputs; EV Roam uses GB*IOY in discovery
+  website: "https://ionity.eu/"
+  ocpi_base: "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations"
+  headers:
+    Authorization: "Token {{SECRET:ECO_MOVEMENT_TOKEN_IONITY}}"
+    Accept: "application/json"
+  enable_pagination: true
+  pagination_size: 1000
+  notes: "Eco‑Movement Data API (OCPI 2.2) with pagination support. https://developers.eco-movement.com/v2.2.1/reference/locations-pcpr-api"
+# -----------------------------
+# ChargePlace Scotland (Open Data)
+#-----------------------------
+GB-CPS:
+  operator_name: "ChargePlace Scotland"
+  operator_id: "GB-CPS"
+  website: "https://chargeplacescotland.org/"
+  ocpi_base: "https://info.smartcharging.uk/public_feed/locations/2463"
+  raw_url: true
+  headers: {}
+  notes: "Open data API; no authorisation required. See https://chargeplacescotland.org/network-performance-2/"
+
+# -----------------------------
+# ChargePoint via Eco-Movement (UK)
+# ----------------------------- 
+GB-CPI:
+  operator_name: "ChargePoint"
+  operator_id: "GB-CPI"    # pick a canonical ID for your outputs; EV Roam uses GB*CPI in discovery
+  website: "https://www.chargepoint.com/"
+  ocpi_base: "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations"
+  headers:
+    Authorization: "Token {{SECRET:ECO_MOVEMENT_TOKEN_CHARGEPOINT}}"
+    Accept: "application/json"
+  enable_pagination: true
+  pagination_size: 1000
+  notes: "Eco‑Movement Data API (OCPI 2.2) with pagination support. https://developers.eco-movement.com/v2.2.1/reference/locations-pcpr-api"

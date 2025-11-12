@@ -1,0 +1,1605 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR004",
+        "name": "BAR004",
+        "address": "780-782 High Rd, London N12 9QR, UK",
+        "city": "London",
+        "postal_code": "N12 9QR",
+        "country": "GBR",
+        "last_updated": "2025-11-12T09:35:53Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1766442,
+          51.6158782
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR002",
+        "name": "BAR002",
+        "address": "1085 HIGH ROAD, London, N20 0PT",
+        "city": "London",
+        "postal_code": "N20 0PT",
+        "country": "GBR",
+        "last_updated": "2025-11-12T09:40:37Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1762343,
+          51.625239
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR015",
+        "name": "BAR015",
+        "address": "913 High Rd, London N12 8QJ, UK",
+        "city": "London",
+        "postal_code": "N12 8QJ",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:14:04Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1767932,
+          51.6195781
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR014",
+        "name": "BAR014",
+        "address": "326 BALLARDS LN N12 0EY",
+        "city": "London",
+        "postal_code": "N12 0EY",
+        "country": "GBR",
+        "last_updated": "2025-11-12T09:58:58Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1780902,
+          51.612017
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR011",
+        "name": "BAR011",
+        "address": "886 High Rd, London N12 8FA, UK",
+        "city": "London",
+        "postal_code": "N12 8FA",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:39:55Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1765222,
+          51.619396
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR001",
+        "name": "BAR001",
+        "address": "74 High St, Edgware HA8 7EJ, UK",
+        "city": "London",
+        "postal_code": "HA8 7EJ",
+        "country": "GBR",
+        "last_updated": "2025-11-12T09:20:53Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2788011,
+          51.610534
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR020",
+        "name": "BAR020",
+        "address": "60-62 THE BROADWAY NW7 3TE",
+        "city": "London",
+        "postal_code": "NW7 3TE",
+        "country": "GBR",
+        "last_updated": "2025-11-12T09:37:17Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2462182,
+          51.6149544
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR024",
+        "name": "BAR024",
+        "address": "117 THE BROADWAY NW7 3TG",
+        "city": "London",
+        "postal_code": "NW7 3TG",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:30:06Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2450589,
+          51.6158557
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR019",
+        "name": "BAR019",
+        "address": "10 HALE LANE NW7 3NX",
+        "city": "London",
+        "postal_code": "NW7 3NX",
+        "country": "GBR",
+        "last_updated": "2025-11-12T01:40:15Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.251035,
+          51.614276
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR073",
+        "name": "BAR073",
+        "address": "14 MONKVILLE PARADE NW11 0AL",
+        "city": "London",
+        "postal_code": "NW11 0AL",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:14:19Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1999263,
+          51.588224
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR033",
+        "name": "BAR033",
+        "address": "BELL LANE 1 NW4 2DT",
+        "city": "London",
+        "postal_code": "NW4 2DT",
+        "country": "GBR",
+        "last_updated": "2025-11-11T03:03:17Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2200241,
+          51.586289
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR128",
+        "name": "BAR128",
+        "address": "BELL LANE 2 NW4 2AD",
+        "city": "London",
+        "postal_code": "NW4 2AD",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:38:38Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2198752,
+          51.58624
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR034",
+        "name": "BAR034",
+        "address": "86 BRENT STREET NW4 2ES",
+        "city": "London",
+        "postal_code": "NW4 2ES",
+        "country": "GBR",
+        "last_updated": "2025-11-12T01:20:49Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2194682,
+          51.585244
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR049",
+        "name": "BAR049",
+        "address": "90 THE BROADWAY NW7 3TB",
+        "city": "London",
+        "postal_code": "NW7 3TB",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:29:22Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2449423,
+          51.6158087
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR035",
+        "name": "BAR035",
+        "address": "15 - 16 RUSSELL PARADE NW11 9NN",
+        "city": "London",
+        "postal_code": "NW11 9NN",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:37:29Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2077328,
+          51.578483
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR069",
+        "name": "BAR069",
+        "address": "40 TEMPLE FORTUNE PARADE NW11 0QS",
+        "city": "London",
+        "postal_code": "NW11 0QS",
+        "country": "GBR",
+        "last_updated": "2025-11-12T07:28:08Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1999074,
+          51.58395
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR070",
+        "name": "BAR070",
+        "address": "1189 FINCHLEY ROAD NW11 0AA",
+        "city": "London",
+        "postal_code": "NW11 0AA",
+        "country": "GBR",
+        "last_updated": "2025-11-12T07:53:13Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1999685,
+          51.584599
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR092",
+        "name": "BAR092",
+        "address": "5-6 ONSLOW PARADE N14 5JN",
+        "city": "London",
+        "postal_code": "N14 5JN",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:17:28Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1430702,
+          51.6325535
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR072",
+        "name": "BAR072",
+        "address": "1285 FINCHLEY ROAD NW11 0AB",
+        "city": "London",
+        "postal_code": "NW11 0AB",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:38:47Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1999477,
+          51.587054
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR071",
+        "name": "BAR071",
+        "address": "4-6 Ashbourne Parade, Finchley Road",
+        "city": "London",
+        "postal_code": "NW11 0AD",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:01:09Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1999705,
+          51.586193
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR077",
+        "name": "BAR077",
+        "address": "314 REGENTS PARK RD N3 2JX",
+        "city": "London",
+        "postal_code": "N3 2JX",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:32:17Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1956569,
+          51.599606
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR075",
+        "name": "BAR075",
+        "address": "212 REGENTS PARK RD N3 3HP",
+        "city": "London",
+        "postal_code": "N3 3HP",
+        "country": "GBR",
+        "last_updated": "2025-11-11T03:03:17Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1982744,
+          51.5962774
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR084",
+        "name": "BAR084",
+        "address": "370-372 CRICKLEWOOD LANE NW2 2QJ",
+        "city": "London",
+        "postal_code": "NW2 2QJ",
+        "country": "GBR",
+        "last_updated": "2025-11-12T09:43:09Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1976229,
+          51.56297
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR085",
+        "name": "BAR085",
+        "address": "730-732 HIGH ROAD N12 9QD",
+        "city": "London",
+        "postal_code": "N12 9QD",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:30:27Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1762169,
+          51.6143015
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR106",
+        "name": "BAR106",
+        "address": "301 - 305 CRICKLEWOOD LANE NW2 2QH",
+        "city": "London",
+        "postal_code": "NW2 2QH",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:00:53Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.197657,
+          51.563073
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR097",
+        "name": "BAR097",
+        "address": "39 - 41 VIVIAN AVENUE NW4 3UX",
+        "city": "London",
+        "postal_code": "NW4 3UX",
+        "country": "GBR",
+        "last_updated": "2025-11-12T09:56:22Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2295483,
+          51.582485
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR028",
+        "name": "BAR028",
+        "address": "38-40 VIVIAN AVE NW4 3XP",
+        "city": "London",
+        "postal_code": "NW4 3XP",
+        "country": "GBR",
+        "last_updated": "2025-11-12T09:52:27Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.229687,
+          51.582592
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR126",
+        "name": "BAR126",
+        "address": "8 Colin Parade, London NW9 6SG, UK",
+        "city": "London",
+        "postal_code": "NW9 6SG",
+        "country": "GBR",
+        "last_updated": "2025-11-12T09:55:30Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2516972,
+          51.588393
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR078",
+        "name": "BAR078",
+        "address": "11 Glengall Rd, Edgware HA8 8TB, UK",
+        "city": "London",
+        "postal_code": "HA8 8TB",
+        "country": "GBR",
+        "last_updated": "2025-11-12T09:37:17Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2694148,
+          51.6263984
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR116",
+        "name": "BAR116",
+        "address": "185 Woodhouse Rd, London N12 9AY, UK",
+        "city": "London",
+        "postal_code": "N12 9AY",
+        "country": "GBR",
+        "last_updated": "2025-11-12T09:47:26Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1606008,
+          51.6122
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR114",
+        "name": "BAR114",
+        "address": "137 Brent St, London NW4 4DJ, UK",
+        "city": "London",
+        "postal_code": "NW4 4DJ",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:34:07Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2215148,
+          51.5884246
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR054",
+        "name": "BAR054",
+        "address": "The Quadrant, 13 Manor Park Cres, Edgware HA8 7LU, UK",
+        "city": "London",
+        "postal_code": "HA8 7LU",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:18:15Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2774477,
+          51.61277
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR120",
+        "name": "BAR120",
+        "address": "180 Cricklewood Ln, London NW2 2DX, UK",
+        "city": "London",
+        "postal_code": "NW2 2DX",
+        "country": "GBR",
+        "last_updated": "2025-11-12T02:42:32Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.207101,
+          51.560614
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR130",
+        "name": "BAR130",
+        "address": "17 Varley Parade, London NW9 6RR, UK",
+        "city": "London",
+        "postal_code": "NW9 6RR",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:39:10Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.250786,
+          51.58699
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR122",
+        "name": "BAR122",
+        "address": "High Rd, London N2 8AD, UK",
+        "city": "London",
+        "postal_code": "N2 8AD",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:34:55Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.16437,
+          51.590462
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR131",
+        "name": "BAR131",
+        "address": "9 Varley Parade, London NW9 6RR, UK",
+        "city": "London",
+        "postal_code": "NW9 6RR",
+        "country": "GBR",
+        "last_updated": "2025-11-12T09:46:08Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.251074,
+          51.587243
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR023",
+        "name": "BAR023",
+        "address": "13 Varley Parade, London NW9 6RR, UK",
+        "city": "London",
+        "postal_code": "NW9 6RR",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:25:07Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2510087,
+          51.587161
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR088",
+        "name": "BAR088",
+        "address": "1392 High Rd, London N20 9BH, UK",
+        "city": "London",
+        "postal_code": "N20 9BH",
+        "country": "GBR",
+        "last_updated": "2025-11-12T09:45:26Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1757435,
+          51.633561
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR003",
+        "name": "BAR003",
+        "address": "42 Glengall Rd, Edgware HA8 8SX, UK",
+        "city": "Edgware",
+        "postal_code": "HA8 8SX",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:25:41Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2692421,
+          51.6262875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR068",
+        "name": "BAR068",
+        "address": "Edgware Rd, London NW9 5AE, UK",
+        "city": "London",
+        "postal_code": "NW9 5AE",
+        "country": "GBR",
+        "last_updated": "2025-11-12T09:57:21Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2612981,
+          51.595584
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR093",
+        "name": "BAR093",
+        "address": "1047 Finchley Rd, London NW11, UK",
+        "city": "London",
+        "postal_code": "NW11 7ES",
+        "country": "GBR",
+        "last_updated": "2025-11-12T09:52:32Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1983748,
+          51.5800374
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR091",
+        "name": "BAR091",
+        "address": "12-13 Western Parade, New Barnet, Barnet EN5 1AD, UK",
+        "city": "Barnet",
+        "postal_code": "EN5 1AD",
+        "country": "GBR",
+        "last_updated": "2025-11-11T18:01:32Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.186488,
+          51.645949
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR025",
+        "name": "BAR025",
+        "address": "18 HAMPDEN SQUARE N14 5JR",
+        "city": "London",
+        "postal_code": "N14 5JR",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:13:25Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1432513,
+          51.632478
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR050",
+        "name": "BAR050",
+        "address": "11 Onslow Parade, London N14 5JN, UK",
+        "city": "London",
+        "postal_code": "N14 5JN",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:19:23Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1425882,
+          51.6324892
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR055",
+        "name": "BAR055",
+        "address": "6 Church Hill Rd, London, Barnet EN4 8TB, UK",
+        "city": "Barnet",
+        "postal_code": "EN4 8TB",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:29:30Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1630078,
+          51.641956
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR095",
+        "name": "BAR095",
+        "address": "79 Russell Ln, London N20 0BA, UK",
+        "city": "London",
+        "postal_code": "N20 0BA",
+        "country": "GBR",
+        "last_updated": "2025-11-11T03:03:17Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1568614,
+          51.6300169
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR113",
+        "name": "BAR113",
+        "address": "Great N Rd, New Barnet, Barnet EN5 1AB, UK",
+        "city": "Barnet",
+        "postal_code": "EN5 1AB",
+        "country": "GBR",
+        "last_updated": "2025-11-12T09:54:21Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1882345,
+          51.646879
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR100",
+        "name": "BAR100",
+        "address": "96 Edgware Wy, Edgware HA8 8JJ, UK",
+        "city": "Edgware",
+        "postal_code": "HA8 8JJ",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:21:11Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2759211,
+          51.621451
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR132",
+        "name": "BAR132",
+        "address": "1430 High Rd, London N20 9BS, UK",
+        "city": "London",
+        "postal_code": "N20 9BS",
+        "country": "GBR",
+        "last_updated": "2025-11-12T09:32:50Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1763841,
+          51.6349433
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR135",
+        "name": "BAR135",
+        "address": "30 High St, Edgware HA8 7EQ, UK",
+        "city": "Edgware",
+        "postal_code": "HA8 7EQ",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:23:06Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2776106,
+          51.6094125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR134",
+        "name": "BAR134",
+        "address": "1322 High Rd, London N20 9HJ, UK",
+        "city": "London",
+        "postal_code": "N20 9HJ",
+        "country": "GBR",
+        "last_updated": "2025-11-12T07:29:09Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1752943,
+          51.6317988
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR136",
+        "name": "BAR136",
+        "address": "80 Ballards Ln, London N3 2DL, UK",
+        "city": "London",
+        "postal_code": "N3 2DL",
+        "country": "GBR",
+        "last_updated": "2025-11-12T03:45:59Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1901132,
+          51.6037281
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR139",
+        "name": "BAR139",
+        "address": "Russell Gardens, London NW11 9NN, UK",
+        "city": "London",
+        "postal_code": "NW11 9NN",
+        "country": "GBR",
+        "last_updated": "2025-11-12T09:27:22Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.207005,
+          51.5777904
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR138",
+        "name": "BAR138",
+        "address": "3 The Broadway, London NW7 3LN, UK",
+        "city": "London",
+        "postal_code": "NW7 3LN",
+        "country": "GBR",
+        "last_updated": "2025-11-12T09:40:24Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2490576,
+          51.614056
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "COVDEMO",
+        "name": "COVDEMO",
+        "address": "Coventry, UK",
+        "city": "Coventry",
+        "postal_code": "CV1 5AB",
+        "country": "GBR",
+        "last_updated": "2025-10-13T14:11:41Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.5089521,
+          52.4128163
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR137",
+        "name": "BAR137",
+        "address": "148 High Rd, London N2 9ED, UK",
+        "city": "London",
+        "postal_code": "N2 9ED",
+        "country": "GBR",
+        "last_updated": "2025-11-12T08:53:49Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1651471,
+          51.5913624
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR090",
+        "name": "BAR090",
+        "address": "627 Watford Wy, London NW7 3JN, UK",
+        "city": "London",
+        "postal_code": "NW7 3JN",
+        "country": "GBR",
+        "last_updated": "2025-11-11T03:03:15Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.253571,
+          51.6209308
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR125",
+        "name": "BAR125",
+        "address": "148 BALLARDS LANE, N3 2PA",
+        "city": "London",
+        "postal_code": "N3 2PA",
+        "country": "GBR",
+        "last_updated": "2025-11-12T09:38:11Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1880607,
+          51.605213
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR133",
+        "name": "BAR133",
+        "address": "72 Greyhound Hill, London NW4 4JB, UK",
+        "city": "London",
+        "postal_code": "NW4 4JB",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:26:59Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2336717,
+          51.5926548
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR142",
+        "name": "BAR142",
+        "address": "Ballards Ln, London N3 1LJ, UK",
+        "city": "London",
+        "postal_code": "N3 1LJ",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:25:44Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1880945,
+          51.6053542
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR140",
+        "name": "BAR140",
+        "address": "7 Edgwarebury Ln, Edgware HA8 8LH, UK",
+        "city": "Edgware",
+        "postal_code": "HA8 8LH",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:29:03Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2761591,
+          51.6157699
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR144",
+        "name": "BAR144",
+        "address": "Ballards Ln, London N3 2PA, UK",
+        "city": "London",
+        "postal_code": "N3 2PA",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:18:26Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1884107,
+          51.6049184
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR147",
+        "name": "BAR147",
+        "address": "830 High Rd, London N12 9RA, UK",
+        "city": "London",
+        "postal_code": "N12 9RA",
+        "country": "GBR",
+        "last_updated": "2025-11-12T10:41:23Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1766952,
+          51.6174627
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-JLT",
+        "cpo_name": "Jolt Charge",
+        "id": "BAR145",
+        "name": "BAR145",
+        "address": "862 High Rd, London N12 9RH, UK",
+        "city": "London",
+        "postal_code": "N12 9RH",
+        "country": "GBR",
+        "last_updated": "2025-11-11T23:59:05Z",
+        "opening_times": null,
+        "parking_type": "ON_STREET",
+        "owner": "Jolt Charge",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1766036,
+          51.6185358
+        ]
+      }
+    }
+  ]
+}

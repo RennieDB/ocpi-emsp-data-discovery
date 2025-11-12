@@ -1,0 +1,11 @@
+cpo_id,cpo_name,id,name,address,city,postal_code,country,coordinates_lat,coordinates_lon,last_updated,opening_times,parking_type,owner,charging_when_closed
+GB-CPS,ChargePlace Scotland,96214,"Centre Street, Glasgow",101 Centre Street,Glasgow,G5 8DU,GBR,55.853724,-4.261707,2025-11-10T00:03:29,,,ChargePlace Scotland,
+GB-CPS,ChargePlace Scotland,422017,Castleview Park & Ride,Castleview Park & Ride,Stirling,FK9 4TW,GBR,56.131199,-3.967462,2025-11-10T00:04:07,,,ChargePlace Scotland,
+GB-CPS,ChargePlace Scotland,426959,Mar Place,Mar Place,Sauchie,FK10 3EA,GBR,56.12658,-3.78299,2025-11-10T00:04:01,,,ChargePlace Scotland,
+GB-CPS,ChargePlace Scotland,426964,"Garden place, Clackmannanshire",Garden Place,Clackmannan,FK10 4JX,GBR,56.10712,-3.75129,2025-11-10T00:04:07,,,ChargePlace Scotland,
+GB-CPS,ChargePlace Scotland,429362,"School Road, Comrie",School Road,Comrie,PH6 2LZ,GBR,56.37559,-3.98804,2025-11-10T00:03:41,,,ChargePlace Scotland,
+GB-CPS,ChargePlace Scotland,429581,Shewalton Waste Depot,Shewalton Waste Depot,Irvine,KA11 5DF,GBR,55.59682,-4.62813,2025-03-18T00:02:42,,,ChargePlace Scotland,
+GB-CPS,ChargePlace Scotland,429709,Calderglen Country Park,Strathaven Road,East Kilbride,G75 0QZ,GBR,55.748285,-4.146671,2025-11-10T00:03:48,,,ChargePlace Scotland,
+GB-CPS,ChargePlace Scotland,439491,"King Street, Coatbridge",King Street,Coatbridge,ML5 1JE,GBR,55.86087,-4.03989,2025-11-10T00:03:47,,,ChargePlace Scotland,
+GB-CPS,ChargePlace Scotland,441263,Strathaven Park,Threestanes Road,Strathaven,ML10 6EB,GBR,55.68197,-4.07228,2025-11-10T00:02:24,,,ChargePlace Scotland,
+GB-CPS,ChargePlace Scotland,441276,Skye Bridge Toll Office in Kyle,Toll Office,Kyle of Lochalsh,IV40 8BY,GBR,57.281749,-5.726534,2025-11-10T00:03:35,,,ChargePlace Scotland,

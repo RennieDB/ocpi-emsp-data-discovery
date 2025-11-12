@@ -1,0 +1,20 @@
+{
+  "run_timestamp": "20251112T131432Z",
+  "total_cpos": 1,
+  "successful_cpos": 1,
+  "failed_cpos": 0,
+  "total_sites": 45,
+  "total_evses": 181,
+  "total_connectors": 181,
+  "results": [
+    {
+      "cpo_id": "GB-EON",
+      "cpo_name": "E.ON Drive Solutions UK Limited",
+      "success": true,
+      "sites": 45,
+      "evses": 181,
+      "connectors": 181,
+      "error": null
+    }
+  ]
+}

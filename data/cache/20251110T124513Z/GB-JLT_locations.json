@@ -1,0 +1,6274 @@
+[
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR004",
+    "address": "780-782 High Rd, London N12 9QR, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N12 9QR",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.6158782,
+      "longitude": -0.1766442
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 144,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 144,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:51:06+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6158782,
+          "longitude": -0.1766442
+        },
+        "physical_reference": "7168",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 143,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 143,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:51:06+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6158782,
+          "longitude": -0.1766442
+        },
+        "physical_reference": "6998",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR002",
+    "address": "1085 HIGH ROAD, London, N20 0PT",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N20 0PT",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.625239,
+      "longitude": -0.1762343
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 215,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 215,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:56:09+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.625239,
+          "longitude": -0.1762343
+        },
+        "physical_reference": "2708",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 214,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 214,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:56:09+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.625239,
+          "longitude": -0.1762343
+        },
+        "physical_reference": "4113",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR015",
+    "address": "913 High Rd, London N12 8QJ, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N12 8QJ",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.6195781,
+      "longitude": -0.1767932
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 152,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 152,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:11:40+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6195781,
+          "longitude": -0.1767932
+        },
+        "physical_reference": "2282",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 151,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 151,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:11:40+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6195781,
+          "longitude": -0.1767932
+        },
+        "physical_reference": "3521",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR014",
+    "address": "326 BALLARDS LN N12 0EY",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N12 0EY",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.612017,
+      "longitude": -0.1780902
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 149,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 149,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:23:24+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.612017,
+          "longitude": -0.1780902
+        },
+        "physical_reference": "2691",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 150,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 150,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:23:24+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.612017,
+          "longitude": -0.1780902
+        },
+        "physical_reference": "1245",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR011",
+    "address": "886 High Rd, London N12 8FA, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N12 8FA",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.619396,
+      "longitude": -0.1765222
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 147,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 147,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:17:00+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.619396,
+          "longitude": -0.1765222
+        },
+        "physical_reference": "9273",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 148,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 148,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:17:00+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.619396,
+          "longitude": -0.1765222
+        },
+        "physical_reference": "4196",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR001",
+    "address": "74 High St, Edgware HA8 7EJ, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "HA8 7EJ",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.610534,
+      "longitude": -0.2788011
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 154,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 154,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:25:37+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.610534,
+          "longitude": -0.2788011
+        },
+        "physical_reference": "1882",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 153,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 153,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:25:37+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.610534,
+          "longitude": -0.2788011
+        },
+        "physical_reference": "4699",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR020",
+    "address": "60-62 THE BROADWAY NW7 3TE",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW7 3TE",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.6149544,
+      "longitude": -0.2462182
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 156,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 156,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:36:26+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6149544,
+          "longitude": -0.2462182
+        },
+        "physical_reference": "9742",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 155,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 155,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:36:26+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6149544,
+          "longitude": -0.2462182
+        },
+        "physical_reference": "1396",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR024",
+    "address": "117 THE BROADWAY NW7 3TG",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW7 3TG",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.6158557,
+      "longitude": -0.2450589
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 157,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 157,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:33:28+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6158557,
+          "longitude": -0.2450589
+        },
+        "physical_reference": "1693",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 158,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 158,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:33:28+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6158557,
+          "longitude": -0.2450589
+        },
+        "physical_reference": "2661",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR019",
+    "address": "10 HALE LANE NW7 3NX",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW7 3NX",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.614276,
+      "longitude": -0.251035
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 248,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 248,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:30:07+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.614276,
+          "longitude": -0.251035
+        },
+        "physical_reference": "7555",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 247,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 247,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:30:07+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.614276,
+          "longitude": -0.251035
+        },
+        "physical_reference": "6609",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR073",
+    "address": "14 MONKVILLE PARADE NW11 0AL",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW11 0AL",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.588224,
+      "longitude": -0.1999263
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 255,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 255,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:26:48+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.588224,
+          "longitude": -0.1999263
+        },
+        "physical_reference": "7096",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 256,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 256,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:26:48+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.588224,
+          "longitude": -0.1999263
+        },
+        "physical_reference": "2388",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR033",
+    "address": "BELL LANE 1 NW4 2DT",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW4 2DT",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.586289,
+      "longitude": -0.2200241
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 258,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 258,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T10:35:28+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.586289,
+          "longitude": -0.2200241
+        },
+        "physical_reference": "8348",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 257,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 257,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T10:35:28+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.586289,
+          "longitude": -0.2200241
+        },
+        "physical_reference": "3784",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR128",
+    "address": "BELL LANE 2 NW4 2AD",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW4 2AD",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.58624,
+      "longitude": -0.2198752
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 260,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 260,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:44:41+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.58624,
+          "longitude": -0.2198752
+        },
+        "physical_reference": "2166",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 259,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 259,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:44:41+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.58624,
+          "longitude": -0.2198752
+        },
+        "physical_reference": "8167",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR034",
+    "address": "86 BRENT STREET NW4 2ES",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW4 2ES",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.585244,
+      "longitude": -0.2194682
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 261,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 261,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:37:16+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.585244,
+          "longitude": -0.2194682
+        },
+        "physical_reference": "5932",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 262,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 262,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:37:16+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.585244,
+          "longitude": -0.2194682
+        },
+        "physical_reference": "7452",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR049",
+    "address": "90 THE BROADWAY NW7 3TB",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW7 3TB",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.6158087,
+      "longitude": -0.2449423
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 264,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 264,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:35:52+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6158087,
+          "longitude": -0.2449423
+        },
+        "physical_reference": "4847",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 263,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 263,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:35:52+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6158087,
+          "longitude": -0.2449423
+        },
+        "physical_reference": "9191",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR035",
+    "address": "15 - 16 RUSSELL PARADE NW11 9NN",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW11 9NN",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.578483,
+      "longitude": -0.2077328
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 273,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 273,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:41:12+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.578483,
+          "longitude": -0.2077328
+        },
+        "physical_reference": "5653",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 272,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 272,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:41:12+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.578483,
+          "longitude": -0.2077328
+        },
+        "physical_reference": "4739",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR069",
+    "address": "40 TEMPLE FORTUNE PARADE NW11 0QS",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW11 0QS",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.58395,
+      "longitude": -0.1999074
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 291,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 291,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:37:02+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.58395,
+          "longitude": -0.1999074
+        },
+        "physical_reference": "8845",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 290,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 290,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:37:02+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.58395,
+          "longitude": -0.1999074
+        },
+        "physical_reference": "2676",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR070",
+    "address": "1189 FINCHLEY ROAD NW11 0AA",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW11 0AA",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.584599,
+      "longitude": -0.1999685
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 292,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 292,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:30:25+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.584599,
+          "longitude": -0.1999685
+        },
+        "physical_reference": "2865",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 293,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 294,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:30:25+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.584599,
+          "longitude": -0.1999685
+        },
+        "physical_reference": "3258",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR092",
+    "address": "5-6 ONSLOW PARADE N14 5JN",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N14 5JN",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.6325535,
+      "longitude": -0.1430702
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 303,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 305,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:39:31+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6325535,
+          "longitude": -0.1430702
+        },
+        "physical_reference": "3643",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 302,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 303,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:39:31+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6325535,
+          "longitude": -0.1430702
+        },
+        "physical_reference": "9270",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR072",
+    "address": "1285 FINCHLEY ROAD NW11 0AB",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW11 0AB",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.587054,
+      "longitude": -0.1999477
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 317,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 319,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T10:53:35+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.587054,
+          "longitude": -0.1999477
+        },
+        "physical_reference": "7354",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 316,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 318,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T10:53:35+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.587054,
+          "longitude": -0.1999477
+        },
+        "physical_reference": "2122",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR071",
+    "address": "4-6 Ashbourne Parade, Finchley Road",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW11 0AD",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.586193,
+      "longitude": -0.1999705
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 318,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 320,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:47:42+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.586193,
+          "longitude": -0.1999705
+        },
+        "physical_reference": "7166",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 319,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 321,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:47:42+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.586193,
+          "longitude": -0.1999705
+        },
+        "physical_reference": "6530",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR077",
+    "address": "314 REGENTS PARK RD N3 2JX",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N3 2JX",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.599606,
+      "longitude": -0.1956569
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 320,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 322,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:23:37+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.599606,
+          "longitude": -0.1956569
+        },
+        "physical_reference": "7633",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 321,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 323,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:23:37+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.599606,
+          "longitude": -0.1956569
+        },
+        "physical_reference": "8499",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR075",
+    "address": "212 REGENTS PARK RD N3 3HP",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N3 3HP",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.5962774,
+      "longitude": -0.1982744
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 322,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 324,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:21:30+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.5962774,
+          "longitude": -0.1982744
+        },
+        "physical_reference": "9328",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 573,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 578,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:21:30+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.5962774,
+          "longitude": -0.1982744
+        },
+        "physical_reference": "2501",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR084",
+    "address": "370-372 CRICKLEWOOD LANE NW2 2QJ",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW2 2QJ",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.56297,
+      "longitude": -0.1976229
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 349,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 351,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:52:30+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.56297,
+          "longitude": -0.1976229
+        },
+        "physical_reference": "8665",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 348,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 350,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:52:30+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.56297,
+          "longitude": -0.1976229
+        },
+        "physical_reference": "4849",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR085",
+    "address": "730-732 HIGH ROAD N12 9QD",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N12 9QD",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.6143015,
+      "longitude": -0.1762169
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 353,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 355,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:50:04+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6143015,
+          "longitude": -0.1762169
+        },
+        "physical_reference": "9637",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 352,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 354,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:50:04+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6143015,
+          "longitude": -0.1762169
+        },
+        "physical_reference": "2097",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR106",
+    "address": "301 - 305 CRICKLEWOOD LANE NW2 2QH",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW2 2QH",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.563073,
+      "longitude": -0.197657
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 363,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 365,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:31:43+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.563073,
+          "longitude": -0.197657
+        },
+        "physical_reference": "9902",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 362,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 364,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:31:43+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.563073,
+          "longitude": -0.197657
+        },
+        "physical_reference": "6049",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR097",
+    "address": "39 - 41 VIVIAN AVENUE NW4 3UX",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW4 3UX",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.582485,
+      "longitude": -0.2295483
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 371,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 373,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:07:41+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.582485,
+          "longitude": -0.2295483
+        },
+        "physical_reference": "3995",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 370,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 372,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:07:41+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.582485,
+          "longitude": -0.2295483
+        },
+        "physical_reference": "9356",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR028",
+    "address": "38-40 VIVIAN AVE NW4 3XP",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW4 3XP",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.582592,
+      "longitude": -0.229687
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 383,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 385,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:56:29+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.582592,
+          "longitude": -0.229687
+        },
+        "physical_reference": "8815",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 382,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 384,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:56:29+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.582592,
+          "longitude": -0.229687
+        },
+        "physical_reference": "6977",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR126",
+    "address": "8 Colin Parade, London NW9 6SG, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW9 6SG",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.588393,
+      "longitude": -0.2516972
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 384,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 386,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T09:04:44+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.588393,
+          "longitude": -0.2516972
+        },
+        "physical_reference": "6895",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 385,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 387,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T09:04:44+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.588393,
+          "longitude": -0.2516972
+        },
+        "physical_reference": "1874",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR078",
+    "address": "11 Glengall Rd, Edgware HA8 8TB, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "HA8 8TB",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.6263984,
+      "longitude": -0.2694148
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 578,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 583,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:02:31+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6263984,
+          "longitude": -0.2694148
+        },
+        "physical_reference": "2622",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 579,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 584,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:02:31+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6263984,
+          "longitude": -0.2694148
+        },
+        "physical_reference": "9114",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR116",
+    "address": "185 Woodhouse Rd, London N12 9AY, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N12 9AY",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.6122,
+      "longitude": -0.1606008
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 394,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 396,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:12:05+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6122,
+          "longitude": -0.1606008
+        },
+        "physical_reference": "6138",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 395,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 397,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:12:05+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6122,
+          "longitude": -0.1606008
+        },
+        "physical_reference": "4746",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR114",
+    "address": "137 Brent St, London NW4 4DJ, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW4 4DJ",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.5884246,
+      "longitude": -0.2215148
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 397,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 399,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-09T12:59:00+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.5884246,
+          "longitude": -0.2215148
+        },
+        "physical_reference": "2638",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 396,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 398,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-09T12:59:00+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.5884246,
+          "longitude": -0.2215148
+        },
+        "physical_reference": "8657",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR054",
+    "address": "The Quadrant, 13 Manor Park Cres, Edgware HA8 7LU, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "HA8 7LU",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.61277,
+      "longitude": -0.2774477
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 399,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 401,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T10:19:37+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.61277,
+          "longitude": -0.2774477
+        },
+        "physical_reference": "1663",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 398,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 400,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T10:19:37+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.61277,
+          "longitude": -0.2774477
+        },
+        "physical_reference": "5588",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR120",
+    "address": "180 Cricklewood Ln, London NW2 2DX, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW2 2DX",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.560614,
+      "longitude": -0.207101
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 402,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 404,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:43:44+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.560614,
+          "longitude": -0.207101
+        },
+        "physical_reference": "5123",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 403,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 405,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:43:44+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.560614,
+          "longitude": -0.207101
+        },
+        "physical_reference": "2848",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR130",
+    "address": "17 Varley Parade, London NW9 6RR, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW9 6RR",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.58699,
+      "longitude": -0.250786
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 409,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 411,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:22:43+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.58699,
+          "longitude": -0.250786
+        },
+        "physical_reference": "8461",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 408,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 410,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:22:43+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.58699,
+          "longitude": -0.250786
+        },
+        "physical_reference": "9068",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR122",
+    "address": "High Rd, London N2 8AD, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N2 8AD",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.590462,
+      "longitude": -0.16437
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 415,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 417,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:36:50+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.590462,
+          "longitude": -0.16437
+        },
+        "physical_reference": "5365",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 414,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 416,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:36:50+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.590462,
+          "longitude": -0.16437
+        },
+        "physical_reference": "8821",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR131",
+    "address": "9 Varley Parade, London NW9 6RR, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW9 6RR",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.587243,
+      "longitude": -0.251074
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 417,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 419,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T10:11:29+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.587243,
+          "longitude": -0.251074
+        },
+        "physical_reference": "5535",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 416,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 418,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T10:11:29+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.587243,
+          "longitude": -0.251074
+        },
+        "physical_reference": "9766",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR023",
+    "address": "13 Varley Parade, London NW9 6RR, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW9 6RR",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.587161,
+      "longitude": -0.2510087
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 425,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 428,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:26:17+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.587161,
+          "longitude": -0.2510087
+        },
+        "physical_reference": "3183",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 424,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 427,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:26:17+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.587161,
+          "longitude": -0.2510087
+        },
+        "physical_reference": "9554",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR088",
+    "address": "1392 High Rd, London N20 9BH, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N20 9BH",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.633561,
+      "longitude": -0.1757435
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 427,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 430,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:23:23+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.633561,
+          "longitude": -0.1757435
+        },
+        "physical_reference": "9088",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 426,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 429,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:23:23+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.633561,
+          "longitude": -0.1757435
+        },
+        "physical_reference": "7670",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR003",
+    "address": "42 Glengall Rd, Edgware HA8 8SX, UK",
+    "city": "Edgware",
+    "country": "GBR",
+    "postal_code": "HA8 8SX",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.6262875,
+      "longitude": -0.2692421
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 461,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 464,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:52:57+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6262875,
+          "longitude": -0.2692421
+        },
+        "physical_reference": "6594",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 460,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 463,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:52:57+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6262875,
+          "longitude": -0.2692421
+        },
+        "physical_reference": "6534",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR068",
+    "address": "Edgware Rd, London NW9 5AE, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW9 5AE",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.595584,
+      "longitude": -0.2612981
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 474,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 478,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:23:34+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.595584,
+          "longitude": -0.2612981
+        },
+        "physical_reference": "8854",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 475,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 479,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:23:34+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.595584,
+          "longitude": -0.2612981
+        },
+        "physical_reference": "2500",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR093",
+    "address": "1047 Finchley Rd, London NW11, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW11 7ES",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.5800374,
+      "longitude": -0.1983748
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 482,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 486,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:35:00+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.5800374,
+          "longitude": -0.1983748
+        },
+        "physical_reference": "7932",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 483,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 487,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:35:00+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.5800374,
+          "longitude": -0.1983748
+        },
+        "physical_reference": "1091",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR091",
+    "address": "12-13 Western Parade, New Barnet, Barnet EN5 1AD, UK",
+    "city": "Barnet",
+    "country": "GBR",
+    "postal_code": "EN5 1AD",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.645949,
+      "longitude": -0.186488
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 484,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 488,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-10-29T08:25:44+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.645949,
+          "longitude": -0.186488
+        },
+        "physical_reference": "3534",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 485,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 489,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-10-29T08:25:44+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.645949,
+          "longitude": -0.186488
+        },
+        "physical_reference": "8700",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR025",
+    "address": "18 HAMPDEN SQUARE N14 5JR",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N14 5JR",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.632478,
+      "longitude": -0.1432513
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 487,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 491,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:25:13+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.632478,
+          "longitude": -0.1432513
+        },
+        "physical_reference": "6830",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 486,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 490,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:25:13+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.632478,
+          "longitude": -0.1432513
+        },
+        "physical_reference": "3462",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR050",
+    "address": "11 Onslow Parade, London N14 5JN, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N14 5JN",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.6324892,
+      "longitude": -0.1425882
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 488,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 492,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:31:15+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6324892,
+          "longitude": -0.1425882
+        },
+        "physical_reference": "3952",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 489,
+        "status": "preparing",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 493,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:31:15+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6324892,
+          "longitude": -0.1425882
+        },
+        "physical_reference": "5985",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR055",
+    "address": "6 Church Hill Rd, London, Barnet EN4 8TB, UK",
+    "city": "Barnet",
+    "country": "GBR",
+    "postal_code": "EN4 8TB",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.641956,
+      "longitude": -0.1630078
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 495,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 499,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:41:28+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.641956,
+          "longitude": -0.1630078
+        },
+        "physical_reference": "5684",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 494,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 498,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:41:28+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.641956,
+          "longitude": -0.1630078
+        },
+        "physical_reference": "3816",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR095",
+    "address": "79 Russell Ln, London N20 0BA, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N20 0BA",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.6300169,
+      "longitude": -0.1568614
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 497,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 501,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:57:18+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6300169,
+          "longitude": -0.1568614
+        },
+        "physical_reference": "1737",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 496,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 500,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:57:18+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6300169,
+          "longitude": -0.1568614
+        },
+        "physical_reference": "3838",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR113",
+    "address": "Great N Rd, New Barnet, Barnet EN5 1AB, UK",
+    "city": "Barnet",
+    "country": "GBR",
+    "postal_code": "EN5 1AB",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.646879,
+      "longitude": -0.1882345
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 505,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 509,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:29:20+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.646879,
+          "longitude": -0.1882345
+        },
+        "physical_reference": "1741",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 504,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 508,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:29:20+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.646879,
+          "longitude": -0.1882345
+        },
+        "physical_reference": "2709",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR100",
+    "address": "96 Edgware Wy, Edgware HA8 8JJ, UK",
+    "city": "Edgware",
+    "country": "GBR",
+    "postal_code": "HA8 8JJ",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.621451,
+      "longitude": -0.2759211
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 507,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 511,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:15:23+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.621451,
+          "longitude": -0.2759211
+        },
+        "physical_reference": "4224",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 506,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 510,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:15:23+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.621451,
+          "longitude": -0.2759211
+        },
+        "physical_reference": "1210",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR132",
+    "address": "1430 High Rd, London N20 9BS, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N20 9BS",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.6349433,
+      "longitude": -0.1763841
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 509,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 513,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:39:44+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6349433,
+          "longitude": -0.1763841
+        },
+        "physical_reference": "6752",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 508,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 512,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:39:44+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6349433,
+          "longitude": -0.1763841
+        },
+        "physical_reference": "5520",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR135",
+    "address": "30 High St, Edgware HA8 7EQ, UK",
+    "city": "Edgware",
+    "country": "GBR",
+    "postal_code": "HA8 7EQ",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.6094125,
+      "longitude": -0.2776106
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 510,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 514,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:34:05+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6094125,
+          "longitude": -0.2776106
+        },
+        "physical_reference": "7988",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 511,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 515,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:34:05+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6094125,
+          "longitude": -0.2776106
+        },
+        "physical_reference": "2895",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR134",
+    "address": "1322 High Rd, London N20 9HJ, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N20 9HJ",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.6317988,
+      "longitude": -0.1752943
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 513,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 517,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:17:28+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6317988,
+          "longitude": -0.1752943
+        },
+        "physical_reference": "8764",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 512,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 516,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:17:28+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6317988,
+          "longitude": -0.1752943
+        },
+        "physical_reference": "4086",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR136",
+    "address": "80 Ballards Ln, London N3 2DL, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N3 2DL",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.6037281,
+      "longitude": -0.1901132
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 522,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 526,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T10:37:15+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6037281,
+          "longitude": -0.1901132
+        },
+        "physical_reference": "5612",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 523,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 527,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T10:37:15+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6037281,
+          "longitude": -0.1901132
+        },
+        "physical_reference": "2017",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR139",
+    "address": "Russell Gardens, London NW11 9NN, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW11 9NN",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.5777904,
+      "longitude": -0.207005
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 525,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 529,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:10:31+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.5777904,
+          "longitude": -0.207005
+        },
+        "physical_reference": "4324",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 524,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 528,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:10:31+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.5777904,
+          "longitude": -0.207005
+        },
+        "physical_reference": "4889",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR138",
+    "address": "3 The Broadway, London NW7 3LN, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW7 3LN",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.614056,
+      "longitude": -0.2490576
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 527,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 531,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:27:49+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.614056,
+          "longitude": -0.2490576
+        },
+        "physical_reference": "5457",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 526,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 530,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:27:49+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.614056,
+          "longitude": -0.2490576
+        },
+        "physical_reference": "7876",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "COVDEMO",
+    "address": "Coventry, UK",
+    "city": "Coventry",
+    "country": "GBR",
+    "postal_code": "CV1 5AB",
+    "state": "England",
+    "coordinates": {
+      "latitude": 52.4128163,
+      "longitude": -1.5089521
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 530,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 534,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-10-13T14:11:41+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 52.4128163,
+          "longitude": -1.5089521
+        },
+        "physical_reference": "3405",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 531,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 535,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-10-13T14:11:41+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 52.4128163,
+          "longitude": -1.5089521
+        },
+        "physical_reference": "4637",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR137",
+    "address": "148 High Rd, London N2 9ED, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N2 9ED",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.5913624,
+      "longitude": -0.1651471
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 571,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 576,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T10:52:13+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.5913624,
+          "longitude": -0.1651471
+        },
+        "physical_reference": "8196",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 572,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 577,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T10:52:13+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.5913624,
+          "longitude": -0.1651471
+        },
+        "physical_reference": "4266",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR090",
+    "address": "627 Watford Wy, London NW7 3JN, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW7 3JN",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.6209308,
+      "longitude": -0.253571
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 570,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 575,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:27:31+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6209308,
+          "longitude": -0.253571
+        },
+        "physical_reference": "5910",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 569,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 574,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:27:31+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6209308,
+          "longitude": -0.253571
+        },
+        "physical_reference": "4238",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR125",
+    "address": "148 BALLARDS LANE, N3 2PA",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N3 2PA",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.605213,
+      "longitude": -0.1880607
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 583,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 588,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:14:56+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.605213,
+          "longitude": -0.1880607
+        },
+        "physical_reference": "5817",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 582,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 587,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T12:14:56+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.605213,
+          "longitude": -0.1880607
+        },
+        "physical_reference": "5151",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR133",
+    "address": "72 Greyhound Hill, London NW4 4JB, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "NW4 4JB",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.5926548,
+      "longitude": -0.2336717
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 611,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 616,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T10:05:37+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.5926548,
+          "longitude": -0.2336717
+        },
+        "physical_reference": "2183",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 610,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 615,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T10:05:37+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.5926548,
+          "longitude": -0.2336717
+        },
+        "physical_reference": "9614",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR142",
+    "address": "Ballards Ln, London N3 1LJ, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N3 1LJ",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.6053542,
+      "longitude": -0.1880945
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 613,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 618,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:30:13+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6053542,
+          "longitude": -0.1880945
+        },
+        "physical_reference": "6501",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 612,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 617,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:30:13+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6053542,
+          "longitude": -0.1880945
+        },
+        "physical_reference": "1354",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR140",
+    "address": "7 Edgwarebury Ln, Edgware HA8 8LH, UK",
+    "city": "Edgware",
+    "country": "GBR",
+    "postal_code": "HA8 8LH",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.6157699,
+      "longitude": -0.2761591
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 615,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 620,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:47:02+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6157699,
+          "longitude": -0.2761591
+        },
+        "physical_reference": "5907",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 614,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 619,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:47:02+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6157699,
+          "longitude": -0.2761591
+        },
+        "physical_reference": "9202",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR144",
+    "address": "Ballards Ln, London N3 2PA, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N3 2PA",
+    "state": null,
+    "coordinates": {
+      "latitude": 51.6049184,
+      "longitude": -0.1884107
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 626,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 631,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:06:12+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6049184,
+          "longitude": -0.1884107
+        },
+        "physical_reference": "4030",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 625,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 630,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:06:12+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6049184,
+          "longitude": -0.1884107
+        },
+        "physical_reference": "3238",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR147",
+    "address": "830 High Rd, London N12 9RA, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N12 9RA",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.6174627,
+      "longitude": -0.1766952
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 6697,
+        "status": "charging",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 6647,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:47:51+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6174627,
+          "longitude": -0.1766952
+        },
+        "physical_reference": "3297",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 6696,
+        "status": "inoperative",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 6646,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-10T11:47:51+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6174627,
+          "longitude": -0.1766952
+        },
+        "physical_reference": "9208",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  },
+  {
+    "country_code": "GB",
+    "party_id": "JLT",
+    "name": "BAR145",
+    "address": "862 High Rd, London N12 9RH, UK",
+    "city": "London",
+    "country": "GBR",
+    "postal_code": "N12 9RH",
+    "state": "England",
+    "coordinates": {
+      "latitude": 51.6185358,
+      "longitude": -0.1766036
+    },
+    "parking_type": "ON_STREET",
+    "evses": [
+      {
+        "uid": null,
+        "evse_id": 6863,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 6814,
+            "standard": "CCS2",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-05T17:31:19+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6185358,
+          "longitude": -0.1766036
+        },
+        "physical_reference": "5269",
+        "parking_restrictions": null
+      },
+      {
+        "uid": null,
+        "evse_id": 6864,
+        "status": "available",
+        "status_schedule": {},
+        "capabilities": [
+          "CHARGING_PROFILE_CAPABLE",
+          "CHARGING_PREFERENCES_CAPABLE",
+          "CONTACTLESS_CARD_SUPPORT",
+          "CREDIT_CARD_PAYABLE",
+          "DEBIT_CARD_PAYABLE",
+          "REMOTE_START_STOP_CAPABLE",
+          "RESERVABLE"
+        ],
+        "connectors": [
+          {
+            "id": 6815,
+            "standard": "CHADEMO",
+            "format": "CABLE",
+            "power_type": "DC",
+            "max_voltage": 400,
+            "max_amperage": null,
+            "max_electric_power": 25000,
+            "tariff_ids": [
+              "4",
+              "5",
+              "13",
+              "14"
+            ],
+            "terms_and_conditions": "https://joltcharge.com/uk/terms/",
+            "last_updated": "2025-11-05T17:31:19+00:00"
+          }
+        ],
+        "coordinates": {
+          "latitude": 51.6185358,
+          "longitude": -0.1766036
+        },
+        "physical_reference": "3840",
+        "parking_restrictions": null
+      }
+    ],
+    "time_zone": "Europe/London"
+  }
+]

@@ -1,0 +1,255 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-CPS",
+        "cpo_name": "ChargePlace Scotland",
+        "id": "96214",
+        "name": "Centre Street, Glasgow",
+        "address": "101 Centre Street",
+        "city": "Glasgow",
+        "postal_code": "G5 8DU",
+        "country": "GBR",
+        "last_updated": "2025-11-12T00:03:32",
+        "opening_times": null,
+        "parking_type": null,
+        "owner": "ChargePlace Scotland",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.261707,
+          55.853724
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-CPS",
+        "cpo_name": "ChargePlace Scotland",
+        "id": "422017",
+        "name": "Castleview Park & Ride",
+        "address": "Castleview Park & Ride",
+        "city": "Stirling",
+        "postal_code": "FK9 4TW",
+        "country": "GBR",
+        "last_updated": "2025-11-12T00:04:09",
+        "opening_times": null,
+        "parking_type": null,
+        "owner": "ChargePlace Scotland",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.967462,
+          56.131199
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-CPS",
+        "cpo_name": "ChargePlace Scotland",
+        "id": "426959",
+        "name": "Mar Place",
+        "address": "Mar Place",
+        "city": "Sauchie",
+        "postal_code": "FK10 3EA",
+        "country": "GBR",
+        "last_updated": "2025-11-12T00:04:04",
+        "opening_times": null,
+        "parking_type": null,
+        "owner": "ChargePlace Scotland",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.78299,
+          56.12658
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-CPS",
+        "cpo_name": "ChargePlace Scotland",
+        "id": "426964",
+        "name": "Garden place, Clackmannanshire",
+        "address": "Garden Place",
+        "city": "Clackmannan",
+        "postal_code": "FK10 4JX",
+        "country": "GBR",
+        "last_updated": "2025-11-12T00:04:10",
+        "opening_times": null,
+        "parking_type": null,
+        "owner": "ChargePlace Scotland",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.75129,
+          56.10712
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-CPS",
+        "cpo_name": "ChargePlace Scotland",
+        "id": "429362",
+        "name": "School Road, Comrie",
+        "address": "School Road",
+        "city": "Comrie",
+        "postal_code": "PH6 2LZ",
+        "country": "GBR",
+        "last_updated": "2025-11-12T00:03:45",
+        "opening_times": null,
+        "parking_type": null,
+        "owner": "ChargePlace Scotland",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.98804,
+          56.37559
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-CPS",
+        "cpo_name": "ChargePlace Scotland",
+        "id": "429581",
+        "name": "Shewalton Waste Depot",
+        "address": "Shewalton Waste Depot",
+        "city": "Irvine",
+        "postal_code": "KA11 5DF",
+        "country": "GBR",
+        "last_updated": "2025-03-18T00:02:42",
+        "opening_times": null,
+        "parking_type": null,
+        "owner": "ChargePlace Scotland",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.62813,
+          55.59682
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-CPS",
+        "cpo_name": "ChargePlace Scotland",
+        "id": "429709",
+        "name": "Calderglen Country Park",
+        "address": "Strathaven Road",
+        "city": "East Kilbride",
+        "postal_code": "G75 0QZ",
+        "country": "GBR",
+        "last_updated": "2025-11-12T00:03:51",
+        "opening_times": null,
+        "parking_type": null,
+        "owner": "ChargePlace Scotland",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.146671,
+          55.748285
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-CPS",
+        "cpo_name": "ChargePlace Scotland",
+        "id": "439491",
+        "name": "King Street, Coatbridge",
+        "address": "King Street",
+        "city": "Coatbridge",
+        "postal_code": "ML5 1JE",
+        "country": "GBR",
+        "last_updated": "2025-11-12T00:03:51",
+        "opening_times": null,
+        "parking_type": null,
+        "owner": "ChargePlace Scotland",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.03989,
+          55.86087
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-CPS",
+        "cpo_name": "ChargePlace Scotland",
+        "id": "441263",
+        "name": "Strathaven Park",
+        "address": "Threestanes Road",
+        "city": "Strathaven",
+        "postal_code": "ML10 6EB",
+        "country": "GBR",
+        "last_updated": "2025-11-12T00:02:27",
+        "opening_times": null,
+        "parking_type": null,
+        "owner": "ChargePlace Scotland",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.07228,
+          55.68197
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cpo_id": "GB-CPS",
+        "cpo_name": "ChargePlace Scotland",
+        "id": "441276",
+        "name": "Skye Bridge Toll Office in Kyle",
+        "address": "Toll Office",
+        "city": "Kyle of Lochalsh",
+        "postal_code": "IV40 8BY",
+        "country": "GBR",
+        "last_updated": "2025-11-12T00:03:38",
+        "opening_times": null,
+        "parking_type": null,
+        "owner": "ChargePlace Scotland",
+        "charging_when_closed": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.726534,
+          57.281749
+        ]
+      }
+    }
+  ]
+}
