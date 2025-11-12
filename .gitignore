@@ -136,6 +136,12 @@ ENV/
 env.bak/
 venv.bak/
 
+# Project-specific files and directories
+config/secrets.yml
+data/
+logs/
+patches/
+
 # Spyder project settings
 .spyderproject
 .spyproject

@@ -1,2 +1,0 @@
-operator_name,operatorId,website,serviceProviderId,operatorIdIE,serviceProviderIdIE,ocpi_base,source,headers,query_params,raw_url
-ChargePlace Scotland,GB-CPS,https://chargeplacescotland.org/,,,,https://info.smartcharging.uk/public_feed/locations/2463,override_only,{},,True
