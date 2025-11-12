@@ -141,6 +141,7 @@ config/secrets.yml
 data/
 logs/
 patches/
+qgis_data/
 
 # Spyder project settings
 .spyderproject

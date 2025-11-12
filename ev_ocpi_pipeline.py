@@ -61,14 +61,23 @@ HUMAN_STANDARD = {
 }
 
 # --- Colour palette for dominant power level (QGIS/Folium/Leaflet) ---
-# 6-bucket scheme: DC_350+, DC_150-349, DC_50-149, AC_22kW, AC_<=7kW, Unknown
+# 7-bucket scheme: DC_350+, DC_150-349, DC_45-150, DC_<45, AC_22kW, AC_<=7kW, Unknown
 COLOR_BY_LEVEL = {
     "DC_350+":   "#FF4500",  # vivid orange-red (ultra-rapid 350kW+)
     "DC_150-349":"#FF7F00",  # orange        (rapid 150–349)
-    "DC_50-149": "#8A2BE2",  # purple        (rapid 50–149)
+    "DC_45-150": "#8E23F1",  # purple        (rapid 45–150 (<150 actually))
+    "DC_<45":    "#9d7fd3",  # new bucket    (sub-rapid <45 kW DC)
     "AC_22kW":   "#1F77B4",  # blue          (fast 11/22 grouped here)
     "AC_<=7kW":  "#2CA02C",  # green         (destination/slow)
     "Unknown":   "#7F7F7F"   # grey
+}
+# Stroke colour mapping by site status
+STROKE_BY_STATUS = {
+    "On Site": "#00AA00",      # green
+    "InOperative": "#FF0000",  # red
+    "Planned": "#FFBF00",      # amber
+    "Removed": "#808080",      # grey
+    "Unknown": "#000000"       # black
 }
 
 # --- OCPI → OCM connector current & level helpers ---
@@ -119,6 +128,9 @@ def setup_logging(verbosity: int) -> Path:
             logging.FileHandler(log_path, encoding="utf-8")
         ],
     )
+    # Always log to console for critical info
+    print(f"=== OCPI Pipeline Run Started: {RUN_TS} ===")
+    print(f"Log file: {log_path}")
     return log_path
 
 logger = logging.getLogger("pipeline")
@@ -591,19 +603,18 @@ def _to_kw(row):
     return None
 
 def _level_bucket(row):
-    """6 buckets: DC_350+, DC_150-349, DC_50-149, AC_22kW, AC_<=7kW, Unknown."""
+    """7 buckets: DC_350+, DC_150-349, DC_45-150, DC_<45, AC_22kW, AC_<=7kW, Unknown."""
     kw = row.get("kw") or 0.0
     ptype = (row.get("power_type") or "").upper()
     if ptype == "DC":
-        # snap near 50 kW for consistent binning
-        if 45 <= kw < 50:
-            kw = 50.0
         if kw >= 350:
             return "DC_350+"
         if kw >= 150:
             return "DC_150-349"
-        if kw >= 50:
-            return "DC_50-149"
+        if kw >= 45:
+            return "DC_45-150"
+        if kw > 0:
+            return "DC_<45"
         return "Unknown"
     else:
         # AC: snap around 22 kW (feeds vary 20–24)
@@ -800,8 +811,18 @@ def export_outputs(sites_df, evses_df, conns_df, run_label: str):
         enriched["status_site_bucket"] = enriched.apply(_site_status_bucket, axis=1)
         enriched["dominant_level"] = enriched["id"].apply(_dom)
         enriched["style_fill"] = enriched["dominant_level"].map(COLOR_BY_LEVEL)
-        enriched["style_stroke"] = "#FFFFFF"
+        enriched["style_stroke"] = enriched["status_site_bucket"].map(STROKE_BY_STATUS).fillna("Black")
         enriched["summary_hr"] = enriched["id"].apply(lambda sid: _summary_hr(sid, conns_df))
+
+        # --- FLATTEN power buckets for QGIS legend/filter friendliness ---
+        FOR_BUCKETS = ["DC_350+", "DC_150-349", "DC_45-150", "DC_<45", "AC_22kW", "AC_<=7kW", "Unknown"]
+        for b in FOR_BUCKETS:
+            if b not in enriched.columns:
+                enriched[b] = 0  # ensure column exists even if pivot had no rows
+
+        # (Optional) Short alias for power bucket
+        if "power_bucket" not in enriched.columns:
+            enriched["power_bucket"] = enriched["dominant_level"]
 
         # Build enriched GeoJSON
         features = []
@@ -831,6 +852,11 @@ def export_outputs(sites_df, evses_df, conns_df, run_label: str):
                 "by_level": {k: safe_int(r.get(k)) for k in COLOR_BY_LEVEL.keys() if k in enriched.columns},
                 "by_standard": {k: safe_int(r.get(k)) for k in HUMAN_STANDARD.keys() if k in enriched.columns}
             }
+            # Add flat power-bucket counts as top-level attributes
+            for b in ["DC_350+", "DC_150-349", "DC_45-150", "DC_<45", "AC_22kW", "AC_<=7kW", "Unknown"]:
+                props[b] = safe_int(r.get(b))
+            # Optional alias
+            props["power_bucket"] = r.get("power_bucket")
             features.append({
                 "type": "Feature",
                 "properties": props,
@@ -921,6 +947,8 @@ def process_single_cpo(cpo_row: dict, args, region_poly=None, secrets: Optional[
             logger.warning(f"[{cpo_id}] Skipping - OCPI base unknown.")
             return result
         
+        # Always log CPO processing start
+        print(f"→ Processing CPO: {cpo_id} ({cpo_name})")
         logger.info(f"[{cpo_id}] Processing operator: {cpo_name}")
         
         # Build request parameters with authentication
@@ -988,10 +1016,12 @@ def process_single_cpo(cpo_row: dict, args, region_poly=None, secrets: Optional[
 
         # Fetch or load from cache
         if use_cache:
+            print(f"  Using cache{cache_age_info}")
             logger.info(f"[{cpo_id}] Using cached data from {cache_path}{cache_age_info}")
             with open(cache_path, "r", encoding="utf-8") as f:
                 locs = json.load(f)
         else:
+            print(f"  Fetching from API...")
             logger.info(f"[{cpo_id}] Fetching from {ocpi_base}")
             
             # Build extra params for delta mode
@@ -1047,6 +1077,8 @@ def process_single_cpo(cpo_row: dict, args, region_poly=None, secrets: Optional[
             "connectors": len(conns_df)
         })
         
+        # Always log completion
+        print(f"✓ Completed {cpo_id}: {len(sites_df)} sites, {len(evses_df)} EVSEs, {len(conns_df)} connectors")
         logger.info(f"[{cpo_id}] Done. Sites: {len(sites_df)} EVSEs: {len(evses_df)} Connectors: {len(conns_df)}")
         
         # Store data for potential aggregation
@@ -1143,8 +1175,18 @@ def export_cpo_outputs(sites_df, evses_df, conns_df, cpo_id: str, run_label: str
             enriched["status_site_bucket"] = enriched.apply(_site_status_bucket, axis=1)
             enriched["dominant_level"] = enriched["id"].apply(_dom)
             enriched["style_fill"] = enriched["dominant_level"].map(COLOR_BY_LEVEL)
-            enriched["style_stroke"] = "#FFFFFF"
+            enriched["style_stroke"] = enriched["status_site_bucket"].map(STROKE_BY_STATUS).fillna("Black")
             enriched["summary_hr"] = enriched["id"].apply(lambda sid: _summary_hr(sid, conns_enriched))
+
+            # --- FLATTEN power buckets for QGIS legend/filter friendliness ---
+            FOR_BUCKETS = ["DC_350+", "DC_150-349", "DC_45-150", "DC_<45", "AC_22kW", "AC_<=7kW", "Unknown"]
+            for b in FOR_BUCKETS:
+                if b not in enriched.columns:
+                    enriched[b] = 0
+
+            # (Optional) Short alias for power bucket
+            if "power_bucket" not in enriched.columns:
+                enriched["power_bucket"] = enriched["dominant_level"]
 
             # Build enriched GeoJSON with CPO identification
             features = []
@@ -1168,10 +1210,16 @@ def export_cpo_outputs(sites_df, evses_df, conns_df, cpo_id: str, run_label: str
                     "dominant_level": r.get("dominant_level"),
                     "style_fill": r.get("style_fill"),
                     "style_stroke": r.get("style_stroke"),
-                    "summary_hr": r.get("summary_hr"),                    "status_bucket_counts": {k: safe_int(r.get(k)) for k in ("On Site", "InOperative", "Planned", "Removed", "Unknown")},
+                    "summary_hr": r.get("summary_hr"),
+                    "status_bucket_counts": {k: safe_int(r.get(k)) for k in ("On Site", "InOperative", "Planned", "Removed", "Unknown")},
                     "by_level": {k: safe_int(r.get(k)) for k in COLOR_BY_LEVEL.keys() if k in enriched.columns},
                     "by_standard": {k: safe_int(r.get(k)) for k in HUMAN_STANDARD.keys() if k in enriched.columns}
                 }
+                # Add flat power-bucket counts as top-level attributes
+                for b in ["DC_350+", "DC_150-349", "DC_45-150", "DC_<45", "AC_22kW", "AC_<=7kW", "Unknown"]:
+                    props[b] = safe_int(r.get(b))
+                # Optional alias
+                props["power_bucket"] = r.get("power_bucket")
                 features.append({
                     "type": "Feature",
                     "properties": props,
@@ -1212,10 +1260,12 @@ def main():
     logger.info(f"Loaded {len(secrets)} secret entries")
 
     # Load EV Roam + overrides
+    print("Loading CPO directory from EV Roam...")
     items = fetch_evroam_register()
     ops_df = filter_evroam_uk_operators(items)
     overrides = load_yaml(CONFIG_DIR / "cpo_overrides.yml")
     source_df = build_cpo_source_table(ops_df, overrides)
+    print(f"Discovered {len(source_df)} CPOs")
 
     # Optional filter by network
     if args.network:
@@ -1225,12 +1275,14 @@ def main():
             source_df["operatorId"].str.lower().str.contains(n, na=False)
         ].copy()
         logger.info(f"Operator filter '{args.network}' -> {len(source_df)} candidate(s)")
+        print(f"Filtered to {len(source_df)} CPO(s) matching '{args.network}'")
 
     # Dry-run mode
     if args.dry_run:
         OUT_DIR.mkdir(parents=True, exist_ok=True)
         out = OUT_DIR / f"discovery_{RUN_TS}.csv"
         source_df.to_csv(out, index=False, encoding="utf-8")
+        print(f"Dry-run complete. Discovery table saved to: {out}")
         logger.info(f"Discovery only. Wrote {out}")
         return
 
@@ -1245,10 +1297,13 @@ def main():
         regions = load_regions(CONFIG_DIR / "regions.geojson")
         if args.region in regions:
             region_poly = regions[args.region]
+            print(f"Applying region filter: {args.region}")
         else:
             logger.warning(f"Region '{args.region}' not found; skipping region filter.")
 
     # Process each CPO individually with error isolation
+    print(f"\nProcessing {len(source_df)} CPO(s)...")
+    print("=" * 60)
     results = []
     all_sites = []
     all_evses = []
@@ -1273,6 +1328,14 @@ def main():
     total_evses = sum(r["evses"] for r in successful)  
     total_connectors = sum(r["connectors"] for r in successful)
     
+    print(f"\n=== Processing Summary ===")
+    print(f"CPOs processed: {len(results)}")
+    print(f"Successful: {len(successful)}")
+    print(f"Failed: {len(failed)}")
+    print(f"Total sites: {total_sites}")
+    print(f"Total EVSEs: {total_evses}")
+    print(f"Total connectors: {total_connectors}")
+    
     logger.info(f"Processing complete: {len(successful)}/{len(results)} CPOs successful")
     logger.info(f"Total data: {total_sites} sites, {total_evses} EVSEs, {total_connectors} connectors")
     
@@ -1283,6 +1346,7 @@ def main():
 
     # Generate aggregated outputs unless per-CPO-only mode
     if not args.per_cpo_only and all_sites:
+        print("\nGenerating aggregated outputs...")
         logger.info("Generating aggregated outputs...")
         
         # Concatenate all dataframes
@@ -1293,6 +1357,8 @@ def main():
         # Export aggregated files
         run_label = f"{RUN_TS}_aggregated"
         export_outputs(agg_sites, agg_evses, agg_conns, run_label=run_label)    # Export processing summary (remove DataFrames for JSON serialization)
+        print(f"✓ Aggregated GeoJSON created with {len(agg_sites)} sites")
+        
     summary_path = OUT_DIR / f"processing_summary_{RUN_TS}.json"
     clean_results = []
     for r in results:
@@ -1313,6 +1379,10 @@ def main():
     }
     save_json(summary_path, summary)
     
+    print(f"\n=== Run Complete ===")
+    print(f"Summary: {summary_path}")
+    print(f"Outputs: {OUT_DIR.resolve()}")
+    print(f"Log: {log_path}")
     logger.info(f"Processing summary saved to: {summary_path}")
     logger.info(f"All outputs in: {OUT_DIR.resolve()}")
 
