@@ -381,55 +381,28 @@ def _fetch_paginated_locations(
     timeout: int,
     retries: int
 ) -> Optional[List[dict]]:
-    """Fetch locations using pagination (offset-based)."""
+    """Fetch locations using simple offset pagination.
+    Continues while each page returns >0 records; stops on empty page or overall limit."""
     all_locations = []
-    
     for url in urls:
         offset = 0
         total_fetched = 0
         page_count = 0
-        
-        logger.info(f"Starting paginated fetch from {url} (page size: {pagination_size})")
-        
+        logger.info(f"Starting paginated fetch from {url} (requested page size: {pagination_size})")
         while True:
             page_count += 1
             for attempt in range(retries + 1):
                 try:
-                    req_params = {}
-                    
-                    # Set pagination parameters
-                    req_params["limit"] = pagination_size
-                    req_params["offset"] = offset
-                    
-                    # Add extra parameters
-                    if extra_params:
-                        req_params.update(extra_params)
-                    if extra_query:
-                        req_params.update(extra_query)
-                    
-                    # Check if we need to respect the overall limit
+                    req_params = {"offset": offset, "limit": pagination_size}
+                    if extra_params: req_params.update(extra_params)
+                    if extra_query: req_params.update(extra_query)
+                    # Respect overall limit
                     if limit is not None and total_fetched >= limit:
-                        logger.info(f"Reached limit of {limit} locations")
+                        logger.info(f"Reached overall limit {limit}")
                         return all_locations[:limit]
-                    
-                    # Adjust page size if we're near the limit
-                    if limit is not None and (total_fetched + pagination_size) > limit:
-                        remaining = limit - total_fetched
-                        req_params["limit"] = remaining
-                        logger.debug(f"Adjusting final page size to {remaining}")
-
-                    logger.debug(f"Fetching page {page_count} (offset: {offset}, limit: {req_params['limit']})")
-                    
                     r = session.get(url, headers=req_headers, params=req_params, timeout=timeout)
-                    if r.status_code == 404 and attempt == 0:
-                        alt = url.replace("/2.2/locations", "/2.2.1/locations")
-                        logger.debug(f"Trying alternate path: {alt}")
-                        r = session.get(alt, headers=req_headers, params=req_params, timeout=timeout)
-
                     r.raise_for_status()
                     data = r.json()
-                    
-                    # Extract locations from response
                     page_locations = None
                     if isinstance(data, dict) and "data" in data:
                         page_locations = data["data"]
@@ -438,50 +411,29 @@ def _fetch_paginated_locations(
                     elif isinstance(data, dict) and "locations" in data:
                         page_locations = data["locations"]
                     else:
-                        logger.warning(f"Unexpected response structure in page {page_count}")
+                        logger.warning(f"Unexpected response structure (page {page_count}); stopping.")
                         return all_locations if all_locations else None
-                    
-                    if not page_locations:
-                        logger.info(f"No more locations found at page {page_count}. Total fetched: {total_fetched}")
+                    fetched_this_page = len(page_locations or [])
+                    if fetched_this_page == 0:
+                        logger.info(f"Empty page at offset {offset}; end of data.")
                         return all_locations
-                    
-                    # Add locations to our collection
                     all_locations.extend(page_locations)
-                    fetched_this_page = len(page_locations)
                     total_fetched += fetched_this_page
+                    logger.debug(f"Page {page_count}: got {fetched_this_page} (total {total_fetched}) offset {offset}")
+                    # Advance offset by actual returned count (handles fixed 50 size)
                     offset += fetched_this_page
-                    
-                    logger.info(f"Page {page_count}: fetched {fetched_this_page} locations (total: {total_fetched})")
-                    
-                    # Check if this was a partial page (indicates we've reached the end)
-                    if fetched_this_page < req_params["limit"]:
-                        logger.info(f"Partial page received ({fetched_this_page} < {req_params['limit']}). End of data.")
-                        return all_locations
-                    
-                    # If we have a limit and reached it, stop
                     if limit is not None and total_fetched >= limit:
-                        logger.info(f"Reached overall limit of {limit} locations")
+                        logger.info(f"Reached overall limit {limit}")
                         return all_locations[:limit]
-                    
-                    break  # Success, move to next page
-                    
+                    break
                 except Exception as e:
                     if attempt == retries:
-                        logger.error(f"Failed to fetch page {page_count} after {retries + 1} attempts: {e}")
-                        # Return what we have so far rather than failing completely
-                        if all_locations:
-                            logger.warning(f"Returning {len(all_locations)} locations from successful pages")
-                            return all_locations
-                        return None
+                        logger.error(f"Page {page_count} failed after {retries+1} attempts: {e}")
+                        return all_locations if all_locations else None
                     else:
-                        logger.warning(f"Attempt {attempt + 1} failed for page {page_count}: {e}")
-        
-        # If we successfully processed this URL, return the results
-        if all_locations:
-            logger.info(f"Pagination complete. Total locations fetched: {len(all_locations)}")
-            return all_locations
-    
-    logger.error("Failed to fetch from any URL")
+                        logger.warning(f"Attempt {attempt+1} failed for page {page_count}: {e}")
+        return all_locations
+    logger.error("Pagination: no URLs processed successfully")
     return None
 
 # -------- Normalisation --------

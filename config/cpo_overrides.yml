@@ -113,3 +113,44 @@ overrides:
     enable_pagination: true
     pagination_size: 1000
     notes: "Eco‑Movement Data API (OCPI 2.2) with pagination support. Trailing slash required to avoid 301 redirect that loses auth headers. https://developers.eco-movement.com/v2.2.1/reference/locations-pcpr-api"
+
+  # -----------------------------
+  # GeniePoint (UK)
+  # -----------------------------
+  GB-GPT:
+    operator_name: "GeniePoint"
+    operator_id: "GB-GPT"           # canonical ID for outputs (verify EV Roam ID if different)
+    website: "https://www.equans.co.uk/"
+    ocpi_base: "https://opendata.geniepoint.co.uk/locations"  # already ends with /locations
+    raw_url: true                      # prevent suffix manipulation
+    headers: {}                        # open data, no auth required
+    notes: "GeniePoint Open Data OCPI Locations endpoint (no authentication). Added via override."
+
+  # -----------------------------
+  # Char.gy (UK)
+  # -----------------------------
+  GB-CGY:
+    operator_name: "Char.gy"
+    operator_id: "GB-CGY"            # Party ID CGY; choose canonical GB-CGY for outputs
+    website: "https://char.gy/"
+    ocpi_base: "https://char.gy/open-ocpi/locations"  # already ends with /locations
+    raw_url: true
+    headers: {}
+    enable_pagination: true          # enable offset paging
+    pagination_size: 500             # request larger chunk; API will return 50
+    notes: "Char.gy Open OCPI Locations endpoint. Uses offset pagination with a fixed page size of 50; continue until empty page."
+
+  # -----------------------------
+  # Osprey Charging Network (UK Open Data)
+  # -----------------------------
+  GB-OSP:
+    operator_name: "Osprey Charging Network"
+    operator_id: "GB-OSP"            # Verify EV Roam canonical ID; adjust if it differs
+    website: "https://ospreycharging.co.uk/"
+    ocpi_base: "https://apigw.ospreycharging.co.uk/portal/backend/opendata/ocpi221"  # combined locations & tariffs payload
+    raw_url: true                      # endpoint already specific; do not append suffix
+    headers:
+      Authorization: "Basic {{SECRET:OSPREY_BASIC_AUTH}}"   # Add base64(username:password) in secrets.yml
+      Accept: "application/json"
+    enable_pagination: false
+    notes: "Open Data OCPI 2.2.1 style feed (locations + tariffs). Create OSPREY_BASIC_AUTH in secrets.yml as base64 of 'username:password'. Username provided separately; avoid storing plain password directly in overrides."
