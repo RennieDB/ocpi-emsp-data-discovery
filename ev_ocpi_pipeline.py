@@ -345,35 +345,121 @@ def fetch_ocpi_locations(
     session = requests.Session()
     req_headers = DEFAULT_HEADERS.copy()
     if headers:
-        req_headers.update(headers)    # --- Build base URL list robustly ---
-    if raw_url:
-        urls = [ocpi_base]
-        logger.debug(f"Using raw URL (no manipulation): {ocpi_base}")
-    else:
-        parsed = urlparse(ocpi_base)
-        # Preserve trailing slash to avoid 301 redirects that lose auth headers
-        has_trailing_slash = parsed.path.endswith("/")
-        path = parsed.path.rstrip("/")
-        
-        if path.endswith("/locations"):
-            # Keep the URL as-is, restoring trailing slash if present
-            if has_trailing_slash and not ocpi_base.endswith("/"):
-                urls = [ocpi_base + "/"]
-            else:
-                urls = [ocpi_base]
-        elif path.endswith("/2.3") or path.endswith("/2.2.1") or path.endswith("/2.2") or path.endswith("/2.1.1"):
-            new_path = path + "/locations"
-            urls = [urlunparse(parsed._replace(path=new_path))]
+        req_headers.update(headers)
+
+    urls = None  # will hold resolved locations endpoint(s)
+
+    # --- OCPI Versions negotiation (for endpoints like .../versions) ---
+    if ocpi_base.rstrip('/').endswith('/versions'):
+        try:
+            logger.info(f"Performing OCPI versions discovery at: {ocpi_base}")
+            v_resp = session.get(ocpi_base, headers=req_headers, timeout=timeout)
+            v_resp.raise_for_status()
+            v_payload = v_resp.json()
+            logger.debug(f"Versions payload type={type(v_payload)} keys={list(v_payload.keys()) if isinstance(v_payload, dict) else 'n/a'}")
+            versions_list = None
+            if isinstance(v_payload, dict):
+                # Common patterns: {'data':[...]} or {'versions':[...]} or direct list
+                if isinstance(v_payload.get('data'), list):
+                    versions_list = v_payload.get('data')
+                elif isinstance(v_payload.get('versions'), list):
+                    versions_list = v_payload.get('versions')
+            if versions_list is None and isinstance(v_payload, list):
+                versions_list = v_payload
+            norm = []
+            for v in versions_list or []:
+                if isinstance(v, dict):
+                    ver = v.get('version') or v.get('Version')
+                    url = v.get('url') or v.get('Url')
+                    if ver and url:
+                        norm.append({'version': ver, 'url': url, 'endpoints': v.get('endpoints')})
+                # ignore non-dict entries silently
+            def _ver_key(s: str):
+                try: return tuple(int(p) for p in s.split('.'))
+                except Exception: return (0,)
+            norm_sorted = sorted(norm, key=lambda x: _ver_key(x['version']), reverse=True)
+            target = None
+            for entry in norm_sorted:
+                if entry['version'].startswith('2.'):
+                    target = entry; break
+            if not target and norm_sorted:
+                target = norm_sorted[0]
+            if not target:
+                logger.error("Versions negotiation failed: no version entries returned")
+                return None
+            endpoints = target.get('endpoints')
+            # If endpoints absent fetch version detail
+            if not endpoints:
+                v_detail_url = target['url']
+                logger.debug(f"Fetching version detail for {target['version']} at {v_detail_url}")
+                vd_resp = session.get(v_detail_url, headers=req_headers, timeout=timeout)
+                vd_resp.raise_for_status()
+                vd_payload = vd_resp.json()
+                logger.debug(f"Version detail payload type={type(vd_payload)}")
+                if isinstance(vd_payload.get('data'), dict) and isinstance(vd_payload['data'].get('endpoints'), list):
+                    endpoints = vd_payload['data']['endpoints']
+                elif isinstance(vd_payload.get('data'), list):
+                    endpoints = vd_payload['data']
+                elif isinstance(vd_payload.get('endpoints'), list):
+                    endpoints = vd_payload['endpoints']
+                if endpoints is None and isinstance(vd_payload, list):
+                    endpoints = vd_payload
+            loc_url = None
+            # Iterate endpoints robustly (may be list of dicts or list of strings)
+            for ep in endpoints or []:
+                if isinstance(ep, dict):
+                    ident = ep.get('identifier') or ep.get('Identifier') or ep.get('id')
+                    url_val = ep.get('url') or ep.get('Url')
+                    if ident == 'locations' and url_val:
+                        loc_url = url_val
+                        break
+                elif isinstance(ep, str):
+                    # Simple identifier list: build URL from version root
+                    if ep.lower() == 'locations':
+                        version_root = target['url'].rstrip('/')  # e.g. .../2.1.1
+                        loc_url = version_root + '/locations'
+                        break
+            if not loc_url:
+                logger.error(f"Versions negotiation failed: no 'locations' endpoint found in version {target['version']}")
+                return None
+            logger.info(f"Negotiated OCPI version {target['version']} locations endpoint: {loc_url}")
+            # Ensure OCPI-Version header present (some CPOs require on resource requests)
+            req_headers.setdefault('OCPI-Version', target['version'])
+            urls = [loc_url]
+            raw_url = True
+        except Exception as e:
+            logger.error(f"Versions negotiation error at {ocpi_base}: {e}")
+            return None
+
+    # --- Build URL list if not resolved via versions negotiation ---
+    if urls is None:
+        if raw_url:
+            urls = [ocpi_base]
+            logger.debug(f"Using raw URL (no manipulation): {ocpi_base}")
         else:
-            new_path = path + OCPI_LOCATIONS_SUFFIX
-            urls = [urlunparse(parsed._replace(path=new_path))]# Handle pagination if enabled
+            parsed = urlparse(ocpi_base)
+            has_trailing_slash = parsed.path.endswith("/")
+            path = parsed.path.rstrip("/")
+            if path.endswith("/locations"):
+                if has_trailing_slash and not ocpi_base.endswith("/"):
+                    urls = [ocpi_base + "/"]
+                else:
+                    urls = [ocpi_base]
+            elif path.endswith("/2.3") or path.endswith("/2.2.1") or path.endswith("/2.2") or path.endswith("/2.1.1"):
+                new_path = path + "/locations"
+                urls = [urlunparse(parsed._replace(path=new_path))]
+            else:
+                new_path = path + OCPI_LOCATIONS_SUFFIX
+                urls = [urlunparse(parsed._replace(path=new_path))]
+
+    # Pagination path
     if enable_pagination:
         return _fetch_paginated_locations(
-            urls, session, req_headers, limit, extra_params, extra_query, 
+            urls, session, req_headers, limit, extra_params, extra_query,
             pagination_size, timeout, retries
         )
-    
-    # Non-paginated fetch (original logic)
+
+    # --- Non-paginated fetch ---
     last_err = None
     for url in urls:
         for attempt in range(retries + 1):
@@ -385,13 +471,19 @@ def fetch_ocpi_locations(
                     req_params.update(extra_params)
                 if extra_query:
                     req_params.update(extra_query)
-
                 r = session.get(url, headers=req_headers, params=req_params, timeout=timeout)
+                # Temporary Logging of sent request for Debugging
+                preq = r.request
+                logger.debug(f"Outgoing request: {preq.method} {preq.url}")
+                logger.debug("Outgoing headers:\n" + "\n".join(f"  {k}: {v}" for k,v in preq.headers.items()))
+                if r.status_code == 401:
+                    logger.warning(f"401 Unauthorized body: {r.text[:300]}")
                 if r.status_code == 404 and attempt == 0:
                     alt = url.replace("/2.2/locations", "/2.2.1/locations")
                     logger.debug(f"Trying alternate path: {alt}")
                     r = session.get(alt, headers=req_headers, params=req_params, timeout=timeout)
-
+                    if r.status_code == 401:
+                        logger.warning(f"401 Unauthorized body (alt): {r.text[:300]}")
                 r.raise_for_status()
                 data = r.json()
                 if isinstance(data, dict) and "data" in data:
@@ -405,7 +497,6 @@ def fetch_ocpi_locations(
             except Exception as e:
                 last_err = e
                 logger.warning(f"Attempt {attempt+1} failed for {url}: {e}")
-
     logger.error(f"Failed to fetch locations from {ocpi_base}: {last_err}")
     return None
 
@@ -440,6 +531,12 @@ def _fetch_paginated_locations(
                         logger.info(f"Reached overall limit {limit}")
                         return all_locations[:limit]
                     r = session.get(url, headers=req_headers, params=req_params, timeout=timeout)
+                    # Temporary Logging of sent request for Debugging
+                    preq = r.request
+                    logger.debug(f"Outgoing request: {preq.method} {preq.url}")
+                    logger.debug("Outgoing headers:\n" + "\n".join(f"  {k}: {v}" for k,v in preq.headers.items()))
+                    if r.status_code == 401:
+                        logger.warning(f"401 Unauthorized body: {r.text[:300]}")
                     r.raise_for_status()
                     data = r.json()
                     page_locations = None
@@ -645,7 +742,8 @@ def _summary_hr(site_id, conns_df: pd.DataFrame) -> Optional[str]:
     parts = []
     std_counts = grp.groupby("standard")["connector_id"].count().sort_values(ascending=False).head(3)
     for std, cnt in std_counts.items():
-        label = HUMAN_STANDARD.get(std, std)
+        key = str(std) if std is not None else ""
+        label = HUMAN_STANDARD.get(key, key)
         kw_max = grp[grp["standard"] == std]["kw"].dropna()
         suffix = f" (up to {int(kw_max.max())} kW)" if not kw_max.empty else ""
         parts.append(f"{cnt}×{label}{suffix}")
@@ -1045,7 +1143,17 @@ def process_single_cpo(cpo_row: dict, args, region_poly=None, secrets: Optional[
             return result
 
         # Normalise
-        sites_df, evses_df, conns_df = normalise_locations(cpo_id, cpo_name, locs)
+        # Ensure list of locations (versions negotiation or unusual wrapper dicts)
+        loc_list = []
+        if isinstance(locs, list):
+            loc_list = locs
+        elif isinstance(locs, dict):
+            for _k in ("data", "locations", "items"):
+                _v = locs.get(_k)
+                if isinstance(_v, list):
+                    loc_list = _v
+                    break
+        sites_df, evses_df, conns_df = normalise_locations(cpo_id, cpo_name, loc_list)
         sites_df = derive_site_last_updated_from_children(sites_df, evses_df, conns_df)
 
         # Region filter

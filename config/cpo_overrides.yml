@@ -164,3 +164,47 @@ overrides:
     raw_url: true
     enable_pagination: false
     notes: "MFG Don't yet (14-Nov-25) have an Open Data API. They supply a json file extract via Customer Care <CustomerCare@motorfuelgroup.com> on request. Store the file in data/downloaded, preprocess with preprocess_mfg_locations.py locally andthen this ocpi base via file:// URL will ingest it into the data."
+
+  # -----------------------------
+  # InstaVolt (UK)
+  # -----------------------------
+  GB-INS:
+    operator_name: "InstaVolt"
+    operator_id: "GB*INS"            # EV Roam party ID; keep override key GB-INS for filesystem safety
+    website: "https://instavolt.co.uk/"
+    ocpi_base: "https://emsp-data-aggregator.prod.emsp.instavolt.co.uk/data-aggregator/emsp/versions"  # OCPI versions endpoint (version negotiation required)
+    headers:
+      Authorization: "Token {{SECRET:INSTAVOLT_TOKEN}}"
+      Accept: "application/json"
+      X-OCPI-Country-Code: "GB"        # optional but some implementations require
+      X-OCPI-Party-ID: "DRN"           # your EMSP party ID
+      OCPI-Version: "2.1.1"            # will be set/overwritten by negotiation logic if different
+    raw_url: false                    # allow version negotiation logic to derive locations endpoint
+    enable_pagination: false          # update if InstaVolt later supports explicit pagination params
+    notes: "Uses OCPI Versions discovery. Added OCPI headers (country, party, version) to satisfy InstaVolt auth requirements; version header updated dynamically after negotiation."
+
+  # -----------------------------
+  # ScottishPower (UK Open Data via Fuuse)
+  # -----------------------------
+  GB-SCP:
+    operator_name: "ScottishPower"
+    operator_id: "GB-SCP"
+    website: "https://www.scottishpower.co.uk/"
+    ocpi_base: "https://api.fuuse.io/opendata/e11a667d-c56a-468f-b8d3-a50b41628292/location"
+    raw_url: true
+    headers: {}
+    enable_pagination: false
+    notes: "ScottishPower Fuuse Open Data OCPI-style location endpoint. No authorisation required; raw_url prevents suffix appending."
+
+  # -----------------------------
+  # Clenergy (UK Development Open Data)
+  # -----------------------------
+  GB-CLE:
+    operator_name: "Clenergy"
+    operator_id: "GB-CLE"
+    website: "https://clenergy.online/"
+    ocpi_base: "https://api.clenergy.online/development/pcpr/locations"
+    raw_url: true
+    headers: {}
+    enable_pagination: false
+    notes: "Clenergy development PCPR locations endpoint (OCPI-style). No authentication specified; raw_url prevents suffix appending."

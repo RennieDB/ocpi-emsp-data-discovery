@@ -209,91 +209,174 @@ def collate(root: Path, args) -> None:
         return
 
     cpo_dirs = [d for d in output_dir.iterdir() if d.is_dir()]
-    if not cpo_dirs:
-        logger.warning("No CPO directories found under %s", output_dir)
+    run_ts = current_run_timestamp()
+    run_dt = datetime.strptime(run_ts, "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
 
-    # Copy latest per-CPO site GeoJSON (enriched preferred)
+    # Aggregation holders
+    basic_features = []
+    enriched_features = []
+    fallbacks = []
+    collision_map = {}
+    counts_rows = []
+    global_location_ids = set()
+    global_evse_ids = set()
+    total_connectors = 0
+    freshness_rows = []
+
     updated = 0
-    for cpo_dir in sorted(cpo_dirs):
-        latest = find_latest_geojson(cpo_dir)
+
+    for d in sorted(cpo_dirs):
+        latest = find_latest_geojson(d)
         if not latest:
-            logger.warning("No site geojson files found for %s", cpo_dir.name)
+            logger.warning("No site geojson files found for %s", d.name)
+            freshness_rows.append({"cpo_id": d.name, "timestamp": None, "age_hours": None, "enriched": None, "status": "missing"})
             continue
-        src_path, ts, enriched = latest
-        dest_path = qgis_dir / f"{cpo_dir.name}.geojson"
+
+        site_path, ts, enriched = latest
+        # Freshness
         try:
-            shutil.copy2(src_path, dest_path)
+            ts_dt = datetime.strptime(ts, "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+            age_hours = (run_dt - ts_dt).total_seconds() / 3600.0
+            freshness_rows.append({"cpo_id": d.name, "timestamp": ts, "age_hours": round(age_hours, 2), "enriched": enriched, "status": "ok"})
+        except Exception:
+            freshness_rows.append({"cpo_id": d.name, "timestamp": ts, "age_hours": None, "enriched": enriched, "status": "parse_error"})
+
+        # Copy per‑CPO GeoJSON (no parse needed for copy efficiency)
+        dest_path = qgis_dir / f"{d.name}.geojson"
+        try:
+            shutil.copy2(site_path, dest_path)
             updated += 1
             logger.info("Updated %s (timestamp=%s enriched=%s)", dest_path.name, ts, enriched)
         except Exception as e:
-            logger.error("Failed to copy %s: %s", src_path, e)
+            logger.error("Failed to copy %s: %s", site_path, e)
 
-    # Freshness report (always)
-    run_ts = current_run_timestamp()
-    run_dt = datetime.strptime(run_ts, "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
-    freshness = build_freshness_report(cpo_dirs, run_dt)
-    stale = [r for r in freshness if r.get("age_hours") is not None and r["age_hours"] > args.stale_hours]
-    logger.info("Freshness: total=%d stale=%d threshold=%d h", len(freshness), len(stale), args.stale_hours)
-    for r in freshness:
-        logger.info("Freshness %s ts=%s age_h=%s enriched=%s status=%s", r['cpo_id'], r.get('timestamp'), r.get('age_hours'), r.get('enriched'), r.get('status'))
-    # Write JSON always
-    freshness_path = log_dir / f"freshness_{run_ts}.json"
-    try:
-        with open(freshness_path, "w", encoding="utf-8") as f:
-            json.dump({"run_ts": run_ts, "stale_threshold_hours": args.stale_hours, "cpos": freshness}, f, ensure_ascii=False, indent=2)
-        logger.info("Freshness JSON written: %s", freshness_path.name)
-    except Exception as e:
-        logger.error("Failed writing freshness JSON: %s", e)
+        # Load once for aggregation/collision
+        gj = _read_geojson(site_path)
+        if not gj:
+            continue
 
-    # Aggregations (switchable)
-    agg_enriched_path = None
+        # Build feature sets & counts in one pass
+        loc_ids = set()
+        for f in gj.get("features", []):
+            props = f.get("properties", {}) or {}
+            if "cpo_id" not in props:
+                props["cpo_id"] = d.name
+            # Site ID
+            site_id = props.get("location_id") or props.get("id")
+            if site_id is not None:
+                loc_ids.add(str(site_id))
+                global_location_ids.add(str(site_id))
+                collision_map.setdefault(str(site_id), set()).add(d.name)
+                if "global_site_id" not in props:
+                    props["global_site_id"] = f"{d.name}:{site_id}"
+            f["properties"] = props
+            if not args.no_agg_basic:
+                basic_features.append(f)
+            if not args.no_agg_enriched:
+                # If enriched requested but this file not enriched, mark fallback later
+                if enriched:
+                    enriched_features.append(f)
+                else:
+                    # Will add basic version if enriched aggregate requested but missing
+                    enriched_features.append(f)
 
+        if not enriched and not args.no_agg_enriched:
+            fallbacks.append(d.name)
+
+        # EVSEs
+        evse_ids = set()
+        latest_evses = find_latest_csv(d, "evses")
+        if latest_evses:
+            path_evses, _ = latest_evses
+            try:
+                df_evses = pd.read_csv(path_evses, encoding="utf-8")
+                for col in ["evse_uid", "evse_id", "id"]:
+                    if col in df_evses.columns:
+                        evse_ids = set(df_evses[col].dropna().astype(str))
+                        break
+                global_evse_ids.update(evse_ids)
+            except Exception as e:
+                logger.warning("EVSEs CSV read failed for %s: %s", d.name, e)
+
+        # Connectors
+        connector_count = 0
+        latest_connectors = find_latest_csv(d, "connectors")
+        if latest_connectors:
+            path_connectors, _ = latest_connectors
+            try:
+                df_conn = pd.read_csv(path_connectors, encoding="utf-8")
+                connector_count = len(df_conn)
+                total_connectors += connector_count
+            except Exception as e:
+                logger.warning("Connectors CSV read failed for %s: %s", d.name, e)
+
+        counts_rows.append({
+            "cpo_id": d.name,
+            "locations": len(loc_ids),
+            "evses": len(evse_ids),
+            "connectors": connector_count
+        })
+
+    # Write aggregated CSVs (optional) – unchanged logic
     if not args.no_agg_csv:
         try:
             build_aggregated_csv(output_dir, cpo_dirs, run_ts)
         except Exception as e:
             logger.error("Aggregated CSV failed: %s", e)
 
+    # Write aggregated GeoJSONs
+    basic_path = None
     if not args.no_agg_basic:
-        try:
-            basic_features, _ = build_aggregated_features(cpo_dirs, require_enriched=False)
-            basic_path = write_geojson(output_dir, run_ts, "aggregated_sites", basic_features)
-        except Exception as e:
-            logger.error("Aggregated basic GeoJSON failed: %s", e)
+        basic_path = write_geojson(output_dir, run_ts, "aggregated_sites", basic_features)
 
+    agg_enriched_path = None
     if not args.no_agg_enriched:
-        try:
-            enriched_features, fallbacks = build_aggregated_features(cpo_dirs, require_enriched=True)
-            if fallbacks:
-                logger.warning("Fallback to basic GeoJSON for CPOs lacking enriched: %s", ", ".join(fallbacks))
-            agg_enriched_path = write_geojson(output_dir, run_ts, "aggregated_sites_enriched", enriched_features)
-        except Exception as e:
-            logger.error("Aggregated enriched GeoJSON failed: %s", e)
+        if fallbacks:
+            logger.warning("Fallback to basic data for CPOs lacking enriched: %s", ", ".join(fallbacks))
+        agg_enriched_path = write_geojson(output_dir, run_ts, "aggregated_sites_enriched", enriched_features)
 
-    # Collision analysis (only if we built enriched OR basic features)
+    # Collision JSON
+    collisions = {sid: sorted(cpos) for sid, cpos in collision_map.items() if len(cpos) > 1}
+    if collisions:
+        logger.warning("Site ID collisions detected across CPOs: %d", len(collisions))
+        for sid, cpos in list(collisions.items())[:25]:
+            logger.warning("Collision site_id=%s CPOs=%s", sid, ",".join(cpos))
+    collision_path = log_dir / f"collisions_{run_ts}.json"
     try:
-        combined_features = []
-        if not args.no_agg_enriched and agg_enriched_path:
-            with open(agg_enriched_path, "r", encoding="utf-8") as f:
-                combined_features.extend(json.load(f).get("features", []))
-        elif not args.no_agg_basic and basic_path:
-            with open(basic_path, "r", encoding="utf-8") as f:
-                combined_features.extend(json.load(f).get("features", []))
-        collisions = analyse_collisions(combined_features)
-        if collisions:
-            logger.warning("Site ID collisions detected across CPOs: %d", len(collisions))
-            for sid, cpos in list(collisions.items())[:25]:  # limit log spam
-                logger.warning("Collision site_id=%s CPOs=%s", sid, ",".join(sorted(set(cpos))))
-            collision_path = log_dir / f"collisions_{run_ts}.json"
-            with open(collision_path, "w", encoding="utf-8") as f:
-                json.dump({"run_ts": run_ts, "collision_count": len(collisions), "collisions": collisions}, f, ensure_ascii=False, indent=2)
-            logger.info("Collision JSON written: %s", collision_path.name)
-        else:
-            logger.info("No site_id collisions across CPOs.")
+        with open(collision_path, "w", encoding="utf-8") as f:
+            json.dump({"run_ts": run_ts, "collision_count": len(collisions), "collisions": collisions}, f, ensure_ascii=False, indent=2)
+        logger.info("Collision JSON written: %s", collision_path.name)
     except Exception as e:
-        logger.error("Collision analysis failed: %s", e)
+        logger.error("Collision JSON write failed: %s", e)
 
-    # Stable enriched copy for QGIS (only if enriched aggregation done)
+    # Freshness JSON
+    freshness_path = log_dir / f"freshness_{run_ts}.json"
+    try:
+        with open(freshness_path, "w", encoding="utf-8") as f:
+            json.dump({"run_ts": run_ts, "stale_threshold_hours": args.stale_hours, "cpos": freshness_rows}, f, ensure_ascii=False, indent=2)
+        logger.info("Freshness JSON written: %s", freshness_path.name)
+    except Exception as e:
+        logger.error("Freshness JSON write failed: %s", e)
+
+    # Counts JSON
+    counts_path = log_dir / f"counts_{run_ts}.json"
+    try:
+        with open(counts_path, "w", encoding="utf-8") as f:
+            json.dump({
+                "run_ts": run_ts,
+                "totals": {
+                    "locations": len(global_location_ids),
+                    "evses": len(global_evse_ids),
+                    "connectors": total_connectors
+                },
+                "per_cpo": counts_rows
+            }, f, ensure_ascii=False, indent=2)
+        logger.info("Counts summary written: %s (locations=%d evses=%d connectors=%d)",
+                    counts_path.name, len(global_location_ids), len(global_evse_ids), total_connectors)
+    except Exception as e:
+        logger.error("Counts summary write failed: %s", e)
+
+    # Stable enriched copy
     if agg_enriched_path and not args.no_agg_enriched:
         stable = qgis_dir / "ocpi_aggregated.geojson"
         try:
