@@ -154,3 +154,13 @@ overrides:
       Accept: "application/json"
     enable_pagination: false
     notes: "Open Data OCPI 2.2.1 style feed (locations + tariffs). Create OSPREY_BASIC_AUTH in secrets.yml as base64 of 'username:password'. Username provided separately; avoid storing plain password directly in overrides."
+
+  # -----------------------------
+  # Motor Fuels Group (UK)
+  # -----------------------------
+  GB-MFG:
+    operator_name: "Motor Fuels Group"
+    ocpi_base: "file://data/static/mfg_locations.json"
+    raw_url: true
+    enable_pagination: false
+    notes: "MFG Don't yet (14-Nov-25) have an Open Data API. They supply a json file extract via Customer Care <CustomerCare@motorfuelgroup.com> on request. Store the file locally and point to it via file:// URL."

@@ -185,6 +185,37 @@ def is_cache_fresh(cache_path: Path, max_age_days: int) -> bool:
         logger.warning(f"Could not check cache age for {cache_path}: {e}")
         return False
 
+# --- helper: load local JSON for static CPOs ---
+def _load_local_locations(path_str: str) -> Optional[list]:
+    try:
+        # Support file:// prefix
+        if path_str.startswith("file://"):
+            rel = path_str.replace("file://", "", 1)
+        else:
+            rel = path_str
+        local_path = (BASE_DIR / rel).resolve()
+        if not local_path.exists():
+            logger.error(f"Static locations file not found: {local_path}")
+            return None
+        with open(local_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        # Accept either list (already OCPI-like) or dict with 'locations' or 'data'
+        if isinstance(data, list):
+            return data
+        if isinstance(data, dict):
+            if "locations" in data and isinstance(data["locations"], list):
+                return data["locations"]
+            if "data" in data and isinstance(data["data"], list):
+                return data["data"]
+            # If custom schema, adapt minimally (expects array under 'items')
+            if "items" in data and isinstance(data["items"], list):
+                return data["items"]
+        logger.warning(f"Unrecognised static JSON structure: {local_path}")
+        return None
+    except Exception as e:
+        logger.error(f"Failed to load static locations {path_str}: {e}")
+        return None
+
 # -------- EV Roam Discovery --------
 def fetch_evroam_register() -> List[dict]:
     """Return list of items with title, operatorId, serviceProviderId, website."""
@@ -298,11 +329,19 @@ def fetch_ocpi_locations(
     retries=2,
     limit: Optional[int] = None,
     extra_params: Optional[dict] = None,
-    extra_query: Optional[dict] = None,  # per-CPO fixed query params (e.g., apiKey)
-    raw_url: bool = False,  # skip URL manipulation, use ocpi_base as-is
-    enable_pagination: bool = False,  # enable pagination for APIs that support it
-    pagination_size: int = 1000,  # page size for paginated requests
+    extra_query: Optional[dict] = None,     # per-CPO fixed query params (e.g., apiKey)
+    raw_url: bool = False,                  # skip URL manipulation, use ocpi_base as-is
+    enable_pagination: bool = False,        # enable pagination for APIs that support it
+    pagination_size: int = 1000,            # page size for paginated requests
 ) -> Optional[List[dict]]:
+    # Local file shortcut
+    if raw_url and (ocpi_base.startswith("file://") or ocpi_base.lower().endswith(".json")):
+        logger.info(f"Loading static locations from local file: {ocpi_base}")
+        data = _load_local_locations(ocpi_base)
+        if limit is not None and isinstance(data, list):
+            return data[:limit]
+        return data
+
     session = requests.Session()
     req_headers = DEFAULT_HEADERS.copy()
     if headers:
@@ -1191,7 +1230,7 @@ def main():
     parser.add_argument("--region", help="Region name to filter by (must exist in config/regions.geojson).")
     parser.add_argument("--use-cache", action="store_true", help="Use cached JSON if available instead of fetching.")
     parser.add_argument("--upd-cache", type=int, metavar="DAYS", help="Update cache if older than specified days (e.g., --upd-cache 14).")
-    parser.add_argument("--per-cpo-only", action="store_true", help="Generate per-CPO outputs only (no aggregated files).")
+    # REMOVED: --per-cpo-only (aggregation now handled by Collate_qgis_data.py)
     parser.add_argument("--continue-on-error", action="store_true", help="Continue processing other CPOs if one fails.")
     parser.add_argument("--dry-run", action="store_true", help="Discover operators only; skip fetch.")
     parser.add_argument("--verbosity", "-v", action="count", default=0, help="Increase log verbosity (-v, -vv).")
@@ -1265,8 +1304,8 @@ def main():
         result = process_single_cpo(row.to_dict(), args, region_poly, secrets)
         results.append(result)
         
-        # Collect data for aggregation if successful
-        if result["success"] and "data" in result and not args.per_cpo_only:
+        # Collect data for aggregation if successful (aggregation moved to collate step, retain lists if future use needed)
+        if result["success"] and "data" in result:
             sites_df, evses_df, conns_df = result["data"]
             all_sites.append(sites_df)
             all_evses.append(evses_df)
@@ -1296,21 +1335,10 @@ def main():
         for r in failed:
             logger.warning(f"  {r['cpo_id']}: {r['error']}")
 
-    # Generate aggregated outputs unless per-CPO-only mode
-    if not args.per_cpo_only and all_sites:
-        print("\nGenerating aggregated outputs...")
-        logger.info("Generating aggregated outputs...")
-        
-        # Concatenate all dataframes
-        agg_sites = pd.concat(all_sites, ignore_index=True) if all_sites else pd.DataFrame()
-        agg_evses = pd.concat(all_evses, ignore_index=True) if all_evses else pd.DataFrame()
-        agg_conns = pd.concat(all_conns, ignore_index=True) if all_conns else pd.DataFrame()
-        
-        # Export aggregated files
-        run_label = f"{RUN_TS}_aggregated"
-        export_outputs(agg_sites, agg_evses, agg_conns, run_label=run_label)    # Export processing summary (remove DataFrames for JSON serialization)
-        print(f"✓ Aggregated GeoJSON created with {len(agg_sites)} sites")
-        
+    # Aggregated output generation removed. Use Collate_qgis_data.py after runs to build aggregated CSV/basic/enriched GeoJSON.
+    # if not args.per_cpo_only and all_sites:  (deprecated)
+    #     pass
+
     summary_path = OUT_DIR / f"processing_summary_{RUN_TS}.json"
     clean_results = []
     for r in results:
