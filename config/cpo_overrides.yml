@@ -160,7 +160,7 @@ overrides:
   # -----------------------------
   GB-MFG:
     operator_name: "Motor Fuels Group"
-    ocpi_base: "file://data/static/mfg_locations.json"
+    ocpi_base: "file://data/static/GB-MFG_locations.json"
     raw_url: true
     enable_pagination: false
-    notes: "MFG Don't yet (14-Nov-25) have an Open Data API. They supply a json file extract via Customer Care <CustomerCare@motorfuelgroup.com> on request. Store the file locally and point to it via file:// URL."
+    notes: "MFG Don't yet (14-Nov-25) have an Open Data API. They supply a json file extract via Customer Care <CustomerCare@motorfuelgroup.com> on request. Store the file in data/downloaded, preprocess with preprocess_mfg_locations.py locally andthen this ocpi base via file:// URL will ingest it into the data."
