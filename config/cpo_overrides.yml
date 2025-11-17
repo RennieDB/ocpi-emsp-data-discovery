@@ -160,6 +160,8 @@ overrides:
   # -----------------------------
   GB-MFG:
     operator_name: "Motor Fuels Group"
+    operator_id: "GB-MFG"
+    website: "https://www.motorfuelgroup.com/electric-vehicle-charging/"
     ocpi_base: "file://data/static/GB-MFG_locations.json"
     raw_url: true
     enable_pagination: false
@@ -208,3 +210,22 @@ overrides:
     headers: {}
     enable_pagination: false
     notes: "Clenergy development PCPR locations endpoint (OCPI-style). No authentication specified; raw_url prevents suffix appending."
+
+  # -----------------------------
+  # Connected Kerb (UK)
+  # -----------------------------
+  GB-CK0:
+    operator_name: "Connected Kerb"
+    operator_id: "GB-CK0"
+    website: "https://www.connectedkerb.com/"
+    ocpi_base: "https://api.cpms.connectedkerb.co.uk/api/2.2.1/v1/charging-pools"
+    raw_url: true
+    headers:
+      Authorization: "{{SECRET:CONNECTED_KERB_TOKEN}}"
+      Accept: "application/json"
+    query_params:
+      countryCode: "GB"
+    enable_pagination: true
+    pagination_size: 300          # adjust if API enforces lower
+    pagination_mode: "offset"     # custom flag
+    notes: "Charging pools endpoint with embedded EVSEs/connectors. Uses offset+limit pagination until totalCount reached. Auth is raw token."

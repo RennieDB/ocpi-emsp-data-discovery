@@ -275,6 +275,7 @@ def build_cpo_source_table(df_ops: pd.DataFrame, overrides: dict) -> pd.DataFram
     df["raw_url"] = False
     df["enable_pagination"] = False
     df["pagination_size"] = 1000
+    df["pagination_mode"] = "standard"  # NEW: pagination mode (standard|offset)
     
     # apply overrides
     for override_key, config in (overrides.get("overrides", {}) or {}).items():
@@ -302,6 +303,7 @@ def build_cpo_source_table(df_ops: pd.DataFrame, overrides: dict) -> pd.DataFram
             df.loc[mask, "raw_url"] = config.get("raw_url", False)
             df.loc[mask, "enable_pagination"] = config.get("enable_pagination", False)
             df.loc[mask, "pagination_size"] = config.get("pagination_size", 1000)
+            df.loc[mask, "pagination_mode"] = config.get("pagination_mode", "standard")
             # IMPORTANT: Use the clean override key for output filenames
             df.loc[mask, "operatorId"] = override_key
         else:
@@ -317,7 +319,8 @@ def build_cpo_source_table(df_ops: pd.DataFrame, overrides: dict) -> pd.DataFram
                 "query_params": config.get("query_params"),
                 "raw_url": config.get("raw_url", False),
                 "enable_pagination": config.get("enable_pagination", False),
-                "pagination_size": config.get("pagination_size", 1000)
+                "pagination_size": config.get("pagination_size", 1000),
+                "pagination_mode": config.get("pagination_mode", "standard")
             }])], ignore_index=True)
     return df
 
@@ -333,6 +336,7 @@ def fetch_ocpi_locations(
     raw_url: bool = False,                  # skip URL manipulation, use ocpi_base as-is
     enable_pagination: bool = False,        # enable pagination for APIs that support it
     pagination_size: int = 1000,            # page size for paginated requests
+    pagination_mode: str = "standard",     # NEW: 'standard' (existing) or 'offset'
 ) -> Optional[List[dict]]:
     # Local file shortcut
     if raw_url and (ocpi_base.startswith("file://") or ocpi_base.lower().endswith(".json")):
@@ -454,6 +458,77 @@ def fetch_ocpi_locations(
 
     # Pagination path
     if enable_pagination:
+        # --- Offset mode (e.g. Connected Kerb charging-pools) ---
+        if pagination_mode == "offset":
+            logger.info(f"Offset pagination mode active for {ocpi_base} (batch size {pagination_size})")
+            all_items: List[dict] = []
+            offset = 0
+            while True:
+                req_params = {"offset": offset, "limit": pagination_size}
+                if (limit is not None) and (limit > 0):
+                    # Cap batch size if approaching overall limit
+                    remaining = limit - len(all_items)
+                    if remaining <= 0:
+                        logger.info(f"Reached overall limit {limit}")
+                        break
+                    if remaining < req_params["limit"]:
+                        req_params["limit"] = remaining
+                if extra_params:
+                    req_params.update(extra_params)
+                if extra_query:
+                    req_params.update(extra_query)
+                try:
+                    r = session.get(ocpi_base, headers=req_headers, params=req_params, timeout=timeout)
+                    preq = r.request
+                    logger.debug(f"Outgoing request: {preq.method} {preq.url}")
+                    if r.status_code == 401:
+                        logger.warning(f"401 Unauthorized body: {r.text[:300]}")
+                        break
+                    r.raise_for_status()
+                except Exception as e:
+                    logger.warning(f"Offset fetch failed (offset={offset}): {e}")
+                    break
+                # Rate-limit / tracing headers
+                rl_lim = r.headers.get("x-ratelimit-limit")
+                rl_rem = r.headers.get("x-ratelimit-remaining")
+                rl_reset = r.headers.get("x-ratelimit-reset")
+                corr_id = r.headers.get("x-correlation-id")
+                if rl_lim or rl_rem:
+                    logger.debug(f"RateLimit limit={rl_lim} remaining={rl_rem} reset={rl_reset} corr={corr_id}")
+                payload = None
+                try:
+                    payload = r.json()
+                except Exception as je:
+                    logger.warning(f"JSON decode failed at offset {offset}: {je}")
+                    break
+                data_block = []
+                if isinstance(payload, dict):
+                    data_block = payload.get("data") or []
+                    pagination_meta = payload.get("pagination", {}) or {}
+                    total_count = pagination_meta.get("totalCount")
+                elif isinstance(payload, list):
+                    data_block = payload
+                    total_count = None
+                else:
+                    logger.warning("Unexpected payload type; stopping offset pagination")
+                    break
+                batch_size = len(data_block)
+                if batch_size == 0:
+                    logger.info(f"Empty batch at offset {offset}; ending.")
+                    break
+                all_items.extend(data_block)
+                logger.debug(f"Fetched batch offset={offset} size={batch_size} accumulated={len(all_items)}")
+                if limit is not None and len(all_items) >= limit:
+                    logger.info(f"Overall limit {limit} reached; stopping.")
+                    all_items = all_items[:limit]
+                    break
+                if total_count is not None and (offset + batch_size) >= total_count:
+                    logger.info("Reached totalCount boundary; stopping.")
+                    break
+                # Advance offset by batch_size (handles APIs with fixed or variable batch size)
+                offset += batch_size
+            return all_items if all_items else None
+        # --- Standard mode (existing behaviour) ---
         return _fetch_paginated_locations(
             urls, session, req_headers, limit, extra_params, extra_query,
             pagination_size, timeout, retries
@@ -1046,6 +1121,7 @@ def process_single_cpo(cpo_row: dict, args, region_poly=None, secrets: Optional[
         raw_url = cpo_row.get("raw_url", False)
         enable_pagination = cpo_row.get("enable_pagination", False)
         pagination_size = cpo_row.get("pagination_size", 1000)
+        pagination_mode = cpo_row.get("pagination_mode", "standard")
         
         if secrets:
             # Build headers with secret resolution
@@ -1133,7 +1209,8 @@ def process_single_cpo(cpo_row: dict, args, region_poly=None, secrets: Optional[
                 extra_query=extra_query,
                 raw_url=raw_url,
                 enable_pagination=enable_pagination,
-                pagination_size=pagination_size
+                pagination_size=pagination_size,
+                pagination_mode=pagination_mode,
             )
             save_json(cache_path, locs or {"error": "no_data"})
 
