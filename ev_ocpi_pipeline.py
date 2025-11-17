@@ -7,6 +7,8 @@ import logging
 import os
 import sys
 import re
+import time  # ADDED: for backoff/throttle sleep
+import random  # ADDED: jitter for backoff
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -39,6 +41,13 @@ DEFAULT_HEADERS = {
 # Corrected placeholder regex: {{SECRET:KEY}} or {{ENV:VAR}}
 SECRET_PATTERN = re.compile(r"\{\{\s*(SECRET|ENV)\s*:\s*([A-Za-z0-9_]+)\s*\}\}")
 
+# NEW: custom exception to signal incomplete pagination (e.g., persistent 429)
+class PaginationIncomplete(Exception):
+    def __init__(self, partial_data: Optional[List[dict]], message: str):
+        super().__init__(message)
+        self.partial_data = partial_data or []
+        self.message = message
+
 # --- OCPI to OCM Mapping Tables ---
 OCPI_TO_OCM_PLUG = {
     "IEC_62196_T2": {"ConnectionTypeID": 25, "Title": "Type 2 (Socket Only)", "FormalName": "IEC 62196-2 Type 2"},
@@ -61,11 +70,11 @@ HUMAN_STANDARD = {
 }
 
 # --- Colour palette for dominant power level (QGIS/Folium/Leaflet) ---
-# 7-bucket scheme: DC_350+, DC_150-349, DC_45-150, DC_<45, AC_22kW, AC_<=7kW, Unknown
+# 7-bucket scheme: DC_350+, DC_150-349, DC_45-149, DC_<45, AC_22kW, AC_<=7kW, Unknown
 COLOR_BY_LEVEL = {
     "DC_350+":   "#FF4500",  # vivid orange-red (ultra-rapid 350kW+)
     "DC_150-349":"#FF7F00",  # orange        (rapid 150–349)
-    "DC_45-150": "#8E23F1",  # purple        (rapid 45–150 (<150 actually))
+    "DC_45-149": "#8E23F1",  # purple        (rapid 45–149 (<150 actually))
     "DC_<45":    "#9d7fd3",  # new bucket    (sub-rapid <45 kW DC)
     "AC_22kW":   "#1F77B4",  # blue          (fast 11/22 grouped here)
     "AC_<=7kW":  "#2CA02C",  # green         (destination/slow)
@@ -276,6 +285,9 @@ def build_cpo_source_table(df_ops: pd.DataFrame, overrides: dict) -> pd.DataFram
     df["enable_pagination"] = False
     df["pagination_size"] = 1000
     df["pagination_mode"] = "standard"  # NEW: pagination mode (standard|offset)
+    # NEW: throttle/backoff defaults
+    df["throttle_seconds"] = 0.0
+    df["backoff_base"] = 0.0
     
     # apply overrides
     for override_key, config in (overrides.get("overrides", {}) or {}).items():
@@ -304,6 +316,9 @@ def build_cpo_source_table(df_ops: pd.DataFrame, overrides: dict) -> pd.DataFram
             df.loc[mask, "enable_pagination"] = config.get("enable_pagination", False)
             df.loc[mask, "pagination_size"] = config.get("pagination_size", 1000)
             df.loc[mask, "pagination_mode"] = config.get("pagination_mode", "standard")
+            # NEW: propagate throttle/backoff if provided
+            df.loc[mask, "throttle_seconds"] = config.get("throttle_seconds", 0.0)
+            df.loc[mask, "backoff_base"] = config.get("backoff_base", 0.0)
             # IMPORTANT: Use the clean override key for output filenames
             df.loc[mask, "operatorId"] = override_key
         else:
@@ -320,7 +335,9 @@ def build_cpo_source_table(df_ops: pd.DataFrame, overrides: dict) -> pd.DataFram
                 "raw_url": config.get("raw_url", False),
                 "enable_pagination": config.get("enable_pagination", False),
                 "pagination_size": config.get("pagination_size", 1000),
-                "pagination_mode": config.get("pagination_mode", "standard")
+                "pagination_mode": config.get("pagination_mode", "standard"),
+                "throttle_seconds": config.get("throttle_seconds", 0.0),  # NEW
+                "backoff_base": config.get("backoff_base", 0.0)           # NEW
             }])], ignore_index=True)
     return df
 
@@ -337,6 +354,8 @@ def fetch_ocpi_locations(
     enable_pagination: bool = False,        # enable pagination for APIs that support it
     pagination_size: int = 1000,            # page size for paginated requests
     pagination_mode: str = "standard",     # NEW: 'standard' (existing) or 'offset'
+    throttle_seconds: float = 0.0,          # NEW: fixed delay between successful page fetches
+    backoff_base: float = 0.0               # NEW: base multiplier for exponential backoff on 429/errors
 ) -> Optional[List[dict]]:
     # Local file shortcut
     if raw_url and (ocpi_base.startswith("file://") or ocpi_base.lower().endswith(".json")):
@@ -458,80 +477,83 @@ def fetch_ocpi_locations(
 
     # Pagination path
     if enable_pagination:
-        # --- Offset mode (e.g. Connected Kerb charging-pools) ---
         if pagination_mode == "offset":
-            logger.info(f"Offset pagination mode active for {ocpi_base} (batch size {pagination_size})")
-            all_items: List[dict] = []
-            offset = 0
-            while True:
-                req_params = {"offset": offset, "limit": pagination_size}
-                if (limit is not None) and (limit > 0):
-                    # Cap batch size if approaching overall limit
-                    remaining = limit - len(all_items)
-                    if remaining <= 0:
-                        logger.info(f"Reached overall limit {limit}")
+            # --- Offset mode (e.g. Connected Kerb charging-pools) ---
+            if pagination_mode == "offset":
+                logger.info(f"Offset pagination mode active for {ocpi_base} (batch size {pagination_size})")
+                all_items: List[dict] = []
+                offset = 0
+                while True:
+                    req_params = {"offset": offset, "limit": pagination_size}
+                    if (limit is not None) and (limit > 0):
+                        # Cap batch size if approaching overall limit
+                        remaining = limit - len(all_items)
+                        if remaining <= 0:
+                            logger.info(f"Reached overall limit {limit}")
+                            break
+                        if remaining < req_params["limit"]:
+                            req_params["limit"] = remaining
+                    if extra_params:
+                        req_params.update(extra_params)
+                    if extra_query:
+                        req_params.update(extra_query)
+                    try:
+                        r = session.get(ocpi_base, headers=req_headers, params=req_params, timeout=timeout)
+                        preq = r.request
+                        logger.debug(f"Outgoing request: {preq.method} {preq.url}")
+                        if r.status_code == 401:
+                            logger.warning(f"401 Unauthorized body: {r.text[:300]}")
+                            break
+                        r.raise_for_status()
+                    except Exception as e:
+                        logger.warning(f"Offset fetch failed (offset={offset}): {e}")
                         break
-                    if remaining < req_params["limit"]:
-                        req_params["limit"] = remaining
-                if extra_params:
-                    req_params.update(extra_params)
-                if extra_query:
-                    req_params.update(extra_query)
-                try:
-                    r = session.get(ocpi_base, headers=req_headers, params=req_params, timeout=timeout)
-                    preq = r.request
-                    logger.debug(f"Outgoing request: {preq.method} {preq.url}")
-                    if r.status_code == 401:
-                        logger.warning(f"401 Unauthorized body: {r.text[:300]}")
+                    # Rate-limit / tracing headers
+                    rl_lim = r.headers.get("x-ratelimit-limit")
+                    rl_rem = r.headers.get("x-ratelimit-remaining")
+                    rl_reset = r.headers.get("x-ratelimit-reset")
+                    corr_id = r.headers.get("x-correlation-id")
+                    if rl_lim or rl_rem:
+                        logger.debug(f"RateLimit limit={rl_lim} remaining={rl_rem} reset={rl_reset} corr={corr_id}")
+                    payload = None
+                    try:
+                        payload = r.json()
+                    except Exception as je:
+                        logger.warning(f"JSON decode failed at offset {offset}: {je}")
                         break
-                    r.raise_for_status()
-                except Exception as e:
-                    logger.warning(f"Offset fetch failed (offset={offset}): {e}")
-                    break
-                # Rate-limit / tracing headers
-                rl_lim = r.headers.get("x-ratelimit-limit")
-                rl_rem = r.headers.get("x-ratelimit-remaining")
-                rl_reset = r.headers.get("x-ratelimit-reset")
-                corr_id = r.headers.get("x-correlation-id")
-                if rl_lim or rl_rem:
-                    logger.debug(f"RateLimit limit={rl_lim} remaining={rl_rem} reset={rl_reset} corr={corr_id}")
-                payload = None
-                try:
-                    payload = r.json()
-                except Exception as je:
-                    logger.warning(f"JSON decode failed at offset {offset}: {je}")
-                    break
-                data_block = []
-                if isinstance(payload, dict):
-                    data_block = payload.get("data") or []
-                    pagination_meta = payload.get("pagination", {}) or {}
-                    total_count = pagination_meta.get("totalCount")
-                elif isinstance(payload, list):
-                    data_block = payload
-                    total_count = None
-                else:
-                    logger.warning("Unexpected payload type; stopping offset pagination")
-                    break
-                batch_size = len(data_block)
-                if batch_size == 0:
-                    logger.info(f"Empty batch at offset {offset}; ending.")
-                    break
-                all_items.extend(data_block)
-                logger.debug(f"Fetched batch offset={offset} size={batch_size} accumulated={len(all_items)}")
-                if limit is not None and len(all_items) >= limit:
-                    logger.info(f"Overall limit {limit} reached; stopping.")
-                    all_items = all_items[:limit]
-                    break
-                if total_count is not None and (offset + batch_size) >= total_count:
-                    logger.info("Reached totalCount boundary; stopping.")
-                    break
-                # Advance offset by batch_size (handles APIs with fixed or variable batch size)
-                offset += batch_size
-            return all_items if all_items else None
-        # --- Standard mode (existing behaviour) ---
+                    data_block = []
+                    if isinstance(payload, dict):
+                        data_block = payload.get("data") or []
+                        pagination_meta = payload.get("pagination", {}) or {}
+                        total_count = pagination_meta.get("totalCount")
+                    elif isinstance(payload, list):
+                        data_block = payload
+                        total_count = None
+                    else:
+                        logger.warning("Unexpected payload type; stopping offset pagination")
+                        break
+                    batch_size = len(data_block)
+                    if batch_size == 0:
+                        logger.info(f"Empty batch at offset {offset}; ending.")
+                        break
+                    all_items.extend(data_block)
+                    logger.debug(f"Fetched batch offset={offset} size={batch_size} accumulated={len(all_items)}")
+                    if limit is not None and len(all_items) >= limit:
+                        logger.info(f"Overall limit {limit} reached; stopping.")
+                        all_items = all_items[:limit]
+                        break
+                    if total_count is not None and (offset + batch_size) >= total_count:
+                        logger.info("Reached totalCount boundary; stopping.")
+                        break
+                    # Advance offset by batch_size (handles APIs with fixed or variable batch size)
+                    offset += batch_size
+                return all_items if all_items else None
+        # --- Standard mode with backoff/throttle ---
         return _fetch_paginated_locations(
             urls, session, req_headers, limit, extra_params, extra_query,
-            pagination_size, timeout, retries
+            pagination_size, timeout, retries,
+            throttle_seconds=throttle_seconds,
+            backoff_base=backoff_base
         )
 
     # --- Non-paginated fetch ---
@@ -584,37 +606,54 @@ def _fetch_paginated_locations(
     extra_query: Optional[dict],
     pagination_size: int,
     timeout: int,
-    retries: int
+    retries: int,
+    throttle_seconds: float = 0.0,
+    backoff_base: float = 0.0
 ) -> Optional[List[dict]]:
-    """Fetch locations using simple offset pagination.
-    Continues while each page returns >0 records; stops on empty page or overall limit."""
-    all_locations = []
+    """Fetch locations using offset pagination with 429 handling & backoff.
+    Raises PaginationIncomplete if a page ultimately fails after retries (partial data retained)."""
+    all_locations: List[dict] = []
     for url in urls:
         offset = 0
         total_fetched = 0
         page_count = 0
-        logger.info(f"Starting paginated fetch from {url} (requested page size: {pagination_size})")
+        logger.info(f"Starting paginated fetch from {url} (requested page size: {pagination_size}, throttle={throttle_seconds}s, backoff_base={backoff_base})")
         while True:
             page_count += 1
-            for attempt in range(retries + 1):
+            attempt = 0
+            while attempt <= retries:
                 try:
                     req_params = {"offset": offset, "limit": pagination_size}
                     if extra_params: req_params.update(extra_params)
                     if extra_query: req_params.update(extra_query)
-                    # Respect overall limit
                     if limit is not None and total_fetched >= limit:
                         logger.info(f"Reached overall limit {limit}")
                         return all_locations[:limit]
                     r = session.get(url, headers=req_headers, params=req_params, timeout=timeout)
-                    # Temporary Logging of sent request for Debugging
                     preq = r.request
                     logger.debug(f"Outgoing request: {preq.method} {preq.url}")
                     logger.debug("Outgoing headers:\n" + "\n".join(f"  {k}: {v}" for k,v in preq.headers.items()))
+                    # 429 handling
+                    if r.status_code == 429:
+                        retry_after_hdr = r.headers.get("Retry-After")
+                        # Derive sleep duration
+                        if retry_after_hdr:
+                            try:
+                                sleep_secs = float(retry_after_hdr)
+                            except ValueError:
+                                sleep_secs = (backoff_base or 1.5) * (attempt + 1)
+                        else:
+                            # exponential backoff + jitter
+                            base = backoff_base or 1.5
+                            sleep_secs = base * (attempt + 1) + random.uniform(0, 0.3)
+                        logger.warning(f"429 Too Many Requests (page {page_count} attempt {attempt+1}); sleeping {sleep_secs:.2f}s")
+                        time.sleep(sleep_secs)
+                        attempt += 1
+                        continue
                     if r.status_code == 401:
                         logger.warning(f"401 Unauthorized body: {r.text[:300]}")
                     r.raise_for_status()
                     data = r.json()
-                    page_locations = None
                     if isinstance(data, dict) and "data" in data:
                         page_locations = data["data"]
                     elif isinstance(data, list):
@@ -631,18 +670,27 @@ def _fetch_paginated_locations(
                     all_locations.extend(page_locations)
                     total_fetched += fetched_this_page
                     logger.debug(f"Page {page_count}: got {fetched_this_page} (total {total_fetched}) offset {offset}")
-                    # Advance offset by actual returned count (handles fixed 50 size)
                     offset += fetched_this_page
                     if limit is not None and total_fetched >= limit:
                         logger.info(f"Reached overall limit {limit}")
                         return all_locations[:limit]
-                    break
+                    # Throttle between successful pages if configured
+                    if throttle_seconds > 0:
+                        time.sleep(throttle_seconds)
+                    break  # success -> exit attempt loop
                 except Exception as e:
                     if attempt == retries:
                         logger.error(f"Page {page_count} failed after {retries+1} attempts: {e}")
-                        return all_locations if all_locations else None
+                        # Raise incomplete pagination to allow caller to mark CPO as error
+                        raise PaginationIncomplete(all_locations, f"Pagination incomplete at page {page_count}: {e}")
                     else:
-                        logger.warning(f"Attempt {attempt+1} failed for page {page_count}: {e}")
+                        # Generic error backoff
+                        base = backoff_base or 1.0
+                        sleep_secs = base * (attempt + 1) + random.uniform(0, 0.2)
+                        logger.warning(f"Attempt {attempt+1} failed for page {page_count}: {e}; sleeping {sleep_secs:.2f}s before retry")
+                        time.sleep(sleep_secs)
+                        attempt += 1
+            # continue to next page
         return all_locations
     logger.error("Pagination: no URLs processed successfully")
     return None
@@ -766,7 +814,7 @@ def _to_kw(row):
     return None
 
 def _level_bucket(row):
-    """7 buckets: DC_350+, DC_150-349, DC_45-150, DC_<45, AC_22kW, AC_<=7kW, Unknown."""
+    """7 buckets: DC_350+, DC_150-349, DC_45-149, DC_<45, AC_22kW, AC_<=7kW, Unknown."""
     kw = row.get("kw") or 0.0
     ptype = (row.get("power_type") or "").upper()
     if ptype == "DC":
@@ -775,7 +823,7 @@ def _level_bucket(row):
         if kw >= 150:
             return "DC_150-349"
         if kw >= 45:
-            return "DC_45-150"
+            return "DC_45-149"
         if kw > 0:
             return "DC_<45"
         return "Unknown"
@@ -979,7 +1027,7 @@ def export_outputs(sites_df, evses_df, conns_df, run_label: str):
         enriched["summary_hr"] = enriched["id"].apply(lambda sid: _summary_hr(sid, conns_df))
 
         # --- FLATTEN power buckets for QGIS legend/filter friendliness ---
-        FOR_BUCKETS = ["DC_350+", "DC_150-349", "DC_45-150", "DC_<45", "AC_22kW", "AC_<=7kW", "Unknown"]
+        FOR_BUCKETS = ["DC_350+", "DC_150-349", "DC_45-149", "DC_<45", "AC_22kW", "AC_<=7kW", "Unknown"]
         for b in FOR_BUCKETS:
             if b not in enriched.columns:
                 enriched[b] = 0  # ensure column exists even if pivot had no rows
@@ -1017,7 +1065,7 @@ def export_outputs(sites_df, evses_df, conns_df, run_label: str):
                 "by_standard": {k: safe_int(r.get(k)) for k in HUMAN_STANDARD.keys() if k in enriched.columns}
             }
             # Add flat power-bucket counts as top-level attributes
-            for b in ["DC_350+", "DC_150-349", "DC_45-150", "DC_<45", "AC_22kW", "AC_<=7kW", "Unknown"]:
+            for b in ["DC_350+", "DC_150-349", "DC_45-149", "DC_<45", "AC_22kW", "AC_<=7kW", "Unknown"]:
                 props[b] = safe_int(r.get(b))
             # Optional alias
             props["power_bucket"] = r.get("power_bucket")
@@ -1122,6 +1170,9 @@ def process_single_cpo(cpo_row: dict, args, region_poly=None, secrets: Optional[
         enable_pagination = cpo_row.get("enable_pagination", False)
         pagination_size = cpo_row.get("pagination_size", 1000)
         pagination_mode = cpo_row.get("pagination_mode", "standard")
+        # NEW: read throttle & backoff
+        throttle_seconds = cpo_row.get("throttle_seconds", 0.0)
+        backoff_base = cpo_row.get("backoff_base", 0.0)
         
         if secrets:
             # Build headers with secret resolution
@@ -1211,6 +1262,8 @@ def process_single_cpo(cpo_row: dict, args, region_poly=None, secrets: Optional[
                 enable_pagination=enable_pagination,
                 pagination_size=pagination_size,
                 pagination_mode=pagination_mode,
+                throttle_seconds=throttle_seconds,
+                backoff_base=backoff_base,
             )
             save_json(cache_path, locs or {"error": "no_data"})
 
@@ -1260,6 +1313,14 @@ def process_single_cpo(cpo_row: dict, args, region_poly=None, secrets: Optional[
         # Store data for potential aggregation
         result["data"] = (sites_df, evses_df, conns_df)
         
+    except PaginationIncomplete as pe:
+        result["error"] = pe.message
+        logger.error(f"[{cpo_id}] Pagination incomplete: {pe.message}")
+        # Persist partial data for inspection
+        save_json(CACHE_DIR / f"{cpo_id}_locations_partial.json", pe.partial_data)
+        if not args.continue_on_error:
+            # propagate if strict mode
+            raise
     except Exception as e:
         result["error"] = str(e)
         logger.error(f"[{cpo_id}] Error processing: {e}", exc_info=True)
@@ -1355,7 +1416,7 @@ def export_cpo_outputs(sites_df, evses_df, conns_df, cpo_id: str, run_label: str
             enriched["summary_hr"] = enriched["id"].apply(lambda sid: _summary_hr(sid, conns_enriched))
 
             # --- FLATTEN power buckets for QGIS legend/filter friendliness ---
-            FOR_BUCKETS = ["DC_350+", "DC_150-349", "DC_45-150", "DC_<45", "AC_22kW", "AC_<=7kW", "Unknown"]
+            FOR_BUCKETS = ["DC_350+", "DC_150-349", "DC_45-149", "DC_<45", "AC_22kW", "AC_<=7kW", "Unknown"]
             for b in FOR_BUCKETS:
                 if b not in enriched.columns:
                     enriched[b] = 0
@@ -1392,7 +1453,7 @@ def export_cpo_outputs(sites_df, evses_df, conns_df, cpo_id: str, run_label: str
                     "by_standard": {k: safe_int(r.get(k)) for k in HUMAN_STANDARD.keys() if k in enriched.columns}
                 }
                 # Add flat power-bucket counts as top-level attributes
-                for b in ["DC_350+", "DC_150-349", "DC_45-150", "DC_<45", "AC_22kW", "AC_<=7kW", "Unknown"]:
+                for b in ["DC_350+", "DC_150-349", "DC_45-149", "DC_<45", "AC_22kW", "AC_<=7kW", "Unknown"]:
                     props[b] = safe_int(r.get(b))
                 # Optional alias
                 props["power_bucket"] = r.get("power_bucket")
