@@ -2,27 +2,31 @@
 
 ## Overview
 
-The EV OCPI Pipeline is a Python application that discovers, fetches, and normalizes electric vehicle charging point data from UK charging point operators (CPOs) using the OCPI (Open Charge Point Interface) standard. It provides a repeatable monthly data collection process for EV charging infrastructure analysis with support for incremental updates and testing modes.
+The EV OCPI Pipeline is a Python application that discovers, fetches, and normalizes electric vehicle charging point data from UK charging point operators (CPOs) using the OCPI (Open Charge Point Interface) standard. It now adopts a modular architecture (Phases 1–4 refactor) replacing the previous monolithic script while preserving CLI flags and output formats. A run manifest snapshot and structured dataclass summaries (Phase 5) were introduced.
 
 ## Key Features
 
 - **Automated Discovery**: Fetches operator registry from EV Roam UK
-- **OCPI Integration**: Retrieves charging location data via standardized OCPI 2.2+ APIs
+- **OCPI Integration**: Retrieves charging location data via standardized OCPI 2.2+ APIs with version negotiation
 - **Per-CPO Processing**: Individual operator processing with error isolation and resilience
 - **Delta Mode**: Incremental updates using date-based filtering for efficient data collection
 - **Intelligent Caching**: Age-based cache management with configurable refresh policies
 - **Testing Controls**: Configurable limits for development and testing scenarios
 - **Geographic Filtering**: Supports regional filtering using GeoJSON boundary files
-- **Multi-format Export**: Dual output modes - per-CPO and aggregated datasets
-- **Enhanced GeoJSON**: Enriched location data with power levels, status, and styling
-- **Comprehensive Logging**: Detailed logging with configurable verbosity levels
-- **Flexible Configuration**: YAML-based operator overrides with secret management
-- **Secure Authentication**: Environment variable and secret file support for API keys
+- **Per-CPO Export**: Focus on per-CPO outputs (aggregated legacy export deprecated; use external `Collate_qgis_data.py` for aggregation)
+- **Enhanced GeoJSON**: Enriched location data with power levels, status, and styling (unchanged property names)
+- **Comprehensive Logging**: Plain-text logging with configurable verbosity levels
+- **Flexible Configuration**: YAML-based operator overrides with secret/env placeholder resolution
+- **Secure Authentication**: Secrets file renamed to `pipeline_secrets.py` to avoid stdlib shadowing
 - **Error Resilience**: Continue processing on individual CPO failures with detailed reporting
+- **Pagination Support**: Dedicated pagination module with backoff and partial recovery
+- **Run Manifest**: Snapshot JSON `run_manifest_{timestamp}.json` written before processing
+- **Structured Results**: Dataclasses `CPOResult` and `RunResult` for summaries
 
 ## Architecture
 
 ### Data Flow
+
 1. **Discovery Phase**: Fetch UK operator registry from EV Roam
 2. **Configuration**: Load operator overrides, secrets, and regional boundaries
 3. **Delta Processing**: Calculate time window for incremental updates (default: last 72 hours)
@@ -32,20 +36,45 @@ The EV OCPI Pipeline is a Python application that discovers, fetches, and normal
 7. **Export**: Generate timestamped CSV and GeoJSON outputs
 
 ### Data Structure
+
 The pipeline normalizes OCPI data into three related tables:
+
 - **Sites**: Charging locations with coordinates and metadata
 - **EVSEs**: Electric Vehicle Supply Equipment units
 - **Connectors**: Individual charging connectors with power specifications
 
+## Module Structure
+
+| Module | Purpose |
+|--------|---------|
+| `constants.py` | Shared constants (color palettes, buckets, API defaults) |
+| `enrichment.py` | GeoJSON enrichment (power/status buckets, styling) |
+| `discovery.py` | EV Roam registry fetch + overrides merge |
+| `regions.py` | Region GeoJSON load & spatial filtering |
+| `fetch.py` | OCPI locations fetch + versions negotiation logic |
+| `pagination.py` | Offset pagination, 429 handling, backoff, partial exception types |
+| `normalise.py` | OCPI → Sites/EVSEs/Connectors DataFrame normalization |
+| `quality.py` | Data quality summary logging |
+| `pipeline_secrets.py` | Secrets/env placeholder resolution, using secrets.yml |
+| `logging_config.py` | Central logging configuration setup |
+| `results.py` | Dataclasses for structured run and CPO summaries |
+| `ev_ocpi_pipeline.py` | Thin orchestration layer / CLI entrypoint |
+| `Collate_qgis_data.py` | External optional post-run aggregation (unchanged) |
+
+Legacy duplicate logic (pagination, versions negotiation, enrichment, discovery, region filtering, data quality, export aggregation) was removed from `ev_ocpi_pipeline.py`.
+
 ## Installation & Setup
 
 ### Dependencies
+
 Install required packages from [`requirements.txt`](requirements.txt):
+
 ```bash
 pip install -r requirements.txt
-```
+```text
 
 Required packages:
+
 - `requests` - HTTP client for API calls
 - `pandas` - Data manipulation and analysis
 - `pyyaml` - YAML configuration parsing
@@ -55,6 +84,7 @@ Required packages:
 ### Configuration Files
 
 #### Secrets Management ([`config/secrets.yml`](config/secrets.yml))
+
 Store sensitive API credentials (excluded from version control):
 
 ```yaml
@@ -67,6 +97,7 @@ ANOTHER_PROVIDER_KEY: "your-other-key"
 **Important**: Add `config/secrets.yml` to your `.gitignore` to prevent credential exposure.
 
 #### Operator Overrides ([`config/cpo_overrides.yml`](config/cpo_overrides.yml))
+
 Configure OCPI endpoints and authentication for each operator:
 
 ```yaml
@@ -86,10 +117,12 @@ overrides:
 ```
 
 **Placeholder Syntax**:
+
 - `{{SECRET:KEY_NAME}}` - References `config/secrets.yml`
 - `{{ENV:VARIABLE_NAME}}` - References environment variables
 
 #### Regional Boundaries ([`config/regions.geojson`](config/regions.geojson))
+
 Define geographic regions for filtering (GeoJSON FeatureCollection format):
 
 ```json
@@ -194,39 +227,45 @@ python ev_ocpi_pipeline.py --use-cache --upd-cache 7 --continue-on-error -v
 ## Key Functions
 
 ### Data Discovery
+
 - [`fetch_evroam_register()`](ev_ocpi_pipeline.py): Retrieves UK operator registry
 - [`filter_evroam_uk_operators()`](ev_ocpi_pipeline.py): Normalizes operator data
 - [`build_cpo_source_table()`](ev_ocpi_pipeline.py): Combines registry with manual overrides
 
 ### OCPI Integration
+
 - [`fetch_ocpi_locations()`](ev_ocpi_pipeline.py): Fetches location data with header resolution and date filtering
 - [`normalise_locations()`](ev_ocpi_pipeline.py): Converts OCPI format to tabular structure
 
 ### Security & Configuration
+
 - [`load_secrets()`](ev_ocpi_pipeline.py): Loads credentials from secrets.yml
 - [`resolve_placeholders()`](ev_ocpi_pipeline.py): Resolves {{SECRET:}} and {{ENV:}} placeholders
 
 ### Geographic Processing
+
 - [`load_regions()`](ev_ocpi_pipeline.py): Loads GeoJSON boundary definitions
 - [`apply_region_filter()`](ev_ocpi_pipeline.py): Filters locations by geographic boundaries
 
 ### Per-CPO Processing
+
 - [`process_single_cpo()`](ev_ocpi_pipeline.py): Process individual CPO with error isolation
 - [`export_cpo_outputs()`](ev_ocpi_pipeline.py): Generate per-CPO files with enriched GeoJSON
 
-### Cache Management
+### Cache Management Function
+
 - [`is_cache_fresh()`](ev_ocpi_pipeline.py): Age-based cache validation
 - [`save_json()`](ev_ocpi_pipeline.py): Stores raw API responses with timestamp
 
 ### Data Management
+
 - [`setup_logging()`](ev_ocpi_pipeline.py): Configures logging system
-- [`export_outputs()`](ev_ocpi_pipeline.py): Generates aggregated CSV and GeoJSON outputs
-- [`log_data_quality()`](ev_ocpi_pipeline.py): Data quality validation and reporting
 
 ## Output Structure
 
 ### Directory Layout
-```
+
+```text
 data/
 ├── cache/          # Raw API responses (simple per-CPO caching)
 │   ├── {cpo_id}_locations.json        # Current cache files
@@ -239,11 +278,11 @@ data/
     │   ├── {CPO_ID}_connectors_{TIMESTAMP}.csv
     │   ├── {CPO_ID}_sites_{TIMESTAMP}.geojson
     │   └── {CPO_ID}_sites_{TIMESTAMP}_enriched.geojson
-    ├── ocpi_{YYYYMMDDTHHMMSSZ}_sites.csv      # Aggregated outputs
-    ├── ocpi_{YYYYMMDDTHHMMSSZ}_evses.csv
-    ├── ocpi_{YYYYMMDDTHHMMSSZ}_connectors.csv
-    ├── ocpi_{YYYYMMDDTHHMMSSZ}_sites.geojson
-    ├── ocpi_{YYYYMMDDTHHMMSSZ}_sites_enriched.geojson
+    ├── ocpi_{YYYYMMDDTHHMMSSZ}_sites.csv      # Deprecated aggregated outputs (removed in refactor; generate via Collate_qgis_data.py if needed)
+    ├── ocpi_{YYYYMMDDTHHMMSSZ}_evses.csv      # Deprecated
+    ├── ocpi_{YYYYMMDDTHHMMSSZ}_connectors.csv # Deprecated
+    ├── ocpi_{YYYYMMDDTHHMMSSZ}_sites.geojson  # Deprecated
+    ├── ocpi_{YYYYMMDDTHHMMSSZ}_sites_enriched.geojson # Deprecated
     └── processing_summary_{YYYYMMDDTHHMMSSZ}.json
 
 logs/
@@ -258,6 +297,7 @@ config/
 ### CSV Schema
 
 #### Sites Table
+
 - `cpo_id`, `cpo_name` - Operator identification
 - `id`, `name`, `address`, `city`, `postal_code`, `country` - Location details
 - `coordinates_lat`, `coordinates_lon` - Geographic coordinates
@@ -266,12 +306,14 @@ config/
 - `owner` - Site operator/owner information
 
 #### EVSEs Table
+
 - `cpo_id`, `location_id`, `evse_uid` - Hierarchical identifiers
 - `status`, `capabilities` - Operational state and features
 - `floor_level`, `physical_reference` - Physical location details
 - `last_updated` - OCPI timestamp
 
 #### Connectors Table
+
 - `cpo_id`, `location_id`, `evse_uid`, `connector_id` - Hierarchical identifiers
 - `standard`, `format`, `power_type` - Connector specifications
 - `max_voltage`, `max_amperage`, `max_electric_power` - Power ratings
@@ -283,11 +325,13 @@ config/
 The pipeline generates two types of GeoJSON files:
 
 #### Basic GeoJSON (`*_sites.geojson`)
+
 - Standard site information with coordinates
 - Compatible with all GIS applications
 - Direct conversion from sites CSV data
 
 #### Enriched GeoJSON (`*_sites_enriched.geojson`)
+
 - **Power Analysis**: Dominant power level classification (DC_350+, DC_150-349, DC_50-149, AC_22kW, AC_<=7kW)
 - **Status Aggregation**: Site-level status derived from EVSE states (On Site, InOperative, Planned, Removed)
 - **Connector Statistics**: Total counts, max/avg power ratings
@@ -297,6 +341,7 @@ The pipeline generates two types of GeoJSON files:
 - **CPO Identification**: Every feature includes `cpo_id` and `cpo_name` properties
 
 #### Power Level Color Scheme
+
 - **DC 350+ kW**: `#FF4500` (Orange-red - Ultra-rapid)
 - **DC 150-349 kW**: `#FF7F00` (Orange - Rapid)
 - **DC 50-149 kW**: `#8A2BE2` (Purple - Rapid)  
@@ -307,6 +352,7 @@ The pipeline generates two types of GeoJSON files:
 ### Processing Summary
 
 Each run generates a `processing_summary_{TIMESTAMP}.json` file containing:
+
 - Total CPO processing statistics
 - Individual CPO results (success/failure, data counts)
 - Error details for failed processors
@@ -316,24 +362,27 @@ Each run generates a `processing_summary_{TIMESTAMP}.json` file containing:
 
 ### Setting Up New Operators
 
-1. **Add to secrets.yml** (if authentication required):
-```yaml
-NEW_OPERATOR_KEY: "your-api-key-here"
-```
+#### **Add to secrets.yml** (if authentication required)
 
-2. **Add to cpo_overrides.yml**:
-```yaml
-overrides:
-  GB-NEW:
-    operator_name: "New Operator Ltd"
-    website: "https://newoperator.com"
-    ocpi_base: "https://api.newoperator.com/ocpi/2.2"
-    headers:
-      X-API-Key: "{{SECRET:NEW_OPERATOR_KEY}}"
-    notes: "Added November 2025"
-```
+  ```yaml
+  NEW_OPERATOR_KEY: "your-api-key-here"
+  ```
+
+#### **Add to cpo_overrides.yml**
+
+  ```yaml
+  overrides:
+    GB-NEW:
+      operator_name: "New Operator Ltd"
+      website: "https://newoperator.com"
+      ocpi_base: "https://api.newoperator.com/ocpi/2.2"
+      headers:
+        X-API-Key: "{{SECRET:NEW_OPERATOR_KEY}}"
+      notes: "Added November 2025"
+  ```
 
 ### Environment Variable Usage
+
 Alternative to secrets.yml for containerized deployments:
 
 ```bash
@@ -342,15 +391,17 @@ export ECO_MOVEMENT_TOKEN="your_token_here"
 ```
 
 Reference in overrides:
+
 ```yaml
 headers:  Authorization: "Bearer {{ENV:ECO_MOVEMENT_TOKEN}}"
 ```
 
-## Cache Management
+## Cache Management Variables
 
 The pipeline implements an intelligent caching system for improved efficiency and development workflows.
 
 ### Cache Architecture
+
 - **Simple Per-CPO**: Each CPO has a single cache file (`{CPO_ID}_locations.json`)
 - **File-based Storage**: Caches stored in `data/cache/` directory
 - **Age-based Refresh**: Configurable cache expiration policies
@@ -382,13 +433,16 @@ python ev_ocpi_pipeline.py --use-cache --upd-cache 0
 ```
 
 ### Cache Age Reporting
+
 The system provides detailed cache age information in logs:
+
 - **Fresh cache**: `[GB-CPS] Using cached data from ... (age: 2.1 days, limit: 7 days)`
 - **Stale cache**: `[GB-CPS] Fetching from API (age: 8.3 days > limit: 7 days, refreshing)`
 
 ## Operational Modes
 
 ### Production Mode (Default)
+
 - **Delta Mode**: Enabled (last 72 hours)
 - **Limit**: 1000 locations per operator (testing safety)
 - **Logging**: WARNING level
@@ -396,23 +450,27 @@ The system provides detailed cache age information in logs:
 - **Usage**: `python ev_ocpi_pipeline.py`
 
 ### Cached Production Mode (Recommended)
+
 - **Delta Mode**: Enabled (last 72 hours)  
 - **Cache**: 7-day refresh policy
 - **Error Handling**: Continue on individual CPO failures
 - **Usage**: `python ev_ocpi_pipeline.py --use-cache --upd-cache 7 --continue-on-error -v`
 
 ### Full Collection Mode
+
 - **Delta Mode**: Disabled
 - **Limit**: None
 - **Logging**: INFO level
 - **Usage**: `python ev_ocpi_pipeline.py --no-since --no-limit -v`
 
 ### Per-CPO Only Mode
+
 - **Output**: Individual CPO files only (no aggregation)
 - **Error Isolation**: Full resilience to individual failures
 - **Usage**: `python ev_ocpi_pipeline.py --per-cpo-only --continue-on-error -v`
 
 ### Development Mode
+
 - **Delta Mode**: Custom range
 - **Limit**: Low (50-100)
 - **Cache**: Enabled for faster iteration
@@ -420,6 +478,7 @@ The system provides detailed cache age information in logs:
 - **Usage**: `python ev_ocpi_pipeline.py --limit 50 --use-cache --upd-cache 1 -vv`
 
 ### Discovery Mode
+
 - **Actions**: List operators and endpoints only
 - **Output**: `discovery_{timestamp}.csv`
 - **Usage**: `python ev_ocpi_pipeline.py --dry-run -v`
@@ -427,12 +486,14 @@ The system provides detailed cache age information in logs:
 ## Logging and Monitoring
 
 ### Log Levels
+
 - **WARNING** (default): Errors and important warnings
 - **INFO** (-v): Progress updates, counts, and API status
 - **DEBUG** (-vv): Detailed API interactions, headers (sanitized), and debugging
 
 ### Log Output Examples
-```
+
+```text
 2025-11-07T10:30:00Z | INFO | pipeline | Run started: 20251107T103000Z
 2025-11-07T10:30:01Z | INFO | pipeline | EV Roam returned 45 records
 2025-11-07T10:30:01Z | INFO | pipeline | Delta mode: date_from=2025-11-04T10:30:00Z date_to=2025-11-07T10:30:00Z
@@ -441,6 +502,7 @@ The system provides detailed cache age information in logs:
 ```
 
 ### Monitoring Key Metrics
+
 - **Operator Coverage**: Check discovery output for missing OCPI URLs
 - **Success Rate**: Monitor warnings for failed API calls
 - **Data Completeness**: Track site/EVSE/connector counts over time
@@ -449,30 +511,35 @@ The system provides detailed cache age information in logs:
 ## Technical Notes
 
 ### OCPI Compatibility
+
 - **Versions**: OCPI 2.2 and 2.2.1 with automatic fallback
 - **Response Formats**: Handles `{"data": [...]}`, direct arrays, `{"locations": [...]}`
 - **URL Variations**: Supports both full paths and base URLs with suffix appending
 - **Error Handling**: Implements retry logic with exponential backoff
 
 ### Delta Mode Implementation
+
 - **Default Window**: 72 hours (configurable via `DEFAULT_SINCE_HOURS`)
 - **Parameters**: Uses `date_from` and `date_to` query parameters
 - **Fallback**: Graceful degradation if provider doesn't support date filtering
 - **Timezone**: All operations in UTC with ISO-8601 formatting
 
 ### Security Features
+
 - **Credential Isolation**: Secrets stored separately from configuration
 - **Placeholder Resolution**: Runtime credential injection
 - **Environment Support**: Container-friendly environment variable support
 - **Git Safety**: Secrets automatically excluded from version control
 
 ### Per-CPO Architecture
+
 - **Error Isolation**: Individual CPO failures don't affect other operators
 - **Independent Processing**: Each CPO processed with separate error handling
 - **Flexible Output**: Choose between per-CPO only or combined output modes
 - **Progress Tracking**: Individual CPO success/failure reporting
 
 ### Performance Optimizations
+
 - **Connection Reuse**: `requests.Session` for persistent connections
 - **Configurable Timeouts**: Adjustable per-request timeouts
 - **Efficient Filtering**: Geographic filtering at pandas level
@@ -484,37 +551,43 @@ The system provides detailed cache age information in logs:
 ### Common Issues
 
 1. **Authentication Failures**
-   ```
+
+   ```text
    Solution: Verify secrets.yml contains correct keys and cpo_overrides.yml references them properly
    Debug: Run with -vv to see sanitized header information
    ```
 
 2. **Missing OCPI URLs**
-   ```
+
+   ```text
    Warning: "N operator(s) without OCPI base in overrides"
    Solution: Add entries to config/cpo_overrides.yml with ocpi_base URLs
    ```
 
 3. **Empty Delta Results**
-   ```
+
+   ```text
    Cause: No changes in the specified time window
    Solution: Use --no-since for full collection or adjust --since date
    ```
 
 4. **Geographic Filter Issues**
-   ```
+
+   ```text
    Cause: Region name not found in regions.geojson
    Solution: Check region names with --dry-run, add missing regions to GeoJSON
    ```
 
 5. **Secret Resolution Errors**
-   ```
+
+   ```text
    Error: "Missing SECRET 'KEY_NAME' in secrets.yml"
    Solution: Add missing key to secrets.yml or use {{ENV:VAR}} for environment variables
    ```
 
 6. **Cache Issues**
-   ```
+
+   ```text
    Issue: Using --upd-cache without --use-cache has no effect
    Solution: Always use both flags together: --use-cache --upd-cache 14
    
@@ -523,7 +596,8 @@ The system provides detailed cache age information in logs:
    ```
 
 7. **Per-CPO Processing Failures**
-   ```
+
+   ```text
    Issue: Individual CPOs failing and stopping entire run
    Solution: Use --continue-on-error to process all CPOs despite individual failures
    
@@ -532,7 +606,8 @@ The system provides detailed cache age information in logs:
    ```
 
 8. **GeoJSON Export Issues**
-   ```
+
+   ```text
    Issue: Missing coordinates in GeoJSON output
    Solution: Check for invalid lat/lon values in source data
    
@@ -552,7 +627,7 @@ python ev_ocpi_pipeline.py --network "GB-CPS" --limit 10 --use-cache --upd-cache
 # Check cache behavior (should use cache if fresh)
 python ev_ocpi_pipeline.py --network "GB-CPS" --use-cache --upd-cache 7 -v
 
-# Force cache refresh for testing
+# Force refresh for testing
 python ev_ocpi_pipeline.py --network "GB-CPS" --use-cache --upd-cache 0 --limit 5 -v
 
 # Test per-CPO processing with error isolation
@@ -571,6 +646,7 @@ ls data/cache/*.json | ForEach-Object { Write-Host "$((Get-Item $_).Name): $((Ge
 ## Future Enhancements
 
 ### Planned Features
+
 - **Tariff Data Collection**: `--include-tariffs` flag implementation
 - **Real-time Status**: Live availability monitoring with dynamic status updates
 - **Historical Tracking**: Change detection and trend analysis across runs
@@ -578,12 +654,14 @@ ls data/cache/*.json | ForEach-Object { Write-Host "$((Get-Item $_).Name): $((Ge
 - **Pagination Support**: Handle large datasets with OCPI pagination
 
 ### Cache Enhancements
+
 - **Cache Cleanup**: Automatic removal of old cache files
 - **Cache Statistics**: Reporting on cache hit rates and age distribution
 - **Selective Cache Refresh**: Refresh specific CPOs based on data age or errors
 - **Cache Validation**: Integrity checks and corruption detection
 
 ### Export Enhancements
+
 - **Parquet Format**: Columnar storage for large datasets
 - **Database Integration**: Direct writing to PostgreSQL/SQLite
 - **API Output**: REST endpoints for real-time data access
@@ -591,12 +669,14 @@ ls data/cache/*.json | ForEach-Object { Write-Host "$((Get-Item $_).Name): $((Ge
 - **Power BI Templates**: Pre-configured dashboard templates
 
 ### Per-CPO Processing Improvements
+
 - **Parallel Processing**: Concurrent CPO processing for better performance
 - **Retry Logic**: Configurable retry policies for failed CPOs
 - **CPO Health Monitoring**: Track success rates and performance metrics
 - **Custom Output Formats**: Per-CPO export format preferences
 
 ### Operational Improvements
+
 - **Scheduling**: Cron-friendly automation modes with lock files
 - **Notification**: Email/webhook alerts for failures and completion
 - **Metrics**: Prometheus/Grafana integration with custom metrics
@@ -606,6 +686,7 @@ ls data/cache/*.json | ForEach-Object { Write-Host "$((Get-Item $_).Name): $((Ge
 ## Support
 
 For technical issues:
+
 1. Run with `--dry-run -vv` for diagnostics
 2. Check logs in `logs/run_{timestamp}.log`
 3. Review processing summary in `data/output/processing_summary_{timestamp}.json`
@@ -628,6 +709,7 @@ Get-ChildItem "data/output/" -Directory | ForEach-Object { Write-Host "$($_.Name
 ```
 
 ### Version Information
+
 - **Pipeline Version**: v2.0 (Per-CPO Processing Architecture)
 - **OCPI Support**: 2.2, 2.2.1 with automatic fallback
 - **Python Requirements**: 3.10+

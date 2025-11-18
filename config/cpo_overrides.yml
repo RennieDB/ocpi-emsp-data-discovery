@@ -327,3 +327,46 @@ overrides:
     enable_pagination: true
     pagination_size: 1000
     notes: "Eco‑Movement Data API (OCPI 2.2) evyve feed. Add ECO_MOVEMENT_TOKEN_EVYVE to secrets.yml. Trailing slash required to avoid 301 redirect losing auth headers. https://developers.eco-movement.com/v2.2.1/reference/locations-pcpr-api"
+
+  # -----------------------------
+  # TotalEnergies (UK) via Eco-Movement
+  # -----------------------------
+  GB-TOT:
+    operator_name: "TotalEnergies"
+    operator_id: "GB*BPL"          # Party ID per EV Roam; using GB*BPL as canonical output ID
+    website: "https://totalenergies.co.uk/"
+    ocpi_base: "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations/"
+    raw_url: true
+    headers:
+      Authorization: "Token {{SECRET:ECO_MOVEMENT_TOKEN_TOTALENERGIES}}"
+      Accept: "application/json"
+    enable_pagination: true
+    pagination_size: 1000
+    notes: "Eco‑Movement Data API (OCPI 2.2) TotalEnergies feed. Add ECO_MOVEMENT_TOKEN_TOTALENERGIES to secrets.yml. Trailing slash required to avoid 301 redirect losing auth headers. https://developers.eco-movement.com/v2.2.1/reference/locations-pcpr-api"
+
+  # -----------------------------
+  # FM Conway (CityEV Open OCPI) (UK)
+  # -----------------------------
+  GB-FMC:
+    operator_name: "FM Conway"
+    operator_id: "GB*1SC"
+    website: "https://www.fmconway.co.uk/"
+    ocpi_base: "http://ocpi.cityev.uk:40489/open/2.2.1/8INsTB0dPWp6FRW/locations/"  # key inserted as path segment
+    raw_url: true
+    headers: {}
+    enable_pagination: true
+    pagination_size: 100            # API caps at 100 per request
+    pagination_mode: "offset"      # use offset incrementation until empty page
+    notes: "CityEV OCPI 2.2.1 locations endpoint (key in path). Offset pagination with 100 record cap; increment offset by 100 until no data. Key: p3Mu3DrZjKP7Ll3 (consider moving to secrets.yml)."
+
+  # -----------------------------
+  # Zest (Static File Import)
+  # -----------------------------
+  GB-ZST:
+    operator_name: "Zest"
+    operator_id: "GB*ZST"
+    website: "https://www.zest.uk/"  # adjust if different
+    ocpi_base: "file://data/static/GB-ZST_Locations.json"
+    raw_url: true
+    enable_pagination: false
+    notes: "Zest supplies a downloadable OCPI-like locations JSON file (similar to MFG). request new file from ZEST Support, save in Downloaded, copy and rename as GB-ZST_Locations.json in data/static before running pipeline. Ingested directly via file:// base."
