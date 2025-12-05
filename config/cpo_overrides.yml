@@ -5,22 +5,6 @@
 
 overrides:
   # -----------------------------
-  # E.ON Drive Solutions UK Limited (UK)
-  # -----------------------------    
-  GB-EON:
-    operator_name: "E.ON Drive Solutions UK Limited"
-    operator_id: "GB*EON"
-    website: "https://www.eonenergy.com/electric-vehicle-charging.html"
-    ocpi_base: "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations/"
-    raw_url: true
-    headers:
-      Authorization: "Token {{SECRET:ECO_MOVEMENT_TOKEN_EON}}"
-      Accept: "application/json"
-    enable_pagination: true
-    pagination_size: 1000
-    notes: "E.ON operates via Virta backend + OCPI hub/proxy internally; Eco‑Movement Data API (OCPI 2.2) with pagination support. Trailing slash required to avoid 301 redirect that loses auth headers. https://developers.eco-movement.com/v2.2.1/reference/locations-pcpr-api"
-
-  # -----------------------------
   # Applegreen Electric (UK/IE)
   # -----------------------------
   GB-APG:
@@ -37,59 +21,34 @@ overrides:
     notes: "Eco‑Movement Data API (OCPI 2.2) with pagination support. Add ECO_MOVEMENT_TOKEN_APPLEGREEN to secrets.yml (value provided separately). Trailing slash required to avoid 301 redirect that loses auth headers. https://developers.eco-movement.com/v2.2.1/reference/locations-pcpr-api"
 
   # -----------------------------
-  # Tesla Supercharger (UK)
-  # -----------------------------
-  # NB: Tesla exposes roaming/OCPI via their Roaming Portal (pilot/invite). You'll need to onboard to obtain the endpoint.
-  GB-TES:
-    operator_name: "Tesla Supercharger"
-    website: "https://www.tesla.com/"
-    operator_id: "TBD (EV Roam)"     # Resolve the exact CPO ID via EV Roam register/API before first run
-    ocpi_base: ""                    # Will be provided after onboarding via Tesla Roaming Portal
-    headers: {}
-    notes: "Request access via charging-roaming@tesla.com (Tesla Roaming Portal). Once approved, add the OCPI base URL here."
-
-  # -----------------------------
-  # GRIDSERVE (UK)
-  # -----------------------------
-  GB-GRD:
-    operator_name: "GRIDSERVE"
-    website: "https://www.gridserve.com/"
-    operator_id: "GB*GRD"
-    ocpi_base: "https://api.gridserve.com/ocpi/v1"
-    # GRIDSERVE 'Open Data' requires a subscription key header.
-    headers:
-      ec-subscription-key: "{{SECRET:GRIDSERVE_SUBSCRIPTION_KEY}}"
-    notes: "Add your subscription key to the secrets file."
-
-  # -----------------------------
-  # JOLT Charge (UK)
-  # -----------------------------
-  GB-JLT:
-    operator_name: "Jolt Charge"
-    operator_id: "GB*JLT"
-    website: "https://joltcharge.com/uk/"
-    # Use the PUBLIC API base that already ends with /locations  (no suffix will be added)
-    ocpi_base: "https://api.joltcharge.com/v1/uk/public/locations"
-    headers: {}
-    query_params:
-      apiKey: "{{SECRET:JOLT_API_KEY}}"
-    notes: "Public API with OCPI-like structure; requires apiKey as query param."
-
-  # -----------------------------
-  # IONITY via Eco-Movement (UK)
-  # -----------------------------  
-  GB-IOY:
-    operator_name: "IONITY"
-    operator_id: "GB*IOY"    # pick a canonical ID for your outputs; EV Roam uses GB*IOY in discovery
-    website: "https://ionity.eu/"
+  # Blink Charge via Eco-Movement (UK)
+  # -----------------------------   
+  GB-BLK:
+    operator_name: "BlinkCharge"
+    operator_id: "GB*BLK"    # pick a canonical ID for your outputs; EV Roam uses GB*BLK in discovery
+    website: "https://www.blinkcharging.co.uk"
     ocpi_base: "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations/"
     raw_url: true
     headers:
-      Authorization: "Token {{SECRET:ECO_MOVEMENT_TOKEN_IONITY}}"
+      Authorization: "Token {{SECRET:ECO_MOVEMENT_TOKEN_BLINKCHARGE}}"
       Accept: "application/json"
     enable_pagination: true
     pagination_size: 1000
     notes: "Eco‑Movement Data API (OCPI 2.2) with pagination support. Trailing slash required to avoid 301 redirect that loses auth headers. https://developers.eco-movement.com/v2.2.1/reference/locations-pcpr-api"
+
+  # -----------------------------
+  # Char.gy (UK)
+  # -----------------------------
+  GB-CGY:
+    operator_name: "Char.gy"
+    operator_id: "GB*CGY"            # Party ID CGY; choose canonical GB-CGY for outputs
+    website: "https://char.gy/"
+    ocpi_base: "https://char.gy/open-ocpi/locations"  # already ends with /locations
+    raw_url: true
+    headers: {}
+    enable_pagination: true          # enable offset paging
+    pagination_size: 500             # request larger chunk; API will return 50
+    notes: "Char.gy Open OCPI Locations endpoint. Uses offset pagination with a fixed page size of 50; continue until empty page."
 
   # -----------------------------
   # ChargePlace Scotland (Open Data)
@@ -117,91 +76,7 @@ overrides:
       Accept: "application/json"
     enable_pagination: true
     pagination_size: 1000
-    notes: "Eco‑Movement Data API (OCPI 2.2) with pagination support. Trailing slash required to avoid 301 redirect that loses auth headers. https://developers.eco-movement.com/v2.2.1/reference/locations-pcpr-api"
-
-  # -----------------------------
-  # GeniePoint (UK)
-  # -----------------------------
-  GB-GPT:
-    operator_name: "GeniePoint"
-    operator_id: "GB*GPT"           # canonical ID for outputs (verify EV Roam ID if different)
-    website: "https://www.equans.co.uk/"
-    ocpi_base: "https://opendata.geniepoint.co.uk/locations"  # already ends with /locations
-    raw_url: true                      # prevent suffix manipulation
-    headers: {}                        # open data, no auth required
-    notes: "GeniePoint Open Data OCPI Locations endpoint (no authentication). Added via override."
-
-  # -----------------------------
-  # Char.gy (UK)
-  # -----------------------------
-  GB-CGY:
-    operator_name: "Char.gy"
-    operator_id: "GB*CGY"            # Party ID CGY; choose canonical GB-CGY for outputs
-    website: "https://char.gy/"
-    ocpi_base: "https://char.gy/open-ocpi/locations"  # already ends with /locations
-    raw_url: true
-    headers: {}
-    enable_pagination: true          # enable offset paging
-    pagination_size: 500             # request larger chunk; API will return 50
-    notes: "Char.gy Open OCPI Locations endpoint. Uses offset pagination with a fixed page size of 50; continue until empty page."
-
-  # -----------------------------
-  # Osprey Charging Network (UK Open Data)
-  # -----------------------------
-  GB-OSP:
-    operator_name: "Osprey Charging Network"
-    operator_id: "GB*OSP"            # Verify EV Roam canonical ID; adjust if it differs
-    website: "https://ospreycharging.co.uk/"
-    ocpi_base: "https://apigw.ospreycharging.co.uk/portal/backend/opendata/ocpi221"  # combined locations & tariffs payload
-    raw_url: true                      # endpoint already specific; do not append suffix
-    headers:
-      Authorization: "Basic {{SECRET:OSPREY_BASIC_AUTH}}"   # Add base64(username:password) in secrets.yml
-      Accept: "application/json"
-    enable_pagination: false
-    notes: "Open Data OCPI 2.2.1 style feed (locations + tariffs). Create OSPREY_BASIC_AUTH in secrets.yml as base64 of 'username:password'. Username provided separately; avoid storing plain password directly in overrides."
-
-  # -----------------------------
-  # Motor Fuels Group (UK)
-  # -----------------------------
-  GB-MFG:
-    operator_name: "Motor Fuels Group"
-    operator_id: "GB*MFG"
-    website: "https://www.motorfuelgroup.com/electric-vehicle-charging/"
-    ocpi_base: "file://data/static/GB-MFG_locations.json"
-    raw_url: true
-    enable_pagination: false
-    notes: "MFG Don't yet (14-Nov-25) have an Open Data API. They supply a json file extract via Customer Care <CustomerCare@motorfuelgroup.com> on request. Store the file in data/downloaded, preprocess with preprocess_mfg_locations.py locally andthen this ocpi base via file:// URL will ingest it into the data."
-
-  # -----------------------------
-  # InstaVolt (UK)
-  # -----------------------------
-  GB-INS:
-    operator_name: "InstaVolt"
-    operator_id: "GB*INS"            # EV Roam party ID; keep override key GB-INS for filesystem safety
-    website: "https://instavolt.co.uk/"
-    ocpi_base: "https://emsp-data-aggregator.prod.emsp.instavolt.co.uk/data-aggregator/emsp/versions"  # OCPI versions endpoint (version negotiation required)
-    headers:
-      Authorization: "Token {{SECRET:INSTAVOLT_TOKEN}}"
-      Accept: "application/json"
-      X-OCPI-Country-Code: "GB"        # optional but some implementations require
-      X-OCPI-Party-ID: "DRN"           # your EMSP party ID
-      OCPI-Version: "2.1.1"            # will be set/overwritten by negotiation logic if different
-    raw_url: false                    # allow version negotiation logic to derive locations endpoint
-    enable_pagination: false          # update if InstaVolt later supports explicit pagination params
-    notes: "Uses OCPI Versions discovery. Added OCPI headers (country, party, version) to satisfy InstaVolt auth requirements; version header updated dynamically after negotiation."
-
-  # -----------------------------
-  # ScottishPower (UK Open Data via Fuuse)
-  # -----------------------------
-  GB-SCP:
-    operator_name: "ScottishPower"
-    operator_id: "GB*SCP"
-    website: "https://www.scottishpower.co.uk/"
-    ocpi_base: "https://api.fuuse.io/opendata/e11a667d-c56a-468f-b8d3-a50b41628292/location"
-    raw_url: true
-    headers: {}
-    enable_pagination: false
-    notes: "ScottishPower Fuuse Open Data OCPI-style location endpoint. No authorisation required; raw_url prevents suffix appending."
+    notes: "Eco‑Movement Data API (OCPI 2.2) with pagination support. Trailing slash required to avoid 301 redirect that loses auth headers. https://developers.eco-movement.com/v2.2.1/reference/locations-pcpr-api. Icludes Lidl UK sites."
 
   # -----------------------------
   # Clenergy (UK Development Open Data)
@@ -236,20 +111,205 @@ overrides:
     notes: "Charging pools endpoint with embedded EVSEs/connectors. Uses offset+limit pagination until totalCount reached. Auth is raw token."
 
   # -----------------------------
-  # Blink Charge via Eco-Movement (UK)
-  # -----------------------------   
-  GB-CPI:
-    operator_name: "BlinkCharge"
-    operator_id: "GB*BLK"    # pick a canonical ID for your outputs; EV Roam uses GB*BLK in discovery
-    website: "https://www.blinkcharging.co.uk"
+  # E.ON Drive Solutions UK Limited (UK)
+  # -----------------------------    
+  GB-EON:
+    operator_name: "E.ON Drive Solutions UK Limited"
+    operator_id: "GB*EON"
+    website: "https://www.eonenergy.com/electric-vehicle-charging.html"
     ocpi_base: "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations/"
     raw_url: true
     headers:
-      Authorization: "Token {{SECRET:ECO_MOVEMENT_TOKEN_BLINKCHARGE}}"
+      Authorization: "Token {{SECRET:ECO_MOVEMENT_TOKEN_EON}}"
+      Accept: "application/json"
+    enable_pagination: true
+    pagination_size: 1000
+    notes: "E.ON operates via Virta backend + OCPI hub/proxy internally; Eco‑Movement Data API (OCPI 2.2) with pagination support. Trailing slash required to avoid 301 redirect that loses auth headers. https://developers.eco-movement.com/v2.2.1/reference/locations-pcpr-api"
+
+  # -----------------------------
+  # EDRI (UK Open Data)
+  # -----------------------------
+  GB-UFC:
+    operator_name: "E.ON Drive Infrastructure (EDRI)"
+    operator_id: "GB*UFC"
+    website: "https://www.edri.com/compliance/"
+    ocpi_base: "https://api.edri.com/uk-pcpr/locations"
+    raw_url: true
+    headers: {}
+    enable_pagination: false
+    notes: "No authentication required; raw_url prevents suffix appending."
+
+  # -----------------------------
+  # evyve via Eco-Movement (UK)
+  # -----------------------------
+  GB-EVY:
+    operator_name: "evyve"
+    operator_id: "GB*EVY"
+    website: "https://evyve.com/"
+    ocpi_base: "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations/"
+    raw_url: true
+    headers:
+      Authorization: "Token {{SECRET:ECO_MOVEMENT_TOKEN_EVYVE}}"
+      Accept: "application/json"
+    enable_pagination: true
+    pagination_size: 1000
+    notes: "Eco‑Movement Data API (OCPI 2.2) evyve feed. Add ECO_MOVEMENT_TOKEN_EVYVE to secrets.yml. Trailing slash required to avoid 301 redirect losing auth headers. https://developers.eco-movement.com/v2.2.1/reference/locations-pcpr-api"
+  
+  # -----------------------------
+  # Fastned (UK)
+  # -----------------------------
+  GB-FND:
+    operator_name: "Fastned"
+    operator_id: "GB*FND"
+    website: "https://fastnedcharging.com/en-GB/"
+    ocpi_base: "https://uk-public.api.fastned.nl/uk-public/ocpi/cpo/2.2.1/locations"
+    raw_url: true
+    headers:
+      x-api-key: "{{SECRET:FASTNED_API_KEY}}"
+      Accept: "application/json"
+    enable_pagination: false   # Fastned endpoints currently return full dataset
+    notes: "Fastned Open Data OCPI 2.2.1d2 locations endpoint. Tariffs available at https://uk-public.api.fastned.nl/uk-public/ocpi/cpo/2.2.1/tariffs (same x-api-key header)."
+
+  # -----------------------------
+  # FM Conway (CityEV Open OCPI) (UK)
+  # -----------------------------
+  GB-FMC:
+    operator_name: "FM Conway"
+    operator_id: "GB*1SC"
+    website: "https://www.fmconway.co.uk/"
+    ocpi_base: "http://ocpi.cityev.uk:40489/open/2.2.1/8INsTB0dPWp6FRW/locations/"  # key inserted as path segment
+    raw_url: true
+    headers: {}
+    enable_pagination: true
+    pagination_size: 100            # API caps at 100 per request
+    pagination_mode: "offset"      # use offset incrementation until empty page
+    notes: "CityEV OCPI 2.2.1 locations endpoint (key in path). Offset pagination with 100 record cap; increment offset by 100 until no data. Key: p3Mu3DrZjKP7Ll3 (consider moving to secrets.yml)."
+
+  # -----------------------------
+  # Fuuse (UK Open Data)
+  # -----------------------------
+  GB-FUS:
+    operator_name: "Fuuse"
+    operator_id: "GB*FSE"
+    website: "https://fuuse.io/"
+    ocpi_base: "https://api.fuuse.io/opendata/b1a1caa4-44f8-44b7-8147-17288e5164d4/location"
+    raw_url: true
+    headers: {}
+    enable_pagination: false
+    notes: "Fuuse Open Data OCPI-style locations endpoint (no authentication). Added via override."
+
+  # -----------------------------
+  # GeniePoint (UK)
+  # -----------------------------
+  GB-GPT:
+    operator_name: "GeniePoint"
+    operator_id: "GB*GPT"           # canonical ID for outputs (verify EV Roam ID if different)
+    website: "https://www.equans.co.uk/"
+    ocpi_base: "https://opendata.geniepoint.co.uk/locations"  # already ends with /locations
+    raw_url: true                      # prevent suffix manipulation
+    headers: {}                        # open data, no auth required
+    notes: "GeniePoint Open Data OCPI Locations endpoint (no authentication). Added via override."
+
+  # -----------------------------
+  # GRIDSERVE (UK)
+  # -----------------------------
+  GB-GRD:
+    operator_name: "GRIDSERVE"
+    website: "https://www.gridserve.com/"
+    operator_id: "GB*GRD"
+    ocpi_base: "https://api.gridserve.com/ocpi/v1"
+    # GRIDSERVE 'Open Data' requires a subscription key header.
+    headers:
+      ec-subscription-key: "{{SECRET:GRIDSERVE_SUBSCRIPTION_KEY}}"
+    notes: "Add your subscription key to the secrets file."
+
+  # -----------------------------
+  # InstaVolt (UK)
+  # -----------------------------
+  GB-INS:
+    operator_name: "InstaVolt"
+    operator_id: "GB*INS"            # EV Roam party ID; keep override key GB-INS for filesystem safety
+    website: "https://instavolt.co.uk/"
+    ocpi_base: "https://emsp-data-aggregator.prod.emsp.instavolt.co.uk/data-aggregator/emsp/versions"  # OCPI versions endpoint (version negotiation required)
+    headers:
+      Authorization: "Token {{SECRET:INSTAVOLT_TOKEN}}"
+      Accept: "application/json"
+      X-OCPI-Country-Code: "GB"        # optional but some implementations require
+      X-OCPI-Party-ID: "DRN"           # your EMSP party ID
+      OCPI-Version: "2.1.1"            # will be set/overwritten by negotiation logic if different
+    raw_url: false                    # allow version negotiation logic to derive locations endpoint
+    enable_pagination: false          # update if InstaVolt later supports explicit pagination params
+    notes: "Uses OCPI Versions discovery. Added OCPI headers (country, party, version) to satisfy InstaVolt auth requirements; version header updated dynamically after negotiation."
+
+  # -----------------------------
+  # IONITY via Eco-Movement (UK)
+  # -----------------------------  
+  GB-IOY:
+    operator_name: "IONITY"
+    operator_id: "GB*IOY"    # pick a canonical ID for your outputs; EV Roam uses GB*IOY in discovery
+    website: "https://ionity.eu/"
+    ocpi_base: "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations/"
+    raw_url: true
+    headers:
+      Authorization: "Token {{SECRET:ECO_MOVEMENT_TOKEN_IONITY}}"
       Accept: "application/json"
     enable_pagination: true
     pagination_size: 1000
     notes: "Eco‑Movement Data API (OCPI 2.2) with pagination support. Trailing slash required to avoid 301 redirect that loses auth headers. https://developers.eco-movement.com/v2.2.1/reference/locations-pcpr-api"
+
+  # -----------------------------
+  # JOLT Charge (UK)
+  # -----------------------------
+  GB-JLT:
+    operator_name: "Jolt Charge"
+    operator_id: "GB*JLT"
+    website: "https://joltcharge.com/uk/"
+    # Use the PUBLIC API base that already ends with /locations  (no suffix will be added)
+    ocpi_base: "https://api.joltcharge.com/v1/uk/public/locations"
+    headers: {}
+    query_params:
+      apiKey: "{{SECRET:JOLT_API_KEY}}"
+    notes: "Public API with OCPI-like structure; requires apiKey as query param."
+
+  # -----------------------------
+  # Motor Fuels Group (UK)
+  # -----------------------------
+  GB-MFG:
+    operator_name: "Motor Fuels Group"
+    operator_id: "GB*MFG"
+    website: "https://www.motorfuelgroup.com/electric-vehicle-charging/"
+    ocpi_base: "file://data/static/GB-MFG_locations.json"
+    raw_url: true
+    enable_pagination: false
+    notes: "MFG Don't yet (14-Nov-25) have an Open Data API. They supply a json file extract via Customer Care <CustomerCare@motorfuelgroup.com> on request. Store the file in data/downloaded, preprocess with preprocess_mfg_locations.py locally andthen this ocpi base via file:// URL will ingest it into the data."
+
+  # -----------------------------
+  # Osprey Charging Network (UK Open Data)
+  # -----------------------------
+  GB-OSP:
+    operator_name: "Osprey Charging Network"
+    operator_id: "GB*OSP"            # Verify EV Roam canonical ID; adjust if it differs
+    website: "https://ospreycharging.co.uk/"
+    ocpi_base: "https://apigw.ospreycharging.co.uk/portal/backend/opendata/ocpi221"  # combined locations & tariffs payload
+    raw_url: true                      # endpoint already specific; do not append suffix
+    headers:
+      Authorization: "Basic {{SECRET:OSPREY_BASIC_AUTH}}"   # Add base64(username:password) in secrets.yml
+      Accept: "application/json"
+    enable_pagination: false
+    notes: "Open Data OCPI 2.2.1 style feed (locations + tariffs). Create OSPREY_BASIC_AUTH in secrets.yml as base64 of 'username:password'. Username provided separately; avoid storing plain password directly in overrides."
+
+  # -----------------------------
+  # ScottishPower (UK Open Data via Fuuse)
+  # -----------------------------
+  GB-SCP:
+    operator_name: "ScottishPower"
+    operator_id: "GB*SCP"
+    website: "https://www.scottishpower.co.uk/"
+    ocpi_base: "https://api.fuuse.io/opendata/e11a667d-c56a-468f-b8d3-a50b41628292/location"
+    raw_url: true
+    headers: {}
+    enable_pagination: false
+    notes: "ScottishPower Fuuse Open Data OCPI-style location endpoint. No authorisation required; raw_url prevents suffix appending."
 
   # -----------------------------
   # Shell Recharge via Eco-Movement (UK)
@@ -300,33 +360,20 @@ overrides:
   #  notes: "Eco‑Movement Data API (OCPI 2.2) Ubitricity feed. Add ECO_MOVEMENT_TOKEN_UBITRICITY to secrets.yml. Trailing slash required to preserve auth headers."
 
   # -----------------------------
-  # Fuuse (UK Open Data)
+  # Tesla Supercharger (UK) Private
   # -----------------------------
-  GB-FUS:
-    operator_name: "Fuuse"
-    operator_id: "GB*FSE"
-    website: "https://fuuse.io/"
-    ocpi_base: "https://api.fuuse.io/opendata/b1a1caa4-44f8-44b7-8147-17288e5164d4/location"
-    raw_url: true
-    headers: {}
-    enable_pagination: false
-    notes: "Fuuse Open Data OCPI-style locations endpoint (no authentication). Added via override."
 
   # -----------------------------
-  # evyve via Eco-Movement (UK)
+  # Tesla Supercharger (UK) Public
   # -----------------------------
-  GB-EVY:
-    operator_name: "evyve"
-    operator_id: "GB*EVY"
-    website: "https://evyve.com/"
-    ocpi_base: "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations/"
-    raw_url: true
-    headers:
-      Authorization: "Token {{SECRET:ECO_MOVEMENT_TOKEN_EVYVE}}"
-      Accept: "application/json"
-    enable_pagination: true
-    pagination_size: 1000
-    notes: "Eco‑Movement Data API (OCPI 2.2) evyve feed. Add ECO_MOVEMENT_TOKEN_EVYVE to secrets.yml. Trailing slash required to avoid 301 redirect losing auth headers. https://developers.eco-movement.com/v2.2.1/reference/locations-pcpr-api"
+  # NB: Tesla exposes roaming/OCPI via their Roaming Portal (pilot/invite). You'll need to onboard to obtain the endpoint.
+  GB-TES:
+    operator_name: "Tesla Supercharger"
+    website: "https://www.tesla.com/"
+    operator_id: "TBD (EV Roam)"     # Resolve the exact CPO ID via EV Roam register/API before first run
+    ocpi_base: ""                    # Will be provided after onboarding via Tesla Roaming Portal
+    headers: {}
+    notes: "Request access via charging-roaming@tesla.com (Tesla Roaming Portal). Once approved, add the OCPI base URL here."
 
   # -----------------------------
   # TotalEnergies (UK) via Eco-Movement
@@ -343,21 +390,6 @@ overrides:
     enable_pagination: true
     pagination_size: 1000
     notes: "Eco‑Movement Data API (OCPI 2.2) TotalEnergies feed. Add ECO_MOVEMENT_TOKEN_TOTALENERGIES to secrets.yml. Trailing slash required to avoid 301 redirect losing auth headers. https://developers.eco-movement.com/v2.2.1/reference/locations-pcpr-api"
-
-  # -----------------------------
-  # FM Conway (CityEV Open OCPI) (UK)
-  # -----------------------------
-  GB-FMC:
-    operator_name: "FM Conway"
-    operator_id: "GB*1SC"
-    website: "https://www.fmconway.co.uk/"
-    ocpi_base: "http://ocpi.cityev.uk:40489/open/2.2.1/8INsTB0dPWp6FRW/locations/"  # key inserted as path segment
-    raw_url: true
-    headers: {}
-    enable_pagination: true
-    pagination_size: 100            # API caps at 100 per request
-    pagination_mode: "offset"      # use offset incrementation until empty page
-    notes: "CityEV OCPI 2.2.1 locations endpoint (key in path). Offset pagination with 100 record cap; increment offset by 100 until no data. Key: p3Mu3DrZjKP7Ll3 (consider moving to secrets.yml)."
 
   # -----------------------------
   # Zest (Static File Import)

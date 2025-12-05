@@ -138,6 +138,7 @@ venv.bak/
 
 # Project-specific files and directories
 config/secrets.yml
+config/ocpi_credentials.yml
 data/
 logs/
 patches/

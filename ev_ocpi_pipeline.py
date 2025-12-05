@@ -210,6 +210,8 @@ def process_single_cpo(cpo_row: dict, args, region_poly=None, secrets: Optional[
                 throttle_seconds=throttle_seconds,
                 backoff_base=backoff_base,
                 propagate_version_error=False,
+                instavolt_registration=(cpo_id == "GB-INS" and ocpi_base.rstrip('/').endswith('/versions')),
+                reset_credentials=args.reset_instavolt_credentials if cpo_id == "GB-INS" else False,
             )
             save_json(cache_path, locs or {"error": "no_data"})
         if not locs or (isinstance(locs, dict) and "error" in locs):
@@ -276,6 +278,7 @@ def main():
     parser.add_argument("--since", help="ISO date/time string for delta mode (e.g., '2024-01-01T00:00:00Z').")
     parser.add_argument("--until", help="ISO date/time string for delta mode end (e.g., '2024-02-01T00:00:00Z').")
     parser.add_argument("--no-since", action="store_true", help="Disable default delta mode lookback.")
+    parser.add_argument("--reset-instavolt-credentials", action="store_true", help="Force re-registration for InstaVolt (discard stored Token C)")
     args = parser.parse_args()
     log_path = setup_logging(args.verbosity)
     logger.info(f"Run started: {RUN_TS} log: {log_path}")

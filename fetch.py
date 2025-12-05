@@ -12,6 +12,7 @@ import pandas as pd
 import requests
 from constants import DEFAULT_HEADERS, OCPI_LOCATIONS_SUFFIX
 from pagination import fetch_paginated_locations, PaginationIncomplete, DataEmptyError
+from credentials import ensure_token_c_for_instavolt, OCPIRegistrationError  # new import
 
 logger = logging.getLogger("fetch")
 
@@ -133,7 +134,10 @@ def fetch_ocpi_locations(
     throttle_seconds: float = 0.0,
     backoff_base: float = 0.0,
     propagate_version_error: bool = False,
+    instavolt_registration: bool = False,  # new flag
+    reset_credentials: bool = False,       # new flag
 ) -> Optional[List[dict]]:
+    urls = None  # ensure defined for later checks
     if raw_url and (ocpi_base.startswith("file://") or ocpi_base.lower().endswith(".json")):
         logger.info(f"Loading static locations from local file: {ocpi_base}")
         data = _load_local_locations(ocpi_base)
@@ -144,9 +148,19 @@ def fetch_ocpi_locations(
     req_headers = DEFAULT_HEADERS.copy()
     if headers:
         req_headers.update(headers)
-    urls = None
+    # Registration + negotiation path
     if ocpi_base.rstrip('/').endswith('/versions'):
         try:
+            if instavolt_registration and headers:
+                try:
+                    # ensure_token_c_for_instavolt mutates header dict
+                    headers = ensure_token_c_for_instavolt(ocpi_base, headers, reset=reset_credentials, logger=logger)
+                    req_headers = DEFAULT_HEADERS.copy(); req_headers.update(headers)
+                except OCPIRegistrationError as re:
+                    logger.error(f"InstaVolt credential exchange failed: {re}")
+                    if propagate_version_error:
+                        raise VersionsNegotiationError(str(re))
+                    return None
             urls = negotiate_versions(session, ocpi_base, req_headers, timeout)
             raw_url = True if urls else raw_url
         except VersionsNegotiationError as ve:
