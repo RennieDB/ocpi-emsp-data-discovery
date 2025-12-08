@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Optional
 import json
 import pandas as pd
-from constants import COLOR_BY_LEVEL, STROKE_BY_STATUS, HUMAN_STANDARD, POWER_BUCKETS
+from constants import COLOR_BY_LEVEL, STROKE_BY_STATUS, STROKE_BY_SITE_STATUS, HUMAN_STANDARD, POWER_BUCKETS
 
 # --- Core per-connector derivations ---
 
@@ -82,6 +82,23 @@ def summary_hr(site_id, conns_df: pd.DataFrame) -> Optional[str]:
 
 
 def site_status_bucket(row: pd.Series) -> str:
+    # Prefer direct site-level status (e.g., Tesla sites) over EVSE aggregation
+    if "status" in row.index and pd.notna(row.get("status")):
+        site_status = str(row.get("status")).upper()
+        # Map OCPI status to bucket values for consistency
+        if site_status == "OPERATIONAL":
+            return "On Site"
+        elif site_status == "PLANNED":
+            return "Planned"
+        elif site_status == "INOPERATIVE":
+            return "InOperative"
+        elif site_status == "REMOVED":
+            return "Removed"
+        elif site_status == "CLOSED":
+            return "Removed"
+        # Fall through to aggregation logic if status doesn't match known values
+    
+    # Fallback to EVSE aggregation for sites without direct status
     if int(row.get("evse_rows", 0)) == 0:
         return "Unknown"
     if int(row.get("On Site", 0)) > 0:
@@ -161,9 +178,7 @@ def build_enriched_geojson(sites_df: pd.DataFrame, evses_df: pd.DataFrame, conns
     # Fill NaNs for numeric fields
     for col in ("connectors_total", "max_kw", "avg_kw", "evse_rows"):
         if col in enriched.columns:
-            enriched[col] = enriched[col].fillna(0)
-
-    # Ensure missing status columns exist
+            enriched[col] = enriched[col].fillna(0)    # Ensure missing status columns exist
     for k in ("On Site", "InOperative", "Planned", "Removed", "Unknown"):
         if k not in enriched.columns:
             enriched[k] = 0
@@ -175,7 +190,16 @@ def build_enriched_geojson(sites_df: pd.DataFrame, evses_df: pd.DataFrame, conns
     enriched["status_site_bucket"] = enriched.apply(site_status_bucket, axis=1)
     enriched["dominant_level"] = enriched["id"].apply(_dom)
     enriched["style_fill"] = enriched["dominant_level"].map(COLOR_BY_LEVEL)
-    enriched["style_stroke"] = enriched["status_site_bucket"].map(STROKE_BY_STATUS).fillna("Black")
+    
+    # Prefer site.status (OCPI values) over status_site_bucket (aggregated) for stroke color
+    # This allows sites with direct status field (like Tesla) to use proper status colors
+    if "status" in enriched.columns:
+        enriched["style_stroke"] = enriched["status"].fillna("UNKNOWN").map(STROKE_BY_SITE_STATUS).fillna(
+            enriched["status_site_bucket"].map(STROKE_BY_STATUS)
+        ).fillna("#808080")
+    else:
+        enriched["style_stroke"] = enriched["status_site_bucket"].map(STROKE_BY_STATUS).fillna("Black")
+    
     enriched["summary_hr"] = enriched["id"].apply(lambda sid: summary_hr(sid, conns_df))
 
     for b in POWER_BUCKETS:
@@ -196,6 +220,7 @@ def build_enriched_geojson(sites_df: pd.DataFrame, evses_df: pd.DataFrame, conns
             "postal_code": r.get("postal_code"),
             "country": r.get("country"),
             "last_updated": r.get("last_updated"),
+            "status": r.get("status") if "status" in enriched.columns else None,  # Add site-level status for Tesla
             "evses_total": safe_int(r.get("evse_rows")),
             "connectors_total": safe_int(r.get("connectors_total")),
             "status_site_bucket": r.get("status_site_bucket"),

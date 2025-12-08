@@ -19,6 +19,16 @@ STROKE_BY_STATUS = {
     "Unknown": "#000000",
 }
 
+# Stroke colours by OCPI site status (for sites with direct status field)
+STROKE_BY_SITE_STATUS = {
+    "OPERATIONAL": "#00AA00",    # Green
+    "AVAILABLE": "#00AA00",      # Green
+    "PLANNED": "#FFBF00",        # Orange
+    "INOPERATIVE": "#FF0000",    # Red
+    "CLOSED": "#000000",         # Black
+    "UNKNOWN": "#808080",        # Gray
+}
+
 # Human-readable connector standards
 HUMAN_STANDARD = {
     "IEC_62196_T2": "Type 2 (socket)",

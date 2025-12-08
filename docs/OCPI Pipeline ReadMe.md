@@ -22,6 +22,7 @@ The EV OCPI Pipeline is a Python application that discovers, fetches, and normal
 - **Pagination Support**: Dedicated pagination module with backoff and partial recovery
 - **Run Manifest**: Snapshot JSON `run_manifest_{timestamp}.json` written before processing
 - **Structured Results**: Dataclasses `CPOResult` and `RunResult` for summaries
+- **Temporary Tesla Integration**: Supercharge.info data integration until Tesla's official OCPI feed is available
 
 ## Architecture
 
@@ -52,8 +53,10 @@ The pipeline normalizes OCPI data into three related tables:
 | `discovery.py` | EV Roam registry fetch + overrides merge |
 | `regions.py` | Region GeoJSON load & spatial filtering |
 | `fetch.py` | OCPI locations fetch + versions negotiation logic |
+| `fetch_tesla.py` | Tesla Supercharger data fetch from supercharge.info (temporary) |
 | `pagination.py` | Offset pagination, 429 handling, backoff, partial exception types |
 | `normalise.py` | OCPI → Sites/EVSEs/Connectors DataFrame normalization |
+| `normalise_tesla.py` | Tesla data → OCPI-like Sites/EVSEs/Connectors normalization (temporary) |
 | `quality.py` | Data quality summary logging |
 | `pipeline_secrets.py` | Secrets/env placeholder resolution, using secrets.yml |
 | `logging_config.py` | Central logging configuration setup |
@@ -225,6 +228,153 @@ Use one of:
 | Conflict + GET failure | Failure | Manual investigation |
 | Credentials response missing `token` | Failure | Raise issue with CPO |
 
+## Temporary Tesla Supercharger Integration
+
+Until Tesla publishes an official OCPI feed, the pipeline temporarily integrates Tesla Supercharger location data from the public **Supercharge.info** dataset.
+
+### Data Source
+
+- **API Endpoint**: https://supercharge.info/service/supercharge/allSites
+- **Data Format**: JSON containing global Tesla Supercharger sites (~9,940 sites worldwide)
+- **UK Filtering**: Sites where `address.country == "United Kingdom"` (~287 sites)
+- **Update Frequency**: Cached data with configurable refresh (same as other CPOs)
+
+### Network Split by Accessibility
+
+Tesla sites are split into two pseudo-CPO networks based on the `otherEVs` field:
+
+| CPO ID | Name | Description | Accessibility |
+|--------|------|-------------|---------------|
+| `GB-TSL-PUB` | Tesla Supercharger (Public) | Open to non-Tesla EVs | `otherEVs = true` |
+| `GB-TSL-PRI` | Tesla Supercharger (Private) | Tesla vehicles only | `otherEVs = false` |
+
+### Data Mapping
+
+The Tesla data is normalized to match the pipeline's OCPI-like schema:
+
+#### Sites Table
+- **Location ID**: Generated from site ID (`TSL-{id}`)
+- **Name**: Site name
+- **Address**: Full address from `address` object
+- **Coordinates**: `gps.latitude` / `gps.longitude` (coerced to float)
+- **Last Updated**: Computed as `today (UTC) - statusDays` (NOT `dateOpened`)
+- **Metadata**: Includes `elevationMeters`, `addressNotes`, facility flags (`solar_canopy`, `battery`)
+- **External IDs**: `osm_id`, `plugshare_id` when available
+
+#### EVSEs Table
+- **EVSE UID**: Format `{site_id}-E{stall_number}` (e.g., `TSL-12345-E001`)
+- **Location UID**: Required for quality checks and enriched GeoJSON
+- **Status**: Mapped from site status (`OPEN` → `AVAILABLE`)
+- **Capabilities**: `CHARGING_PROFILE_CAPABLE`, `RFID_READER`, plus `WHEELCHAIR_ACCESSIBLE` for accessible stalls
+- **Connector Count**: 1 per EVSE (stall)
+- **Flags**: `is_v4`, `is_trailer_friendly` based on stall type
+
+#### Connectors Table
+- **Connector ID**: Format `{evse_id}-C1` (required by `quality.py`)
+- **Connector UID**: Same as connector ID
+- **EVSE UID**: Parent EVSE identifier
+- **Location UID**: Required for schema consistency
+- **Standard**: `IEC_62196_T2_COMBO` (CCS)
+- **Format**: `CABLE`
+- **Power Type**: `DC`
+- **Power Specs**:
+  - V4 stalls: `max_voltage = 1000V`, power up to 250kW+
+  - Standard stalls: `max_voltage = 500V`, power from `powerKilowatt` field
+  - `max_amperage`: Calculated from power and voltage
+
+### CLI Usage
+
+```bash
+# Process Tesla data only (with limits for testing)
+python ev_ocpi_pipeline.py --network tesla --limit 50 -v
+
+# Process Tesla with cache (7-day refresh)
+python ev_ocpi_pipeline.py --network tesla --use-cache --upd-cache 7 -v
+
+# Process Tesla alongside other CPOs
+python ev_ocpi_pipeline.py --use-cache --upd-cache 7 --continue-on-error -v
+
+# Aliases supported: "tesla", "tsl", "supercharger"
+python ev_ocpi_pipeline.py --network supercharger -v
+```
+
+### Output Files
+
+Separate per-CPO outputs are generated for each network:
+
+```text
+data/output/
+├── GB-TSL-PUB/
+│   ├── GB-TSL-PUB_sites_{timestamp}.csv
+│   ├── GB-TSL-PUB_evses_{timestamp}.csv
+│   ├── GB-TSL-PUB_connectors_{timestamp}.csv
+│   ├── GB-TSL-PUB_sites_{timestamp}.geojson
+│   └── GB-TSL-PUB_sites_{timestamp}_enriched.geojson
+└── GB-TSL-PRI/
+    ├── GB-TSL-PRI_sites_{timestamp}.csv
+    ├── GB-TSL-PRI_evses_{timestamp}.csv
+    ├── GB-TSL-PRI_connectors_{timestamp}.csv
+    ├── GB-TSL-PRI_sites_{timestamp}.geojson
+    └── GB-TSL-PRI_sites_{timestamp}_enriched.geojson
+```
+
+### Caching Behavior
+
+- **Cache files**: `data/cache/GB-TSL-PUB_locations.json`, `GB-TSL-PRI_locations.json`
+- **Cache logic**: Standard age-based refresh (same as OCPI CPOs)
+- **Cache sharing**: Both networks share the same source data but cache separately after normalization
+
+### Compatibility
+
+The Tesla integration is fully compatible with existing pipeline components:
+
+- ✅ **Quality Checks**: Includes required fields (`evse_uid`, `connector_id`, `location_uid`)
+- ✅ **Enriched GeoJSON**: Power levels, status aggregation, connector summaries
+- ✅ **Region Filtering**: Geographic filtering works as expected
+- ✅ **Export Functions**: Standard CSV and GeoJSON outputs
+- ✅ **Data Freshness**: `last_updated` computed from `statusDays` for delta tracking
+
+### Known Limitations & Warnings
+
+#### Coordinate Warnings
+If you see warnings like `"Skipping invalid coordinates: truth value of an empty array is ambiguous"`:
+- Caused by non-scalar coordinate values or arrays
+- Normalization coerces coordinates to scalar floats; invalid values set to `None`
+- Does not affect valid sites; only filters out malformed data
+
+#### Power Specifications
+- V4 stalls detected from `stalls.v4` count
+- Default power is `powerKilowatt` from site level
+- V4 stalls upgraded to minimum 250kW if site default is lower
+
+#### Status Mapping
+- Site-level status only (no individual stall status from API)
+- All stalls inherit site status: `OPEN` → `AVAILABLE`, others → `UNKNOWN`
+
+### Implementation Modules
+
+- **`fetch_tesla.py`**: Fetches and filters UK sites from supercharge.info
+- **`normalise_tesla.py`**: Normalizes Tesla data to OCPI-like Sites/EVSEs/Connectors DataFrames
+- **Integration**: `ev_ocpi_pipeline.py` includes `process_tesla_superchargers()` function
+
+### Removal Plan (When Tesla OCPI Feed Available)
+
+Once Tesla provides an official OCPI feed, remove the temporary integration:
+
+1. **Delete modules**: Remove `fetch_tesla.py` and `normalise_tesla.py`
+2. **Update pipeline**: Remove Tesla-specific imports and `process_tesla_superchargers()` from `ev_ocpi_pipeline.py`
+3. **Clear outputs**: Delete `data/output/GB-TSL-PUB/` and `data/output/GB-TSL-PRI/` directories
+4. **Clear cache**: Delete `data/cache/GB-TSL-*_locations.json` files
+5. **Add to overrides**: Configure Tesla's official OCPI endpoint in `config/cpo_overrides.yml`
+6. **Update docs**: Remove this temporary section from README
+
+### Data Quality Notes
+
+- **Schema alignment**: Tesla connectors include all fields expected by `quality.py` duplicate checks
+- **Coordinate validation**: Lat/lon values validated and coerced to float; nulls allowed
+- **Hierarchical IDs**: Proper `location_id` → `evse_id` → `connector_id` relationship maintained
+- **Timestamp consistency**: All records use computed `last_updated` from `statusDays`
+
 ## Usage
 
 ### Command Line Interface
@@ -315,6 +465,15 @@ python ev_ocpi_pipeline.py --use-cache --upd-cache 7 --continue-on-error -v
 
 # Reset InstaVolt credentials and perform fresh exchange
 python ev_ocpi_pipeline.py --reset-instavolt-credentials -v
+
+# Process Tesla Superchargers only (testing with limits)
+python ev_ocpi_pipeline.py --network tesla --limit 50 -v
+
+# Process Tesla with cache (7-day refresh)
+python ev_ocpi_pipeline.py --network tesla --use-cache --upd-cache 7 -v
+
+# Process Tesla alongside other CPOs (production mode)
+python ev_ocpi_pipeline.py --use-cache --upd-cache 7 --continue-on-error -v
 ```
 
 ## Key Functions
@@ -709,6 +868,26 @@ The system provides detailed cache age information in logs:
    Solution: Verify connector data contains power specifications
    ```
 
+9. **Tesla Supercharger Integration Issues**
+
+   ```text
+   Warning: "Skipping invalid coordinates: truth value of an empty array is ambiguous"
+   Cause: Non-scalar coordinate values or array types in Tesla data
+   Solution: This is handled automatically; invalid coordinates set to None. No action needed.
+   
+   Issue: Missing connector_id or evse_uid fields in quality checks
+   Cause: Schema mismatch between Tesla normalization and quality.py expectations
+   Solution: Ensure normalise_tesla.py includes connector_id, evse_uid, and location_uid in all records
+   
+   Issue: Tesla sites not appearing in outputs
+   Cause: Region filter may exclude sites, or all sites filtered by CPO filter
+   Solution: Run with --network tesla to process Tesla regardless of CPO filter
+   
+   Issue: Power levels incorrect in enriched GeoJSON
+   Cause: V4 stall detection or power calculation issues
+   Solution: Check stalls.v4 count and powerKilowatt values in source data
+   ```
+
 ### Debug Commands
 
 ```bash
@@ -735,6 +914,15 @@ python ev_ocpi_pipeline.py --region "NonExistent" --dry-run -v
 
 # Test cache age logic without processing
 ls data/cache/*.json | ForEach-Object { Write-Host "$((Get-Item $_).Name): $((Get-Item $_).LastWriteTime)" }
+
+# Test Tesla integration with verbose logging
+python ev_ocpi_pipeline.py --network tesla --limit 10 -vv
+
+# Check Tesla cache status
+Get-Item data/cache/GB-TSL-*_locations.json | Select-Object Name, LastWriteTime
+
+# Verify Tesla outputs were created
+Get-ChildItem data/output/GB-TSL-PUB/, data/output/GB-TSL-PRI/ -Filter *.csv
 ```
 
 ### Version Information

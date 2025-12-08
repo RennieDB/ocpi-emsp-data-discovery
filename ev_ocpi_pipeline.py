@@ -26,9 +26,12 @@ from pagination import PaginationIncomplete as CorePaginationIncomplete, DataEmp
 from normalise import normalise_locations, derive_site_last_updated_from_children
 from quality import log_data_quality
 from results import CPOResult, RunResult
+# Tesla temporary data source (until official OCPI feed available)
+from fetch_tesla import fetch_tesla_superchargers, filter_uk_sites
+from normalise_tesla import normalise_tesla_locations, CPO_ID_PUBLIC as TESLA_CPO_ID_PUBLIC, CPO_ID_PRIVATE as TESLA_CPO_ID_PRIVATE
 
 # Testing defaults
-DEFAULT_LIMIT = 1000
+# DEFAULT_LIMIT = 1000 # Removed: handled via command-line args only
 DEFAULT_SINCE_HOURS = 72
 
 # Runtime constants
@@ -121,7 +124,7 @@ def process_single_cpo(cpo_row: dict, args, region_poly=None, secrets: Optional[
             result.error = "OCPI base URL unknown"
             logger.warning(f"[{cpo_id}] Skipping - OCPI base unknown.")
             return result
-        print(f"→ Processing CPO: {cpo_id} ({cpo_name})")
+        print(f"-> Processing CPO: {cpo_id} ({cpo_name})")
         logger.info(f"[{cpo_id}] Processing operator: {cpo_name}")
         headers = None
         extra_query = None
@@ -163,8 +166,9 @@ def process_single_cpo(cpo_row: dict, args, region_poly=None, secrets: Optional[
         limit = None
         if args.limit:
             limit = args.limit
-        elif not args.no_limit:
-            limit = DEFAULT_LIMIT
+        # REMOVED: Default Limit for testing    
+        #elif not args.no_limit:
+        #    limit = DEFAULT_LIMIT
         cache_path = CACHE_DIR / f"{cpo_id}_locations.json"
         use_cache = False
         cache_age_info = ""
@@ -242,7 +246,7 @@ def process_single_cpo(cpo_row: dict, args, region_poly=None, secrets: Optional[
         result.evses = len(evses_df)
         result.connectors = len(conns_df)
         result.data = (sites_df, evses_df, conns_df)
-        print(f"✓ Completed {cpo_id}: {result.sites} sites, {result.evses} EVSEs, {result.connectors} connectors")
+        print(f"[OK] Completed {cpo_id}: {result.sites} sites, {result.evses} EVSEs, {result.connectors} connectors")
         logger.info(f"[{cpo_id}] Done. Sites: {result.sites} EVSEs: {result.evses} Connectors: {result.connectors}")
     except VersionsNegotiationError as ve:
         result.error = f"Version negotiation failed: {ve}" if str(ve) else "Version negotiation failed"
@@ -262,6 +266,104 @@ def process_single_cpo(cpo_row: dict, args, region_poly=None, secrets: Optional[
             raise
     return result
 
+# ---- Tesla processing (temporary) ----
+
+def process_tesla_superchargers(args, region_poly=None) -> CPOResult:
+    """
+    Process Tesla Supercharger data from supercharge.info API.
+    Temporary method until official OCPI feed is available.
+    
+    Args:
+        args: Command-line arguments
+        region_poly: Optional region polygon for filtering
+        
+    Returns:
+        CPOResult with Tesla processing results
+    """
+    cpo_id = TESLA_CPO_ID_PUBLIC  # Primary CPO ID for display
+    cpo_name = "Tesla Supercharger"
+    result = CPOResult(cpo_id=cpo_id, cpo_name=cpo_name, success=False)
+    
+    try:
+        print(f"-> Processing Tesla Superchargers (supercharge.info)")
+        logger.info(f"[{cpo_id}] Fetching Tesla Supercharger data from supercharge.info")
+        
+        # Check cache first
+        cache_path = CACHE_DIR / f"{cpo_id}_locations.json"
+        use_cache = False
+        cache_age_info = ""
+        
+        if args.use_cache and cache_path.exists():
+            if args.upd_cache is not None:
+                if is_cache_fresh(cache_path, args.upd_cache):
+                    use_cache = True
+                    cache_age_seconds = dt.datetime.now().timestamp() - cache_path.stat().st_mtime
+                    cache_age_days = cache_age_seconds / (24 * 3600)
+                    cache_age_info = f" (age: {cache_age_days:.1f} days, limit: {args.upd_cache} days)"
+                else:
+                    cache_age_seconds = dt.datetime.now().timestamp() - cache_path.stat().st_mtime
+                    cache_age_days = cache_age_seconds / (24 * 3600)
+                    cache_age_info = f" (age: {cache_age_days:.1f} days > limit: {args.upd_cache} days, refreshing)"
+            else:
+                use_cache = True
+        
+        if use_cache:
+            print(f"  Using cache{cache_age_info}")
+            logger.info(f"[{cpo_id}] Using cached data from {cache_path}{cache_age_info}")
+            with open(cache_path, "r", encoding="utf-8") as f:
+                sites = json.load(f)
+        else:
+            print("  Fetching from supercharge.info API...")
+            all_sites = fetch_tesla_superchargers()
+            sites = filter_uk_sites(all_sites)
+            save_json(cache_path, sites)
+            logger.info(f"[{cpo_id}] Cached {len(sites)} UK sites to {cache_path}")
+        
+        if not sites:
+            result.error = "No UK Tesla sites returned from API"
+            logger.warning(f"[{cpo_id}] No UK locations found.")
+            return result
+        
+        # Normalise to standard format (splits into public/private)
+        sites_df, evses_df, conns_df = normalise_tesla_locations(sites)
+        
+        # Apply region filter if specified
+        if region_poly:
+            sites_df = apply_region_filter(sites_df, region_poly)
+            keep_ids = set(sites_df["id"].astype(str))
+            evses_df = evses_df[evses_df["location_id"].astype(str).isin(keep_ids)]
+            conns_df = conns_df[conns_df["location_id"].astype(str).isin(keep_ids)]
+        
+        # Export outputs for each CPO (public and private separately)
+        for tesla_cpo_id in [TESLA_CPO_ID_PUBLIC, TESLA_CPO_ID_PRIVATE]:
+            cpo_sites = sites_df[sites_df["cpo_id"] == tesla_cpo_id]
+            if len(cpo_sites) > 0:
+                cpo_site_ids = set(cpo_sites["id"].astype(str))
+                cpo_evses = evses_df[evses_df["location_id"].astype(str).isin(cpo_site_ids)]
+                cpo_conns = conns_df[conns_df["location_id"].astype(str).isin(cpo_site_ids)]
+                
+                run_label = f"{RUN_TS}_{tesla_cpo_id}"
+                export_cpo_outputs(cpo_sites, cpo_evses, cpo_conns, tesla_cpo_id, run_label)
+                log_data_quality(cpo_sites, cpo_evses, cpo_conns, logger)
+                
+                network_type = "public" if tesla_cpo_id == TESLA_CPO_ID_PUBLIC else "private"
+                print(f"[OK] Completed {tesla_cpo_id} ({network_type}): {len(cpo_sites)} sites, {len(cpo_evses)} EVSEs, {len(cpo_conns)} connectors")
+                logger.info(f"[{tesla_cpo_id}] Done. Sites: {len(cpo_sites)} EVSEs: {len(cpo_evses)} Connectors: {len(cpo_conns)}")
+        
+        result.success = True
+        result.sites = len(sites_df)
+        result.evses = len(evses_df)
+        result.connectors = len(conns_df)
+        result.data = (sites_df, evses_df, conns_df)
+        
+    except Exception as e:
+        result.error = str(e)
+        logger.error(f"[{cpo_id}] Error processing Tesla data: {e}", exc_info=True)
+        if not args.continue_on_error:
+            raise
+    
+    return result
+
 # ---- Main entrypoint ----
 
 def main():
@@ -274,7 +376,7 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="Discover operators only; skip fetch.")
     parser.add_argument("--verbosity", "-v", action="count", default=0, help="Increase log verbosity (-v, -vv).")
     parser.add_argument("--limit", type=int, help="Limit number of locations per CPO for testing.")
-    parser.add_argument("--no-limit", action="store_true", help="Remove default testing limit.")
+    parser.add_argument("--no-limit", action="store_true", help="Explicitly fetch all locations (default behavior, kept for backwards compatibility).")
     parser.add_argument("--since", help="ISO date/time string for delta mode (e.g., '2024-01-01T00:00:00Z').")
     parser.add_argument("--until", help="ISO date/time string for delta mode end (e.g., '2024-02-01T00:00:00Z').")
     parser.add_argument("--no-since", action="store_true", help="Disable default delta mode lookback.")
@@ -335,8 +437,7 @@ def main():
         source_df.to_csv(out, index=False, encoding="utf-8")
         print(f"Dry-run complete. Discovery table saved to: {out}")
         logger.info(f"Discovery only. Wrote {out}")
-        return
-    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        return    CACHE_DIR.mkdir(parents=True, exist_ok=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     regions = {}
     region_poly = None
@@ -353,6 +454,18 @@ def main():
     all_sites: List[pd.DataFrame] = []
     all_evses: List[pd.DataFrame] = []
     all_conns: List[pd.DataFrame] = []
+    
+    # Process Tesla first (temporary addition until official OCPI feed available)
+    if not args.network or any(x in args.network.lower() for x in ["tesla", "tsl", "supercharger"]):
+        tesla_result = process_tesla_superchargers(args, region_poly)
+        results.append(tesla_result)
+        if tesla_result.success and tesla_result.data:
+            sdf, edf, cdf = tesla_result.data
+            all_sites.append(sdf)
+            all_evses.append(edf)
+            all_conns.append(cdf)
+    
+    # Process other CPOs
     for _, row in source_df.iterrows():
         result = process_single_cpo(row.to_dict(), args, region_poly, secrets)
         results.append(result)
