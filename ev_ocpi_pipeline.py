@@ -145,24 +145,36 @@ def process_single_cpo(cpo_row: dict, args, region_poly=None, secrets: Optional[
                     for key, value in header_config.items():
                         if isinstance(value, str):
                             try:
-                                headers[key] = resolve_placeholders(value, secrets)
+                                resolved = resolve_placeholders(value, secrets)
+                                headers[key] = resolved
+                                # ✅ ADD: Log resolution (redact sensitive values)
+                                if key.lower() == "authorization":
+                                    logger.debug(f"[{cpo_id}] Resolved {key}: Token {resolved.split()[-1][:8]}... (length: {len(resolved)})")
+                                else:
+                                    logger.debug(f"[{cpo_id}] Resolved {key}: {resolved}")
                             except KeyError as ke:
                                 logger.warning(f"[{cpo_id}] Placeholder resolution failed for {key}: {ke}")
                                 headers[key] = value
                         else:
                             headers[key] = value
-            query_config = cpo_row.get("query_params", {})
-            if query_config:
-                extra_query = {}
-                for key, value in query_config.items():
-                    if isinstance(value, str):
-                        try:
-                            extra_query[key] = resolve_placeholders(value, secrets)
-                        except KeyError as ke:
-                            logger.warning(f"[{cpo_id}] Query placeholder resolution failed for {key}: {ke}")
-                            extra_query[key] = value
-                    else:
+                    
+                    # ✅ ADD: Log final headers (redacted)
+                    safe_headers = {k: (f"Token {v.split()[-1][:8]}..." if k.lower() == "authorization" else v) 
+                                   for k, v in headers.items()}
+                    logger.info(f"[{cpo_id}] Request headers prepared: {safe_headers}")
+        
+        query_config = cpo_row.get("query_params", {})
+        if query_config:
+            extra_query = {}
+            for key, value in query_config.items():
+                if isinstance(value, str):
+                    try:
+                        extra_query[key] = resolve_placeholders(value, secrets if secrets is not None else {})
+                    except KeyError as ke:
+                        logger.warning(f"[{cpo_id}] Query placeholder resolution failed for {key}: {ke}")
                         extra_query[key] = value
+                else:
+                    extra_query[key] = value
         limit = None
         if args.limit:
             limit = args.limit
@@ -201,6 +213,7 @@ def process_single_cpo(cpo_row: dict, args, region_poly=None, secrets: Optional[
                 extra_params["date_from"] = since_dt.isoformat().replace('+00:00', 'Z')
             if args.until:
                 extra_params["date_to"] = args.until
+            logger.info(f"[{cpo_id}] Calling fetch_ocpi_locations with instavolt_registration={cpo_id == 'GB-INS' and ocpi_base.rstrip('/').endswith('/versions')}")
             locs = fetch_ocpi_locations(
                 ocpi_base,
                 headers=headers,
@@ -217,6 +230,11 @@ def process_single_cpo(cpo_row: dict, args, region_poly=None, secrets: Optional[
                 instavolt_registration=(cpo_id == "GB-INS" and ocpi_base.rstrip('/').endswith('/versions')),
                 reset_credentials=args.reset_instavolt_credentials if cpo_id == "GB-INS" else False,
             )
+            # ✅ ADD: Log result summary
+            if locs:
+                logger.info(f"[{cpo_id}] fetch_ocpi_locations returned {len(locs) if isinstance(locs, list) else 'dict/unknown'} location(s)")
+            else:
+                logger.warning(f"[{cpo_id}] fetch_ocpi_locations returned None or empty")
             save_json(cache_path, locs or {"error": "no_data"})
         if not locs or (isinstance(locs, dict) and "error" in locs):
             result.error = "No locations returned from API"
@@ -241,7 +259,7 @@ def process_single_cpo(cpo_row: dict, args, region_poly=None, secrets: Optional[
         run_label = f"{RUN_TS}_{cpo_id}"
         export_cpo_outputs(sites_df, evses_df, conns_df, cpo_id, run_label)
         log_data_quality(sites_df, evses_df, conns_df, logger)
-        result.success = True
+        result.success = True        
         result.sites = len(sites_df)
         result.evses = len(evses_df)
         result.connectors = len(conns_df)
@@ -253,7 +271,7 @@ def process_single_cpo(cpo_row: dict, args, region_poly=None, secrets: Optional[
         logger.error(f"[{cpo_id}] {result.error}")
         if not args.continue_on_error:
             raise
-    except PaginationIncomplete as pe:
+    except (PaginationIncomplete, CorePaginationIncomplete) as pe:
         result.error = pe.message
         logger.error(f"[{cpo_id}] Pagination incomplete: {pe.message}")
         save_json(CACHE_DIR / f"{cpo_id}_locations_partial.json", pe.partial_data)

@@ -257,6 +257,9 @@ def collate(root: Path, args) -> None:
 
         # Build feature sets & counts in one pass
         loc_ids = set()
+        # New per-CPO high-power counters (derived from enriched GeoJSON if present)
+        connectors_50kw_plus_cpo = 0
+        evses_50kw_plus_cpo = 0  # approximated from connectors by power bucket
         for f in gj.get("features", []):
             props = f.get("properties", {}) or {}
             if "cpo_id" not in props:
@@ -269,21 +272,25 @@ def collate(root: Path, args) -> None:
                 collision_map.setdefault(str(site_id), set()).add(d.name)
                 if "global_site_id" not in props:
                     props["global_site_id"] = f"{d.name}:{site_id}"
+
+            # Derive 50kW+ counts from enriched per-site buckets if present
+            by_level = props.get("by_level") or {}
+            if isinstance(by_level, dict) and by_level:
+                hp_connectors = int(by_level.get("DC_45-149", 0)) + int(by_level.get("DC_150-349", 0)) + int(by_level.get("DC_350+", 0))
+                connectors_50kw_plus_cpo += hp_connectors
+                # Approximate EVSEs >=50kW using connectors count (1:1 typical)
+                evses_50kw_plus_cpo += hp_connectors
+
             f["properties"] = props
             if not args.no_agg_basic:
                 basic_features.append(f)
             if not args.no_agg_enriched:
-                # If enriched requested but this file not enriched, mark fallback later
-                if enriched:
-                    enriched_features.append(f)
-                else:
-                    # Will add basic version if enriched aggregate requested but missing
-                    enriched_features.append(f)
+                enriched_features.append(f)
 
         if not enriched and not args.no_agg_enriched:
             fallbacks.append(d.name)
 
-        # EVSEs
+        # EVSEs (IDs only to keep site counting unchanged)
         evse_ids = set()
         latest_evses = find_latest_csv(d, "evses")
         if latest_evses:
@@ -314,7 +321,9 @@ def collate(root: Path, args) -> None:
             "cpo_id": d.name,
             "locations": len(loc_ids),
             "evses": len(evse_ids),
-            "connectors": connector_count
+            "connectors": connector_count,
+            "evses_50kw_plus": evses_50kw_plus_cpo,
+            "connectors_50kw_plus": connectors_50kw_plus_cpo
         })
 
     # Write aggregated CSVs (optional) – unchanged logic
@@ -367,12 +376,17 @@ def collate(root: Path, args) -> None:
                 "totals": {
                     "locations": len(global_location_ids),
                     "evses": len(global_evse_ids),
-                    "connectors": total_connectors
+                    "connectors": total_connectors,
+                    "evses_50kw_plus": int(sum(r.get("evses_50kw_plus", 0) for r in counts_rows)),
+                    "connectors_50kw_plus": int(sum(r.get("connectors_50kw_plus", 0) for r in counts_rows))
                 },
                 "per_cpo": counts_rows
             }, f, ensure_ascii=False, indent=2)
-        logger.info("Counts summary written: %s (locations=%d evses=%d connectors=%d)",
-                    counts_path.name, len(global_location_ids), len(global_evse_ids), total_connectors)
+        logger.info("Counts summary written: %s (locations=%d evses=%d connectors=%d evses_50kw_plus=%d connectors_50kw_plus=%d)",
+                    counts_path.name,
+                    len(global_location_ids), len(global_evse_ids), total_connectors,
+                    int(sum(r.get("evses_50kw_plus", 0) for r in counts_rows)),
+                    int(sum(r.get("connectors_50kw_plus", 0) for r in counts_rows)))
     except Exception as e:
         logger.error("Counts summary write failed: %s", e)
 

@@ -1,0 +1,56 @@
+{
+  "id": 680,
+  "status": "UNKNOWN",
+  "location": {
+    "id": 237,
+    "name": "Horn Lane",
+    "address": "GB",
+    "city": "Ealing",
+    "postal_code": "W3 6PA",
+    "country": "GBR",
+    "country_code": "GB",
+    "coordinates": {
+      "latitude": 51.51355,
+      "longitude": -0.26967
+    }
+  },
+  "connectors": [
+    {
+      "id": "1",
+      "status": "UNKNOWN",
+      "standard": "IEC_62196_T2",
+      "max_electric_power": 22000,
+      "tariff_ids": [
+        23
+      ]
+    },
+    {
+      "id": "2",
+      "status": "UNKNOWN",
+      "standard": "IEC_62196_T2",
+      "max_electric_power": 22000,
+      "tariff_ids": [
+        23
+      ]
+    }
+  ],
+  "tariffs": [
+    {
+      "id": 23,
+      "currency": "GBP",
+      "elements": [
+        {
+          "price_components": [
+            {
+              "type": "ENERGY",
+              "price": 0.47,
+              "vat": 20
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cached_at": "2025-12-09T22:18:44.915259",
+  "label": "A1190"
+}

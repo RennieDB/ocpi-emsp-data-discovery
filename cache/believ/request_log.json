@@ -1,0 +1,2659 @@
+{
+  "A0001": {
+    "first_checked": "2025-12-08T17:12:46.866742",
+    "attempts": [
+      {
+        "timestamp": "2025-12-08T17:12:46.866760",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      },
+      {
+        "timestamp": "2025-12-08T17:24:34.972396",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-09T22:19:10.217617",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:19:10.217634"
+  },
+  "A0002": {
+    "first_checked": "2025-12-08T17:12:49.193751",
+    "attempts": [
+      {
+        "timestamp": "2025-12-08T17:12:49.193762",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      },
+      {
+        "timestamp": "2025-12-08T17:24:44.335342",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-09T22:19:12.493597",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:19:12.493605",
+    "total_503s": 2
+  },
+  "A0003": {
+    "first_checked": "2025-12-08T17:12:58.544480",
+    "attempts": [
+      {
+        "timestamp": "2025-12-08T17:12:58.544488",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-08T17:24:53.745604",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-09T22:19:14.740152",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:19:14.740160",
+    "total_503s": 1
+  },
+  "A0004": {
+    "first_checked": "2025-12-08T17:13:07.918428",
+    "attempts": [
+      {
+        "timestamp": "2025-12-08T17:13:07.918435",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-08T17:25:03.175301",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-09T22:19:17.020629",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:19:17.020636",
+    "total_503s": 1
+  },
+  "A0005": {
+    "first_checked": "2025-12-08T17:13:17.333227",
+    "attempts": [
+      {
+        "timestamp": "2025-12-08T17:13:17.333236",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-08T17:25:12.589279",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-09T22:19:19.288052",
+        "status": 200,
+        "message": "Found - Fox hill",
+        "retry_count": 0,
+        "location_id": 7
+      }
+    ],
+    "latest_status": 200,
+    "latest_message": "Found - Fox hill",
+    "last_checked": "2025-12-09T22:19:19.288061"
+  },
+  "A0006": {
+    "first_checked": "2025-12-08T17:13:26.712794",
+    "attempts": [
+      {
+        "timestamp": "2025-12-08T17:13:26.712803",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-08T17:25:21.985736",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-09T22:19:21.629036",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:19:21.629047",
+    "total_503s": 1
+  },
+  "A0007": {
+    "first_checked": "2025-12-08T17:13:36.131240",
+    "attempts": [
+      {
+        "timestamp": "2025-12-08T17:13:36.131248",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-08T17:25:31.354789",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-09T22:19:23.849677",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:19:23.849683",
+    "total_503s": 1
+  },
+  "A1190": {
+    "first_checked": "2025-12-08T17:21:03.773509",
+    "attempts": [
+      {
+        "timestamp": "2025-12-08T17:21:03.773514",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-08T17:23:48.481297",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-08T17:47:20.257010",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-08T17:51:03.289982",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-09T09:31:49.562662",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-09T09:32:25.551870",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-09T22:18:44.910952",
+        "status": 200,
+        "message": "Found - Horn Lane",
+        "retry_count": 0,
+        "location_id": 237
+      }
+    ],
+    "latest_status": 200,
+    "latest_message": "Found - Horn Lane",
+    "last_checked": "2025-12-09T22:18:44.910970"
+  },
+  "A0008": {
+    "first_checked": "2025-12-08T17:25:40.745633",
+    "attempts": [
+      {
+        "timestamp": "2025-12-08T17:25:40.745640",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-09T22:19:26.101737",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:19:26.101744",
+    "total_503s": 1
+  },
+  "A0009": {
+    "first_checked": "2025-12-08T17:25:50.104636",
+    "attempts": [
+      {
+        "timestamp": "2025-12-08T17:25:50.104642",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-09T22:19:28.363942",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:19:28.363949",
+    "total_503s": 1
+  },
+  "A0010": {
+    "first_checked": "2025-12-08T17:25:59.554112",
+    "attempts": [
+      {
+        "timestamp": "2025-12-08T17:25:59.554117",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-09T22:19:30.446322",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:19:30.446332"
+  },
+  "A1058": {
+    "first_checked": "2025-12-08T17:26:32.459497",
+    "attempts": [
+      {
+        "timestamp": "2025-12-08T17:26:32.459513",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-08T17:31:58.176372",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-08T17:36:55.759955",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-08T17:42:11.443077",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-08T17:42:11.443094"
+  },
+  "A1059": {
+    "first_checked": "2025-12-08T17:26:41.837650",
+    "attempts": [
+      {
+        "timestamp": "2025-12-08T17:26:41.837657",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-08T17:32:07.561594",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-08T17:37:05.216741",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-08T17:42:20.879466",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-08T17:42:20.879475"
+  },
+  "A2620": {
+    "first_checked": "2025-12-08T17:43:32.797001",
+    "attempts": [
+      {
+        "timestamp": "2025-12-08T17:43:32.797015",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-08T17:43:32.797019"
+  },
+  "A0980": {
+    "first_checked": "2025-12-08T17:49:55.866040",
+    "attempts": [
+      {
+        "timestamp": "2025-12-08T17:49:55.866074",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-08T17:49:55.866081"
+  },
+  "A1191": {
+    "first_checked": "2025-12-09T22:18:47.308385",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:18:47.308395",
+        "status": 200,
+        "message": "Found - Dance Road Junc Lettice Road",
+        "retry_count": 0,
+        "location_id": 42
+      }
+    ],
+    "latest_status": 200,
+    "latest_message": "Found - Dance Road Junc Lettice Road",
+    "last_checked": "2025-12-09T22:18:47.308401"
+  },
+  "A1192": {
+    "first_checked": "2025-12-09T22:18:49.840230",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:18:49.840239",
+        "status": 200,
+        "message": "Found - The Drive",
+        "retry_count": 0,
+        "location_id": 118
+      }
+    ],
+    "latest_status": 200,
+    "latest_message": "Found - The Drive",
+    "last_checked": "2025-12-09T22:18:49.840243"
+  },
+  "A1193": {
+    "first_checked": "2025-12-09T22:18:52.168021",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:18:52.168030",
+        "status": 200,
+        "message": "Found - Jesse Road",
+        "retry_count": 0,
+        "location_id": 156
+      }
+    ],
+    "latest_status": 200,
+    "latest_message": "Found - Jesse Road",
+    "last_checked": "2025-12-09T22:18:52.168034"
+  },
+  "A0011": {
+    "first_checked": "2025-12-09T22:19:32.479732",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:19:32.479738",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:19:32.479741"
+  },
+  "A0012": {
+    "first_checked": "2025-12-09T22:19:34.855558",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:19:34.855564",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:19:34.855567",
+    "total_503s": 1
+  },
+  "A0013": {
+    "first_checked": "2025-12-09T22:19:37.093568",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:19:37.093574",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:19:37.093577",
+    "total_503s": 1
+  },
+  "A0014": {
+    "first_checked": "2025-12-09T22:19:39.344533",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:19:39.344539",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:19:39.344543",
+    "total_503s": 1
+  },
+  "A0015": {
+    "first_checked": "2025-12-09T22:19:41.569696",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:19:41.569701",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:19:41.569704",
+    "total_503s": 1
+  },
+  "A0016": {
+    "first_checked": "2025-12-09T22:19:43.871379",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:19:43.871386",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:19:43.871389",
+    "total_503s": 1
+  },
+  "A0017": {
+    "first_checked": "2025-12-09T22:19:46.095629",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:19:46.095634",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:19:46.095638",
+    "total_503s": 1
+  },
+  "A0018": {
+    "first_checked": "2025-12-09T22:19:48.365180",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:19:48.365185",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:19:48.365188",
+    "total_503s": 1
+  },
+  "A0019": {
+    "first_checked": "2025-12-09T22:19:50.612144",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:19:50.612149",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:19:50.612151",
+    "total_503s": 1
+  },
+  "A0020": {
+    "first_checked": "2025-12-09T22:19:52.893205",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:19:52.893210",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:19:52.893213",
+    "total_503s": 1
+  },
+  "A0021": {
+    "first_checked": "2025-12-09T22:19:55.236288",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:19:55.236294",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:19:55.236297",
+    "total_503s": 1
+  },
+  "A0022": {
+    "first_checked": "2025-12-09T22:19:57.738693",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:19:57.738697",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:19:57.738700",
+    "total_503s": 1
+  },
+  "A0023": {
+    "first_checked": "2025-12-09T22:19:59.994117",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:19:59.994125",
+        "status": 200,
+        "message": "Found - Beckford Road",
+        "retry_count": 0,
+        "location_id": 11
+      }
+    ],
+    "latest_status": 200,
+    "latest_message": "Found - Beckford Road",
+    "last_checked": "2025-12-09T22:19:59.994129"
+  },
+  "A0024": {
+    "first_checked": "2025-12-09T22:20:02.072806",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:02.072815",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:20:02.072819"
+  },
+  "A0025": {
+    "first_checked": "2025-12-09T22:20:04.205315",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:04.205322",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:20:04.205325"
+  },
+  "A0026": {
+    "first_checked": "2025-12-09T22:20:06.557309",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:06.557317",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:20:06.557321",
+    "total_503s": 1
+  },
+  "A0027": {
+    "first_checked": "2025-12-09T22:20:09.463588",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:09.463594",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:20:09.463598",
+    "total_503s": 1
+  },
+  "A0028": {
+    "first_checked": "2025-12-09T22:20:12.211457",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:12.211462",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:20:12.211465",
+    "total_503s": 1
+  },
+  "A0029": {
+    "first_checked": "2025-12-09T22:20:14.835474",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:14.835480",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:20:14.835483",
+    "total_503s": 1
+  },
+  "A0030": {
+    "first_checked": "2025-12-09T22:20:17.519063",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:17.519069",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:20:17.519071",
+    "total_503s": 1
+  },
+  "A0031": {
+    "first_checked": "2025-12-09T22:20:19.590762",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:19.590770",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:20:19.590773"
+  },
+  "A0032": {
+    "first_checked": "2025-12-09T22:20:22.149813",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:22.149823",
+        "status": 200,
+        "message": "Found - Frimley Close",
+        "retry_count": 0,
+        "location_id": 20
+      }
+    ],
+    "latest_status": 200,
+    "latest_message": "Found - Frimley Close",
+    "last_checked": "2025-12-09T22:20:22.149826"
+  },
+  "A0033": {
+    "first_checked": "2025-12-09T22:20:24.384776",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:24.384785",
+        "status": 200,
+        "message": "Found - Frimley Close",
+        "retry_count": 0,
+        "location_id": 20
+      }
+    ],
+    "latest_status": 200,
+    "latest_message": "Found - Frimley Close",
+    "last_checked": "2025-12-09T22:20:24.384790"
+  },
+  "A0034": {
+    "first_checked": "2025-12-09T22:20:26.667571",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:26.667579",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:20:26.667583",
+    "total_503s": 1
+  },
+  "A0035": {
+    "first_checked": "2025-12-09T22:20:28.951992",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:28.951998",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:20:28.952002",
+    "total_503s": 1
+  },
+  "A0036": {
+    "first_checked": "2025-12-09T22:20:31.193839",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:31.193845",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:20:31.193847",
+    "total_503s": 1
+  },
+  "A0037": {
+    "first_checked": "2025-12-09T22:20:33.471014",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:33.471020",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:20:33.471023",
+    "total_503s": 1
+  },
+  "A0038": {
+    "first_checked": "2025-12-09T22:20:35.565347",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:35.565354",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:20:35.565357"
+  },
+  "A0039": {
+    "first_checked": "2025-12-09T22:20:37.871144",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:37.871151",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:20:37.871154"
+  },
+  "A0040": {
+    "first_checked": "2025-12-09T22:20:40.083531",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:40.083536",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:20:40.083538",
+    "total_503s": 1
+  },
+  "A0041": {
+    "first_checked": "2025-12-09T22:20:42.350306",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:42.350313",
+        "status": 200,
+        "message": "Found - Kemble Road",
+        "retry_count": 0,
+        "location_id": 23
+      }
+    ],
+    "latest_status": 200,
+    "latest_message": "Found - Kemble Road",
+    "last_checked": "2025-12-09T22:20:42.350315"
+  },
+  "A0042": {
+    "first_checked": "2025-12-09T22:20:44.379841",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:44.379850",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:20:44.379854"
+  },
+  "A0043": {
+    "first_checked": "2025-12-09T22:20:46.427525",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:46.427533",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:20:46.427538"
+  },
+  "A0044": {
+    "first_checked": "2025-12-09T22:20:48.699872",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:48.699878",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:20:48.699881"
+  },
+  "A0045": {
+    "first_checked": "2025-12-09T22:20:50.745737",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:50.745744",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:20:50.745748"
+  },
+  "A0046": {
+    "first_checked": "2025-12-09T22:20:53.012868",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:53.012874",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:20:53.012877",
+    "total_503s": 1
+  },
+  "A0047": {
+    "first_checked": "2025-12-09T22:20:55.223727",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:55.223733",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:20:55.223736",
+    "total_503s": 1
+  },
+  "A0048": {
+    "first_checked": "2025-12-09T22:20:57.429733",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:57.429738",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:20:57.429741",
+    "total_503s": 1
+  },
+  "A0049": {
+    "first_checked": "2025-12-09T22:20:59.995487",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:20:59.995493",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:20:59.995496",
+    "total_503s": 1
+  },
+  "A0050": {
+    "first_checked": "2025-12-09T22:21:02.110518",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:02.110526",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:21:02.110529"
+  },
+  "A0051": {
+    "first_checked": "2025-12-09T22:21:04.530094",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:04.530100",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:21:04.530102",
+    "total_503s": 1
+  },
+  "A0052": {
+    "first_checked": "2025-12-09T22:21:06.908697",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:06.908702",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:21:06.908705",
+    "total_503s": 1
+  },
+  "A0053": {
+    "first_checked": "2025-12-09T22:21:09.415739",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:09.415745",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:21:09.415748",
+    "total_503s": 1
+  },
+  "A0054": {
+    "first_checked": "2025-12-09T22:21:11.866157",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:11.866164",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:21:11.866168",
+    "total_503s": 1
+  },
+  "A0055": {
+    "first_checked": "2025-12-09T22:21:14.101245",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:14.101250",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:21:14.101253",
+    "total_503s": 1
+  },
+  "A0056": {
+    "first_checked": "2025-12-09T22:21:16.417721",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:16.417726",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:21:16.417729",
+    "total_503s": 1
+  },
+  "A0057": {
+    "first_checked": "2025-12-09T22:21:18.690172",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:18.690182",
+        "status": 200,
+        "message": "Found - Pretoria Road",
+        "retry_count": 0,
+        "location_id": 62
+      }
+    ],
+    "latest_status": 200,
+    "latest_message": "Found - Pretoria Road",
+    "last_checked": "2025-12-09T22:21:18.690187"
+  },
+  "A0058": {
+    "first_checked": "2025-12-09T22:21:21.004994",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:21.005009",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:21:21.005016"
+  },
+  "A0059": {
+    "first_checked": "2025-12-09T22:21:23.555557",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:23.555562",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:21:23.555565",
+    "total_503s": 1
+  },
+  "A0060": {
+    "first_checked": "2025-12-09T22:21:25.824927",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:25.824934",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:21:25.824938",
+    "total_503s": 1
+  },
+  "A0061": {
+    "first_checked": "2025-12-09T22:21:27.884507",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:27.884515",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:21:27.884518"
+  },
+  "A0062": {
+    "first_checked": "2025-12-09T22:21:30.230596",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:30.230604",
+        "status": 200,
+        "message": "Found - Halford Road",
+        "retry_count": 0,
+        "location_id": 43
+      }
+    ],
+    "latest_status": 200,
+    "latest_message": "Found - Halford Road",
+    "last_checked": "2025-12-09T22:21:30.230607"
+  },
+  "A0063": {
+    "first_checked": "2025-12-09T22:21:32.530765",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:32.530779",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:21:32.530786",
+    "total_503s": 1
+  },
+  "A0064": {
+    "first_checked": "2025-12-09T22:21:34.858645",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:34.858653",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:21:34.858657",
+    "total_503s": 1
+  },
+  "A0065": {
+    "first_checked": "2025-12-09T22:21:37.163773",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:37.163780",
+        "status": 200,
+        "message": "Found - Hammersmith Grove Junc Benbow Rd",
+        "retry_count": 0,
+        "location_id": 34
+      }
+    ],
+    "latest_status": 200,
+    "latest_message": "Found - Hammersmith Grove Junc Benbow Rd",
+    "last_checked": "2025-12-09T22:21:37.163784"
+  },
+  "A0066": {
+    "first_checked": "2025-12-09T22:21:39.407029",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:39.407037",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:21:39.407041",
+    "total_503s": 1
+  },
+  "A0067": {
+    "first_checked": "2025-12-09T22:21:41.636363",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:41.636369",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:21:41.636372",
+    "total_503s": 1
+  },
+  "A0068": {
+    "first_checked": "2025-12-09T22:21:43.872820",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:43.872826",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:21:43.872830",
+    "total_503s": 1
+  },
+  "A0069": {
+    "first_checked": "2025-12-09T22:21:46.345284",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:46.345290",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:21:46.345293",
+    "total_503s": 1
+  },
+  "A0070": {
+    "first_checked": "2025-12-09T22:21:48.443087",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:48.443094",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:21:48.443097"
+  },
+  "A0071": {
+    "first_checked": "2025-12-09T22:21:50.539905",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:50.539913",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:21:50.539916"
+  },
+  "A0072": {
+    "first_checked": "2025-12-09T22:21:52.558087",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:52.558095",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:21:52.558098"
+  },
+  "A0073": {
+    "first_checked": "2025-12-09T22:21:54.797644",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:54.797652",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:21:54.797655"
+  },
+  "A0074": {
+    "first_checked": "2025-12-09T22:21:56.803980",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:56.803988",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:21:56.803991"
+  },
+  "A0075": {
+    "first_checked": "2025-12-09T22:21:58.948476",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:21:58.948483",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:21:58.948485"
+  },
+  "A0076": {
+    "first_checked": "2025-12-09T22:22:01.299874",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:22:01.299893",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:22:01.299899",
+    "total_503s": 1
+  },
+  "A0077": {
+    "first_checked": "2025-12-09T22:22:04.621306",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:22:04.621312",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:22:04.621315",
+    "total_503s": 1
+  },
+  "A0078": {
+    "first_checked": "2025-12-09T22:22:06.974094",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:22:06.974106",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:22:06.974109",
+    "total_503s": 1
+  },
+  "A0079": {
+    "first_checked": "2025-12-09T22:22:09.251219",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:22:09.251224",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:22:09.251228",
+    "total_503s": 1
+  },
+  "A0080": {
+    "first_checked": "2025-12-09T22:22:11.552155",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:22:11.552162",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:22:11.552165"
+  },
+  "A0081": {
+    "first_checked": "2025-12-09T22:22:13.642379",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:22:13.642386",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:22:13.642389"
+  },
+  "A0082": {
+    "first_checked": "2025-12-09T22:22:15.964997",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:22:15.965002",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:22:15.965005",
+    "total_503s": 1
+  },
+  "A0083": {
+    "first_checked": "2025-12-09T22:22:18.005468",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:22:18.005475",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:22:18.005478"
+  },
+  "A0084": {
+    "first_checked": "2025-12-09T22:22:20.024539",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:22:20.024546",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:22:20.024549"
+  },
+  "A0085": {
+    "first_checked": "2025-12-09T22:22:22.330141",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:22:22.330147",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:22:22.330150",
+    "total_503s": 1
+  },
+  "A0086": {
+    "first_checked": "2025-12-09T22:22:24.756094",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:22:24.756100",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:22:24.756103",
+    "total_503s": 1
+  },
+  "A0087": {
+    "first_checked": "2025-12-09T22:22:26.830717",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:22:26.830728",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:22:26.830732"
+  },
+  "A0088": {
+    "first_checked": "2025-12-09T22:22:28.870079",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:22:28.870087",
+        "status": 404,
+        "message": "Not found - confirmed empty",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 404,
+    "latest_message": "Not found - confirmed empty",
+    "last_checked": "2025-12-09T22:22:28.870091"
+  },
+  "A0089": {
+    "first_checked": "2025-12-09T22:22:31.124853",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:22:31.124859",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:22:31.124862",
+    "total_503s": 1
+  },
+  "A0090": {
+    "first_checked": "2025-12-09T22:22:33.387477",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:22:33.387483",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:22:33.387485",
+    "total_503s": 1
+  },
+  "A0091": {
+    "first_checked": "2025-12-09T22:22:35.706857",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:22:35.706865",
+        "status": 200,
+        "message": "Found - Hitcham Road",
+        "retry_count": 0,
+        "location_id": 95
+      }
+    ],
+    "latest_status": 200,
+    "latest_message": "Found - Hitcham Road",
+    "last_checked": "2025-12-09T22:22:35.706868"
+  },
+  "A0092": {
+    "first_checked": "2025-12-09T22:22:37.915384",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:22:37.915391",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:22:37.915394",
+    "total_503s": 1
+  },
+  "A0093": {
+    "first_checked": "2025-12-09T22:22:40.142051",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:22:40.142057",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:22:40.142060",
+    "total_503s": 1
+  },
+  "A0094": {
+    "first_checked": "2025-12-09T22:22:42.680862",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:22:42.680869",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:22:42.680873",
+    "total_503s": 1
+  },
+  "A0095": {
+    "first_checked": "2025-12-09T22:22:44.914849",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:22:44.914856",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:22:44.914859",
+    "total_503s": 1
+  },
+  "A0096": {
+    "first_checked": "2025-12-09T22:22:47.579157",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:22:47.579165",
+        "status": 503,
+        "message": "Service unavailable",
+        "retry_count": 0
+      }
+    ],
+    "latest_status": 503,
+    "latest_message": "Service unavailable",
+    "last_checked": "2025-12-09T22:22:47.579169",
+    "total_503s": 1
+  },
+  "A0097": {
+    "first_checked": "2025-12-09T22:22:57.127000",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:22:57.127006",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T22:22:57.127009"
+  },
+  "A0098": {
+    "first_checked": "2025-12-09T22:23:06.463215",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:23:06.463221",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T22:23:06.463225"
+  },
+  "A0099": {
+    "first_checked": "2025-12-09T22:23:16.497032",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:23:16.497039",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T22:23:16.497043"
+  },
+  "A0100": {
+    "first_checked": "2025-12-09T22:23:26.282288",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:23:26.282293",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T22:23:26.282296"
+  },
+  "A0101": {
+    "first_checked": "2025-12-09T22:23:36.574328",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:23:36.574333",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T22:23:36.574337"
+  },
+  "A0102": {
+    "first_checked": "2025-12-09T22:23:46.565595",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:23:46.565601",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T22:23:46.565605"
+  },
+  "A0103": {
+    "first_checked": "2025-12-09T22:23:56.573636",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:23:56.573641",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T22:23:56.573644"
+  },
+  "A0104": {
+    "first_checked": "2025-12-09T22:24:08.968311",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:24:08.968322",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T22:24:08.968327"
+  },
+  "A0105": {
+    "first_checked": "2025-12-09T22:24:19.816848",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:24:19.816855",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T22:24:19.816859"
+  },
+  "A0106": {
+    "first_checked": "2025-12-09T22:24:32.093460",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:24:32.093470",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T22:24:32.093475"
+  },
+  "A0107": {
+    "first_checked": "2025-12-09T22:24:44.034867",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:24:44.034875",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T22:24:44.034879"
+  },
+  "A0108": {
+    "first_checked": "2025-12-09T22:24:56.010529",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:24:56.010537",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T22:24:56.010540"
+  },
+  "A0109": {
+    "first_checked": "2025-12-09T22:25:07.375136",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:25:07.375144",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T22:25:07.375184"
+  },
+  "A0110": {
+    "first_checked": "2025-12-09T22:25:18.537618",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:25:18.537628",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T22:25:18.537633"
+  },
+  "A0111": {
+    "first_checked": "2025-12-09T22:25:29.779382",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:25:29.779387",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T22:25:29.779391"
+  },
+  "A0112": {
+    "first_checked": "2025-12-09T22:25:40.838426",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:25:40.838435",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T22:25:40.838441"
+  },
+  "A0113": {
+    "first_checked": "2025-12-09T22:25:52.328806",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:25:52.328814",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T22:25:52.328819"
+  },
+  "A0114": {
+    "first_checked": "2025-12-09T22:26:03.003800",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T22:26:03.003809",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T22:26:03.003813"
+  },
+  "A0115": {
+    "first_checked": "2025-12-09T23:31:40.175395",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:31:40.175405",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:31:40.175410"
+  },
+  "A0116": {
+    "first_checked": "2025-12-09T23:31:51.699325",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:31:51.699330",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:31:51.699333"
+  },
+  "A0117": {
+    "first_checked": "2025-12-09T23:32:01.696778",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:32:01.696784",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:32:01.696787"
+  },
+  "A0118": {
+    "first_checked": "2025-12-09T23:32:11.271708",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:32:11.271714",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:32:11.271717"
+  },
+  "A0119": {
+    "first_checked": "2025-12-09T23:32:21.041256",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:32:21.041261",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:32:21.041264"
+  },
+  "A0120": {
+    "first_checked": "2025-12-09T23:32:30.569831",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:32:30.569837",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:32:30.569840"
+  },
+  "A0121": {
+    "first_checked": "2025-12-09T23:32:39.972501",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:32:39.972508",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:32:39.972511"
+  },
+  "A0122": {
+    "first_checked": "2025-12-09T23:32:49.352353",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:32:49.352359",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:32:49.352363"
+  },
+  "A0123": {
+    "first_checked": "2025-12-09T23:32:58.724990",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:32:58.724997",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:32:58.725000"
+  },
+  "A0124": {
+    "first_checked": "2025-12-09T23:33:08.331904",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:33:08.331911",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:33:08.331915"
+  },
+  "A0125": {
+    "first_checked": "2025-12-09T23:33:17.913827",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:33:17.913833",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:33:17.913836"
+  },
+  "A0126": {
+    "first_checked": "2025-12-09T23:33:27.336544",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:33:27.336550",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:33:27.336553"
+  },
+  "A0127": {
+    "first_checked": "2025-12-09T23:33:36.707665",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:33:36.707670",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:33:36.707673"
+  },
+  "A0128": {
+    "first_checked": "2025-12-09T23:33:46.110271",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:33:46.110277",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:33:46.110280"
+  },
+  "A0129": {
+    "first_checked": "2025-12-09T23:33:55.775616",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:33:55.775622",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:33:55.775624"
+  },
+  "A0130": {
+    "first_checked": "2025-12-09T23:34:05.368604",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:34:05.368610",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:34:05.368614"
+  },
+  "A0131": {
+    "first_checked": "2025-12-09T23:34:15.033228",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:34:15.033235",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:34:15.033238"
+  },
+  "A0132": {
+    "first_checked": "2025-12-09T23:34:24.420540",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:34:24.420546",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:34:24.420550"
+  },
+  "A0133": {
+    "first_checked": "2025-12-09T23:34:33.769057",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:34:33.769064",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:34:33.769068"
+  },
+  "A0134": {
+    "first_checked": "2025-12-09T23:34:43.125262",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:34:43.125269",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:34:43.125273"
+  },
+  "A0135": {
+    "first_checked": "2025-12-09T23:34:52.498971",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:34:52.498977",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:34:52.498980"
+  },
+  "A0136": {
+    "first_checked": "2025-12-09T23:35:01.854004",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:35:01.854016",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:35:01.854022"
+  },
+  "A0137": {
+    "first_checked": "2025-12-09T23:35:11.526247",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:35:11.526252",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:35:11.526255"
+  },
+  "A0138": {
+    "first_checked": "2025-12-09T23:35:20.904612",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:35:20.904620",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:35:20.904624"
+  },
+  "A0139": {
+    "first_checked": "2025-12-09T23:35:30.264930",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:35:30.264936",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:35:30.264940"
+  },
+  "A0140": {
+    "first_checked": "2025-12-09T23:35:39.913831",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:35:39.913837",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:35:39.913841"
+  },
+  "A0141": {
+    "first_checked": "2025-12-09T23:35:49.718532",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:35:49.718540",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:35:49.718544"
+  },
+  "A0142": {
+    "first_checked": "2025-12-09T23:35:59.887488",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:35:59.887493",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:35:59.887496"
+  },
+  "A0143": {
+    "first_checked": "2025-12-09T23:36:10.239793",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:36:10.239800",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:36:10.239803"
+  },
+  "A0144": {
+    "first_checked": "2025-12-09T23:36:20.537375",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:36:20.537382",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:36:20.537387"
+  },
+  "A0145": {
+    "first_checked": "2025-12-09T23:36:30.648490",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:36:30.648498",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:36:30.648502"
+  },
+  "A0146": {
+    "first_checked": "2025-12-09T23:36:41.217174",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:36:41.217182",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:36:41.217186"
+  },
+  "A0147": {
+    "first_checked": "2025-12-09T23:36:51.944984",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:36:51.944993",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:36:51.944998"
+  },
+  "A0148": {
+    "first_checked": "2025-12-09T23:37:02.077346",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:37:02.077351",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:37:02.077354"
+  },
+  "A0149": {
+    "first_checked": "2025-12-09T23:37:12.265045",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:37:12.265050",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:37:12.265053"
+  },
+  "A0150": {
+    "first_checked": "2025-12-09T23:37:22.315703",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:37:22.315710",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:37:22.315713"
+  },
+  "A0151": {
+    "first_checked": "2025-12-09T23:37:32.920982",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:37:32.920987",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:37:32.920990"
+  },
+  "A0152": {
+    "first_checked": "2025-12-09T23:37:43.112213",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:37:43.112220",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:37:43.112225"
+  },
+  "A0153": {
+    "first_checked": "2025-12-09T23:37:53.683336",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:37:53.683343",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:37:53.683348"
+  },
+  "A0154": {
+    "first_checked": "2025-12-09T23:38:03.787431",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:38:03.787440",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:38:03.787444"
+  },
+  "A0155": {
+    "first_checked": "2025-12-09T23:38:14.075893",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:38:14.075900",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:38:14.075904"
+  },
+  "A0156": {
+    "first_checked": "2025-12-09T23:38:24.323669",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:38:24.323676",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:38:24.323681"
+  },
+  "A0157": {
+    "first_checked": "2025-12-09T23:38:34.393526",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:38:34.393532",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:38:34.393536"
+  },
+  "A0158": {
+    "first_checked": "2025-12-09T23:38:44.762391",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:38:44.762398",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:38:44.762401"
+  },
+  "A0159": {
+    "first_checked": "2025-12-09T23:38:58.067105",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:38:58.067110",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-09T23:38:58.067113"
+  },
+  "A0160": {
+    "first_checked": "2025-12-09T23:39:27.173839",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:39:27.173845",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-10T00:41:54.894913",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-10T08:04:31.747119",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-10T10:53:56.764125",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-10T10:53:56.764137"
+  },
+  "A0161": {
+    "first_checked": "2025-12-09T23:39:36.625295",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:39:36.625301",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-10T00:42:04.344431",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-10T00:42:04.344439"
+  },
+  "A0162": {
+    "first_checked": "2025-12-09T23:39:46.118651",
+    "attempts": [
+      {
+        "timestamp": "2025-12-09T23:39:46.118656",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      },
+      {
+        "timestamp": "2025-12-10T00:42:14.098808",
+        "status": 429,
+        "message": "Rate limited - max retries exceeded",
+        "retry_count": 2
+      }
+    ],
+    "latest_status": 429,
+    "latest_message": "Rate limited - max retries exceeded",
+    "last_checked": "2025-12-10T00:42:14.098816"
+  }
+}

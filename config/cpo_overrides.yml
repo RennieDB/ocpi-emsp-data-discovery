@@ -140,6 +140,21 @@ overrides:
     notes: "No authentication required; raw_url prevents suffix appending."
 
   # -----------------------------
+  # ESB EV Solutions (UK)
+  # -----------------------------
+  GB-ESB:
+    operator_name: "ESB EV Solutions"
+    operator_id: "GB*ESB"
+    website: "https://www.esbevsolutions.com/"
+    ocpi_base: "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations/"
+    raw_url: true
+    headers:
+      Authorization: "Token {{SECRET:ECO_MOVEMENT_TOKEN_ESB}}"
+      Accept: "application/json"
+    enable_pagination: true
+    pagination_size: 1000
+    notes: "Eco‑Movement Data API (OCPI 2.2) with pagination support. Trailing slash required to avoid 301 redirect that loses auth headers. https://developers.eco-movement.com/v2.2.1/reference/locations-pcpr-api"
+  # -----------------------------
   # evyve via Eco-Movement (UK)
   # -----------------------------
   GB-EVY:
@@ -155,6 +170,24 @@ overrides:
     pagination_size: 1000
     notes: "Eco‑Movement Data API (OCPI 2.2) evyve feed. Add ECO_MOVEMENT_TOKEN_EVYVE to secrets.yml. Trailing slash required to avoid 301 redirect losing auth headers. https://developers.eco-movement.com/v2.2.1/reference/locations-pcpr-api"
   
+  # -----------------------------
+  # ev-smart (UK) via AMPECO API
+  # -----------------------------
+  GB-EVS:
+    operator_name: "ev-smart"
+    operator_id: "GB*EVS"          # Verify the actual EV Roam party ID
+    website: "https://www.ev-smart.co.uk/"
+    ocpi_base: "https://cp.ev-smart.co.uk/public-api/charge-points/v1.0"
+    raw_url: true
+    headers:
+      Authorization: "Bearer {{SECRET:EVSMART_AMPECO_TOKEN}}"
+      Accept: "application/json"
+    enable_pagination: true
+    pagination_size: 100          # Adjust based on API limits (check AMPECO docs)
+    pagination_mode: "ampeco"     # Custom flag for AMPECO-specific pagination
+    throttle_seconds: 0.5         # Be respectful to their API
+    notes: "ev-smart via AMPECO Public API v1.0. See https://developers.ampeco.com for full spec. Response format may differ from standard OCPI; requires custom normalisation."
+
   # -----------------------------
   # Fastned (UK)
   # -----------------------------
@@ -232,13 +265,14 @@ overrides:
     website: "https://instavolt.co.uk/"
     ocpi_base: "https://emsp-data-aggregator.prod.emsp.instavolt.co.uk/data-aggregator/emsp/versions"  # OCPI versions endpoint (version negotiation required)
     headers:
-      Authorization: "Token {{SECRET:INSTAVOLT_TOKEN}}"
+      Authorization: "Token {{SECRET:INSTAVOLT_TOKEN}}" # Token A
       Accept: "application/json"
       X-OCPI-Country-Code: "GB"        # optional but some implementations require
       X-OCPI-Party-ID: "DRN"           # your EMSP party ID
       OCPI-Version: "2.1.1"            # will be set/overwritten by negotiation logic if different
     raw_url: false                    # allow version negotiation logic to derive locations endpoint
-    enable_pagination: false          # update if InstaVolt later supports explicit pagination params
+    enable_pagination: true
+    pagination_size: 100
     notes: "Uses OCPI Versions discovery. Added OCPI headers (country, party, version) to satisfy InstaVolt auth requirements; version header updated dynamically after negotiation."
 
   # -----------------------------
@@ -297,6 +331,22 @@ overrides:
       Accept: "application/json"
     enable_pagination: false
     notes: "Open Data OCPI 2.2.1 style feed (locations + tariffs). Create OSPREY_BASIC_AUTH in secrets.yml as base64 of 'username:password'. Username provided separately; avoid storing plain password directly in overrides."
+
+  # -----------------------------
+  # Pod (PodPoint) via Eco-Movement (UK)
+  # -----------------------------  
+  GB-POD:
+    operator_name: "Pod (PodPoint)"
+    operator_id: "GB*POD"
+    website: "https://pod-point.com/"    
+    ocpi_base: "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations/"
+    raw_url: true
+    headers:
+      Authorization: "Token {{SECRET:ECO_MOVEMENT_TOKEN_POD}}"
+      Accept: "application/json"
+    enable_pagination: true
+    pagination_size: 1000
+    notes: "Eco‑Movement Data API (OCPI 2.2) with pagination support. Trailing slash required to avoid 301 redirect that loses auth headers. https://developers.eco-movement.com/v2.2.1/reference/locations-pcpr-api"
 
   # -----------------------------
   # ScottishPower (UK Open Data via Fuuse)

@@ -1,0 +1,56 @@
+{
+  "id": 13,
+  "status": "AVAILABLE",
+  "location": {
+    "id": 7,
+    "name": "Fox hill",
+    "address": "GB",
+    "city": "Croydon",
+    "postal_code": "SE19 2UJ",
+    "country": "GBR",
+    "country_code": "GB",
+    "coordinates": {
+      "latitude": 51.415594,
+      "longitude": -0.080613
+    }
+  },
+  "connectors": [
+    {
+      "id": "1",
+      "status": "AVAILABLE",
+      "standard": "IEC_62196_T2",
+      "max_electric_power": 22000,
+      "tariff_ids": [
+        23
+      ]
+    },
+    {
+      "id": "2",
+      "status": "CHARGING",
+      "standard": "IEC_62196_T2",
+      "max_electric_power": 22000,
+      "tariff_ids": [
+        23
+      ]
+    }
+  ],
+  "tariffs": [
+    {
+      "id": 23,
+      "currency": "GBP",
+      "elements": [
+        {
+          "price_components": [
+            {
+              "type": "ENERGY",
+              "price": 0.47,
+              "vat": 20
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cached_at": "2025-12-09T22:19:19.292657",
+  "label": "A0005"
+}

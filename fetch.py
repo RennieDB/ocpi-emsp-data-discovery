@@ -144,30 +144,30 @@ def fetch_ocpi_locations(
         if limit is not None and isinstance(data, list):
             return data[:limit]
         return data
+    
     session = requests.Session()
     req_headers = DEFAULT_HEADERS.copy()
     if headers:
         req_headers.update(headers)
+    
     # Registration + negotiation path
     if ocpi_base.rstrip('/').endswith('/versions'):
-        try:
-            if instavolt_registration and headers:
-                try:
-                    # ensure_token_c_for_instavolt mutates header dict
-                    headers = ensure_token_c_for_instavolt(ocpi_base, headers, reset=reset_credentials, logger=logger)
-                    req_headers = DEFAULT_HEADERS.copy(); req_headers.update(headers)
-                except OCPIRegistrationError as re:
-                    logger.error(f"InstaVolt credential exchange failed: {re}")
-                    if propagate_version_error:
-                        raise VersionsNegotiationError(str(re))
-                    return None
-            urls = negotiate_versions(session, ocpi_base, req_headers, timeout)
-            raw_url = True if urls else raw_url
-        except VersionsNegotiationError as ve:
-            if propagate_version_error:
-                raise
-            logger.error(f"Versions negotiation failed: {ve}")
-            return None
+        if instavolt_registration:
+            updated_headers, locations_url = ensure_token_c_for_instavolt(
+                ocpi_base, 
+                headers or {},  # ✅ Pass headers dict (not None)
+                reset=reset_credentials
+            )
+            req_headers.update(updated_headers)  # ✅ CRITICAL FIX: Merge Token C into req_headers
+            urls = [locations_url]
+        else:
+            try:
+                urls = negotiate_versions(session, ocpi_base, req_headers, timeout)
+            except Exception as re:
+                if propagate_version_error:
+                    raise VersionsNegotiationError(str(re))
+                logger.warning(f"Version negotiation failed: {re}")
+                return None
     if urls is None:
         if raw_url:
             urls = [ocpi_base]
@@ -208,14 +208,17 @@ def fetch_ocpi_locations(
                 req_params = {}
                 if (limit is not None) and (limit > 0):
                     req_params["limit"] = limit
-                if extra_params: req_params.update(extra_params)
-                if extra_query: req_params.update(extra_query)
+                if extra_params:
+                    req_params.update(extra_params)
+                if extra_query:
+                    req_params.update(extra_query)
                 r = session.get(url, headers=req_headers, params=req_params, timeout=timeout)
                 preq = r.request
                 logger.debug(f"Outgoing request: {preq.method} {preq.url}")
                 logger.debug("Outgoing headers:\n" + "\n".join(f"  {k}: {v}" for k,v in preq.headers.items()))
                 if r.status_code == 401:
                     logger.warning(f"401 Unauthorized body: {r.text[:300]}")
+                    logger.warning("Response headers from server:\n" + "\n".join(f"  {k}: {v}" for k,v in r.headers.items()))
                 if r.status_code == 404 and attempt == 0:
                     alt = url.replace("/2.2/locations", "/2.2.1/locations")
                     logger.debug(f"Trying alternate path: {alt}")

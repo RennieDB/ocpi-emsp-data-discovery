@@ -25,7 +25,8 @@ After running the main OCPI pipeline, each CPO has timestamped outputs in separa
 ## Directory Structure
 
 ### Input
-```
+
+```text
 data/output/
   ├── GB-EON/
   │   ├── GB-EON_sites_20251201T100000Z.csv
@@ -39,7 +40,8 @@ data/output/
 ```
 
 ### Output
-```
+
+```text
 qgis_data/                                    # Stable per-CPO layers (no timestamp)
   ├── GB-EON.geojson                          # Latest enriched (or basic) for E.ON
   ├── GB-GRD.geojson                          # Latest for GRIDSERVE
@@ -71,6 +73,7 @@ python Collate_qgis_data.py
 ```
 
 This will:
+
 - Copy latest GeoJSON for each CPO to `qgis_data/<CPO_ID>.geojson`
 - Create aggregated CSV files (sites, EVSEs, connectors)
 - Create aggregated basic and enriched GeoJSON files
@@ -123,6 +126,7 @@ Each file is a stable reference (no timestamp in filename) containing the latest
 Combined enriched GeoJSON from all CPOs. Each feature includes:
 
 **Standard Properties**:
+
 - `cpo_id`: Operator identifier (e.g., "GB-EON")
 - `cpo_name`: Operator name (e.g., "E.ON Drive Solutions UK Limited")
 - `location_id` or `id`: Site identifier (local to CPO)
@@ -132,6 +136,7 @@ Combined enriched GeoJSON from all CPOs. Each feature includes:
 - `last_updated`: OCPI timestamp
 
 **Enrichment Properties** (if source was enriched):
+
 - `power_level_dominant`: Dominant power category (e.g., "DC_350+", "AC_22kW")
 - `site_status`: Derived from EVSE states ("On Site", "InOperative", etc.)
 - `total_connectors`: Count of connectors at site
@@ -150,10 +155,12 @@ Combined enriched GeoJSON from all CPOs. Each feature includes:
 Three CSV files are created (`sites`, `evses`, `connectors`), each combining the latest per-CPO CSV of that type.
 
 **Added Columns**:
+
 - `cpo_id`: Always added if missing in source
 - `global_site_id`: Added to sites CSV (`<cpo_id>:<id>`)
 
 Use these for:
+
 - Bulk data analysis in Excel/Pandas
 - Database imports
 - Programmatic cross-referencing
@@ -195,11 +202,13 @@ JSON report showing data age for each CPO:
 ```
 
 **Status Values**:
+
 - `ok`: Data found and age calculated
 - `missing`: No GeoJSON files found for CPO
 - `parse_error`: Timestamp could not be parsed
 
 **Use Cases**:
+
 - Identify CPOs with stale data (age_hours > threshold)
 - Monitor data refresh frequency
 - Detect failed or skipped CPO runs
@@ -223,6 +232,7 @@ Lists site IDs that appear in multiple CPOs (potential duplicates or co-located 
 ```
 
 **Interpretation**:
+
 - Same site_id across CPOs may indicate:
   - Co-located chargers from different operators (valid)
   - Data feed errors (duplication)
@@ -257,6 +267,7 @@ Per-CPO and total counts:
 ```
 
 **Uses**:
+
 - Track network growth over time
 - Validate pipeline completeness (compare to expected totals)
 - Generate summary statistics for reports
@@ -266,11 +277,13 @@ Per-CPO and total counts:
 ### Typical Workflow
 
 1. **Run OCPI pipeline** (full or delta mode):
+
    ```powershell
    python ev_ocpi_pipeline.py -vv --no-limit --no-since
    ```
 
 2. **Collate outputs**:
+
    ```powershell
    python Collate_qgis_data.py
    ```
@@ -305,6 +318,7 @@ Write-Host "Pipeline + collation complete. Check logs/freshness_*.json for stale
 ### Scheduling (Task Scheduler)
 
 1. Create script `run_pipeline_and_collate.ps1`:
+
    ```powershell
    Set-Location "C:\Users\D2861\source\repos\OCPI_EMSP_Data_Discovery"
    python ev_ocpi_pipeline.py --use-cache --upd-cache 7 --continue-on-error -v
@@ -361,6 +375,7 @@ Write-Host "Pipeline + collation complete. Check logs/freshness_*.json for stale
 ### Handling Missing CPOs
 
 If a CPO directory exists but has no GeoJSON files:
+
 - Freshness report shows `status: "missing"`
 - No per-CPO layer created in `qgis_data/`
 - Not included in aggregated outputs
@@ -388,7 +403,7 @@ If site IDs collide:
 ### Aggregated enriched missing power properties
 
 **Cause**: Source CPO GeoJSON files are basic (not enriched).  
-**Solution**: 
+**Solution**:
 - Check pipeline run for enrichment errors
 - Verify `build_enriched_geojson()` function in `enrichment.py` ran successfully
 - Review CPO output directory for `*_enriched.geojson` files
@@ -402,7 +417,7 @@ If site IDs collide:
 ### Stale data reported but pipeline ran recently
 
 **Cause**: CPO may have failed during pipeline run.  
-**Solution**: 
+**Solution**:
 - Check `data/output/processing_summary_*.json` for CPO-specific errors
 - Review pipeline logs for that CPO
 - Re-run with `--network <cpo_id>` to retry failed CPO
@@ -410,7 +425,7 @@ If site IDs collide:
 ### QGIS layer not updating
 
 **Cause**: QGIS caches layer data.  
-**Solution**: 
+**Solution**:
 - Close and reopen QGIS project
 - Right-click layer > Reload
 - Check file modification timestamp in file explorer

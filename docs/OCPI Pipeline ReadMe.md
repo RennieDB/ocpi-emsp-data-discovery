@@ -234,7 +234,7 @@ Until Tesla publishes an official OCPI feed, the pipeline temporarily integrates
 
 ### Data Source
 
-- **API Endpoint**: https://supercharge.info/service/supercharge/allSites
+- **API Endpoint**: <https://supercharge.info/service/supercharge/allSites>
 - **Data Format**: JSON containing global Tesla Supercharger sites (~9,940 sites worldwide)
 - **UK Filtering**: Sites where `address.country == "United Kingdom"` (~287 sites)
 - **Update Frequency**: Cached data with configurable refresh (same as other CPOs)
@@ -252,7 +252,8 @@ Tesla sites are split into two pseudo-CPO networks based on the `otherEVs` field
 
 The Tesla data is normalized to match the pipeline's OCPI-like schema:
 
-#### Sites Table
+#### Tesla Sites Table
+
 - **Location ID**: Generated from site ID (`TSL-{id}`)
 - **Name**: Site name
 - **Address**: Full address from `address` object
@@ -261,7 +262,8 @@ The Tesla data is normalized to match the pipeline's OCPI-like schema:
 - **Metadata**: Includes `elevationMeters`, `addressNotes`, facility flags (`solar_canopy`, `battery`)
 - **External IDs**: `osm_id`, `plugshare_id` when available
 
-#### EVSEs Table
+#### Tesla EVSEs Table
+
 - **EVSE UID**: Format `{site_id}-E{stall_number}` (e.g., `TSL-12345-E001`)
 - **Location UID**: Required for quality checks and enriched GeoJSON
 - **Status**: Mapped from site status (`OPEN` → `AVAILABLE`)
@@ -269,7 +271,8 @@ The Tesla data is normalized to match the pipeline's OCPI-like schema:
 - **Connector Count**: 1 per EVSE (stall)
 - **Flags**: `is_v4`, `is_trailer_friendly` based on stall type
 
-#### Connectors Table
+#### Tesla Connectors Table
+
 - **Connector ID**: Format `{evse_id}-C1` (required by `quality.py`)
 - **Connector UID**: Same as connector ID
 - **EVSE UID**: Parent EVSE identifier
@@ -337,17 +340,20 @@ The Tesla integration is fully compatible with existing pipeline components:
 ### Known Limitations & Warnings
 
 #### Coordinate Warnings
+
 If you see warnings like `"Skipping invalid coordinates: truth value of an empty array is ambiguous"`:
 - Caused by non-scalar coordinate values or arrays
 - Normalization coerces coordinates to scalar floats; invalid values set to `None`
 - Does not affect valid sites; only filters out malformed data
 
 #### Power Specifications
+
 - V4 stalls detected from `stalls.v4` count
 - Default power is `powerKilowatt` from site level
 - V4 stalls upgraded to minimum 250kW if site default is lower
 
 #### Status Mapping
+
 - Site-level status only (no individual stall status from API)
 - All stalls inherit site status: `OPEN` → `AVAILABLE`, others → `UNKNOWN`
 

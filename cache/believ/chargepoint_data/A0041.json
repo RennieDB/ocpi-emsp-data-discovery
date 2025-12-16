@@ -1,0 +1,56 @@
+{
+  "id": 44,
+  "status": "CHARGING",
+  "location": {
+    "id": 23,
+    "name": "Kemble Road",
+    "address": "GB",
+    "city": "Croydon",
+    "postal_code": "CR0 4JQ",
+    "country": "GBR",
+    "country_code": "GB",
+    "coordinates": {
+      "latitude": 51.371894,
+      "longitude": -0.1124101
+    }
+  },
+  "connectors": [
+    {
+      "id": "1",
+      "status": "CHARGING",
+      "standard": "IEC_62196_T2",
+      "max_electric_power": 22000,
+      "tariff_ids": [
+        23
+      ]
+    },
+    {
+      "id": "2",
+      "status": "CHARGING",
+      "standard": "IEC_62196_T2",
+      "max_electric_power": 22000,
+      "tariff_ids": [
+        23
+      ]
+    }
+  ],
+  "tariffs": [
+    {
+      "id": 23,
+      "currency": "GBP",
+      "elements": [
+        {
+          "price_components": [
+            {
+              "type": "ENERGY",
+              "price": 0.47,
+              "vat": 20
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cached_at": "2025-12-09T22:20:42.354918",
+  "label": "A0041"
+}

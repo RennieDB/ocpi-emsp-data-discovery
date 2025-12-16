@@ -1,0 +1,12 @@
+
+# wrangler.toml
+name = "ocpi-response"          # arbitrary local name; not the Pages project name
+compatibility_date = "2025-01-15"
+
+[site]
+bucket = "."                    # deploy the current folder as a Pages site
+
+# Pages-specific section
+[pages]
+# If you already have a Pages project created in the dashboard, set this:
+project_name = "ocpi-response"  # must match your Pages project name in Cloudflare

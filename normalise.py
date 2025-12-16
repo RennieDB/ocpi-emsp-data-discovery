@@ -47,9 +47,10 @@ def normalise_locations(cpo_id: str, cpo_name: str, locations: list) -> tuple:
                     "standard": c.get("standard"),
                     "format": c.get("format"),
                     "power_type": c.get("power_type"),
-                    "max_voltage": c.get("max_voltage"),
-                    "max_amperage": c.get("max_amperage"),
-                    "max_electric_power": c.get("max_electric_power"),
+                    # Support both OCPI standard (max_*) and variant field names (InstaVolt uses voltage/amperage/power)
+                    "max_voltage": c.get("max_voltage") or c.get("voltage"),
+                    "max_amperage": c.get("max_amperage") or c.get("amperage"),
+                    "max_electric_power": c.get("max_electric_power") or c.get("power"),
                     "max_charge_rate": c.get("max_charge_rate"),
                     "tariff_ids": ",".join(c.get("tariff_ids", []) or []),
                     "last_updated": c.get("last_updated"),

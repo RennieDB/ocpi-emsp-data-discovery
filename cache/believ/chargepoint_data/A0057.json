@@ -1,0 +1,56 @@
+{
+  "id": 113,
+  "status": "AVAILABLE",
+  "location": {
+    "id": 62,
+    "name": "Pretoria Road",
+    "address": "GB",
+    "city": "Waltham Forest",
+    "postal_code": "E4 7EL",
+    "country": "GBR",
+    "country_code": "GB",
+    "coordinates": {
+      "latitude": 51.630024,
+      "longitude": 0.000965
+    }
+  },
+  "connectors": [
+    {
+      "id": "1",
+      "status": "AVAILABLE",
+      "standard": "IEC_62196_T2",
+      "max_electric_power": 22000,
+      "tariff_ids": [
+        23
+      ]
+    },
+    {
+      "id": "2",
+      "status": "AVAILABLE",
+      "standard": "IEC_62196_T2",
+      "max_electric_power": 22000,
+      "tariff_ids": [
+        23
+      ]
+    }
+  ],
+  "tariffs": [
+    {
+      "id": 23,
+      "currency": "GBP",
+      "elements": [
+        {
+          "price_components": [
+            {
+              "type": "ENERGY",
+              "price": 0.47,
+              "vat": 20
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cached_at": "2025-12-09T22:21:18.696051",
+  "label": "A0057"
+}

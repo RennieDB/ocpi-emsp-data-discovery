@@ -1,0 +1,56 @@
+{
+  "id": 58,
+  "status": "AVAILABLE",
+  "location": {
+    "id": 34,
+    "name": "Hammersmith Grove Junc Benbow Rd",
+    "address": "GB",
+    "city": "Hammersmith and Fulham",
+    "postal_code": "W6 0NL",
+    "country": "GBR",
+    "country_code": "GB",
+    "coordinates": {
+      "latitude": 51.500338,
+      "longitude": -0.2283792
+    }
+  },
+  "connectors": [
+    {
+      "id": "1",
+      "status": "AVAILABLE",
+      "standard": "IEC_62196_T2",
+      "max_electric_power": 22000,
+      "tariff_ids": [
+        23
+      ]
+    },
+    {
+      "id": "2",
+      "status": "AVAILABLE",
+      "standard": "IEC_62196_T2",
+      "max_electric_power": 22000,
+      "tariff_ids": [
+        23
+      ]
+    }
+  ],
+  "tariffs": [
+    {
+      "id": 23,
+      "currency": "GBP",
+      "elements": [
+        {
+          "price_components": [
+            {
+              "type": "ENERGY",
+              "price": 0.47,
+              "vat": 20
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cached_at": "2025-12-09T22:21:37.170519",
+  "label": "A0065"
+}

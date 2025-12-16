@@ -4,6 +4,9 @@ Standalone preprocessor to convert the raw MFG static export (data/Static/mfg_lo
 into an OCPI-like locations array matching the shape used in cached *_locations.json files
 (e.g. GB-EON_locations.json) so the rest of the pipeline can consume it uniformly.
 
+The mfg data is obtained manually by emailing Customer Care <CustomerCare@motorfuelgroup.com> and requesting it.
+The API is under development (as of 14th November 2025)
+
 Usage (from repo root):
   python preprocess_mfg_locations.py
 Optionally provide custom input/output paths:
