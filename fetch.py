@@ -11,7 +11,7 @@ from urllib.parse import urlparse, urlunparse
 import pandas as pd
 import requests
 from constants import DEFAULT_HEADERS, OCPI_LOCATIONS_SUFFIX
-from pagination import fetch_paginated_locations, PaginationIncomplete, DataEmptyError
+from pagination import fetch_paginated_locations, PaginationIncomplete, DataEmptyError, parse_retry_after
 from credentials import ensure_token_c_for_instavolt, OCPIRegistrationError  # new import
 
 logger = logging.getLogger("fetch")
@@ -138,7 +138,13 @@ def fetch_ocpi_locations(
     reset_credentials: bool = False,       # new flag
 ) -> Optional[List[dict]]:
     urls = None  # ensure defined for later checks
-    if raw_url and (ocpi_base.startswith("file://") or ocpi_base.lower().endswith(".json")):
+    # Check if this is a local file reference (file:// protocol or non-HTTP path ending in .json)
+    is_local_file = (
+        ocpi_base.startswith("file://") or 
+        (not ocpi_base.startswith(("http://", "https://")) and ocpi_base.lower().endswith(".json"))
+    )
+    
+    if raw_url and is_local_file:
         logger.info(f"Loading static locations from local file: {ocpi_base}")
         data = _load_local_locations(ocpi_base)
         if limit is not None and isinstance(data, list):
@@ -196,12 +202,15 @@ def fetch_ocpi_locations(
             extra_params,
             extra_query,
             pagination_size,
-            timeout,
+            timeout,            
             retries,
             throttle_seconds=throttle_seconds,
             backoff_base=backoff_base,
         )
     last_err = None
+    rate_limit_retries = 0
+    max_429_retries = 3  # Separate budget for rate limits
+    
     for url in urls:
         for attempt in range(retries + 1):
             try:
@@ -216,6 +225,29 @@ def fetch_ocpi_locations(
                 preq = r.request
                 logger.debug(f"Outgoing request: {preq.method} {preq.url}")
                 logger.debug("Outgoing headers:\n" + "\n".join(f"  {k}: {v}" for k,v in preq.headers.items()))
+                
+                # Handle 429 Rate Limit before other status checks
+                if r.status_code == 429:
+                    if rate_limit_retries >= max_429_retries:
+                        logger.error(f"429 Rate limit retries exhausted ({max_429_retries} attempts)")
+                        logger.error(f"  Last response headers: {dict(r.headers)}")
+                        logger.error(f"  Response body: {r.text[:500]}")
+                        raise Exception(f"Rate limit exceeded after {max_429_retries} retries")
+                    
+                    retry_after_hdr = r.headers.get("Retry-After")
+                    sleep_secs = parse_retry_after(retry_after_hdr, default_backoff=30.0)
+                    
+                    # Enhanced logging for rate limits
+                    logger.warning(f"429 Rate Limit Hit (attempt {rate_limit_retries+1}/{max_429_retries})")
+                    logger.warning(f"  Retry-After header: {retry_after_hdr}")
+                    logger.warning(f"  Waiting {sleep_secs:.1f}s before retry")
+                    logger.debug(f"  Response headers: {dict(r.headers)}")
+                    logger.debug(f"  Response body (first 500 chars): {r.text[:500]}")
+                    
+                    time.sleep(sleep_secs)
+                    rate_limit_retries += 1
+                    continue  # Retry same URL without incrementing main attempt counter
+                
                 if r.status_code == 401:
                     logger.warning(f"401 Unauthorized body: {r.text[:300]}")
                     logger.warning("Response headers from server:\n" + "\n".join(f"  {k}: {v}" for k,v in r.headers.items()))
@@ -225,6 +257,13 @@ def fetch_ocpi_locations(
                     r = session.get(alt, headers=req_headers, params=req_params, timeout=timeout)
                     if r.status_code == 401:
                         logger.warning(f"401 Unauthorized body (alt): {r.text[:300]}")
+                
+                # Log non-2xx responses for diagnostics
+                if r.status_code >= 400:
+                    logger.debug(f"HTTP {r.status_code} response")
+                    logger.debug(f"  Response headers: {dict(r.headers)}")
+                    logger.debug(f"  Response body: {r.text[:1000]}")
+                
                 r.raise_for_status()
                 data = r.json()
                 if isinstance(data, dict) and "data" in data:

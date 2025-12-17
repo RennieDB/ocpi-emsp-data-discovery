@@ -109,6 +109,18 @@ overrides:
     pagination_size: 300          # adjust if API enforces lower
     pagination_mode: "offset"     # custom flag
     notes: "Charging pools endpoint with embedded EVSEs/connectors. Uses offset+limit pagination until totalCount reached. Auth is raw token."
+  # -----------------------------
+  # Drax (UK)
+  # -----------------------------
+  GB-DRX:
+    operator_name: "Drax"
+    operator_id: "GB*DRX"
+    website: "https://www.drax.com/electric-vehicle-charging/"
+    ocpi_base: "https://assets.ctfassets.net/jl0e441lxc8n/69fMh1WJ8p9KzwAa7uLk2h/22c1ccd85ac236a1ac2eb6bd064d9ef0/locations.json"
+    raw_url: true
+    headers: {}  # No authentication required for public file
+    enable_pagination: false  # Direct JSON file, no pagination
+    notes: "Drax publishes OCPI-like locations data as a static JSON file via Contentful CDN. File is fetched directly from CDN; always returns latest published version. No authentication required."
 
   # -----------------------------
   # E.ON Drive Solutions UK Limited (UK)
@@ -187,6 +199,22 @@ overrides:
     pagination_mode: "ampeco"     # Custom flag for AMPECO-specific pagination
     throttle_seconds: 0.5         # Be respectful to their API
     notes: "ev-smart via AMPECO Public API v1.0. See https://developers.ampeco.com for full spec. Response format may differ from standard OCPI; requires custom normalisation."
+
+  # -----------------------------
+  # evyve via Eco-Movement (UK)
+  # -----------------------------
+  GB-EZO:
+    operator_name: "EZO"
+    operator_id: "GB*EZO"
+    website: "https://ezo.co.uk/"
+    ocpi_base: "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations/"
+    raw_url: true
+    headers:
+      Authorization: "Token {{SECRET:ECO_MOVEMENT_TOKEN_EZO}}"
+      Accept: "application/json"
+    enable_pagination: true
+    pagination_size: 1000
+    notes: "Eco‑Movement Data API (OCPI 2.2) evyve feed. Add ECO_MOVEMENT_TOKEN_EVYVE to secrets.yml. Trailing slash required to avoid 301 redirect losing auth headers. https://developers.eco-movement.com/v2.2.1/reference/locations-pcpr-api"
 
   # -----------------------------
   # Fastned (UK)
@@ -306,16 +334,16 @@ overrides:
     notes: "Public API with OCPI-like structure; requires apiKey as query param."
 
   # -----------------------------
-  # Motor Fuels Group (UK)
+  # Motor Fuel Group (MFG) - Open Data API
   # -----------------------------
   GB-MFG:
-    operator_name: "Motor Fuels Group"
-    operator_id: "GB*MFG"
-    website: "https://www.motorfuelgroup.com/electric-vehicle-charging/"
-    ocpi_base: "file://data/static/GB-MFG_locations.json"
+    operator_name: "Motor Fuel Group"
+    operator_id: "GB*MFL"
+    website: "https://www.motorfuelgroup.com/"
+    ocpi_base: "https://opendata.motorfuelgroup.net/locations"
     raw_url: true
     enable_pagination: false
-    notes: "MFG Don't yet (14-Nov-25) have an Open Data API. They supply a json file extract via Customer Care <CustomerCare@motorfuelgroup.com> on request. Store the file in data/downloaded, preprocess with preprocess_mfg_locations.py locally andthen this ocpi base via file:// URL will ingest it into the data."
+    notes: "MFG Open Data API (OCPI 2.2-compliant). Returns data wrapped in {status_code, status_message, timestamp, data:[locations]}. No authentication required."
 
   # -----------------------------
   # Osprey Charging Network (UK Open Data)
@@ -451,4 +479,4 @@ overrides:
     ocpi_base: "file://data/static/GB-ZST_Locations.json"
     raw_url: true
     enable_pagination: false
-    notes: "Zest supplies a downloadable OCPI-like locations JSON file (similar to MFG). request new file from ZEST Support, save in Downloaded, copy and rename as GB-ZST_Locations.json in data/static before running pipeline. Ingested directly via file:// base."
+    notes: "Zest supplies a downloadable OCPI-like locations JSON file. Request new file from ZEST Support, save in Downloaded, copy and rename as GB-ZST_Locations.json in data/static before running pipeline. Ingested directly via file:// base."

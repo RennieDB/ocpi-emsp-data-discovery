@@ -171,22 +171,35 @@ GB-INS:
   token_c: <redacted>
   acquired: <ISO timestamp>
   version: "2.1.1"
+  locations_url: "https://emsp-data-aggregator.prod.emsp.instavolt.co.uk/data-aggregator/emsp/2.1.1/locations"
 ```
 
-If this file contains a valid `token_c`, the pipeline skips re-registration and uses Token C directly.
+If this file contains a valid `token_c` and `locations_url`, the pipeline skips re-registration and version negotiation, using Token C directly for `/locations` requests.
+
+### InstaVolt Custom Header Requirements
+
+InstaVolt's API gateway requires Token C in **two headers** for authentication:
+
+1. **Standard OCPI**: `Authorization: Token <token_c>`
+2. **API Gateway**: `x-api-key: Token <token_c>`
+
+This is handled automatically by the credential exchange logic - no manual configuration required. The `x-api-key` header is a technical requirement of InstaVolt's infrastructure, not part of the OCPI 2.1.1 specification.
 
 ### Flow Summary
 
 1. Detect override: `raw_url: false` and `ocpi_base` ends with `/versions` for GB-INS.
-2. Discover versions and endpoints (including `credentials`).
-3. If no stored Token C (or reset requested):
+2. Check for stored Token C in `config/ocpi_credentials.yml`:
+   - **If found**: Skip version negotiation, use Token C directly with both required headers
+   - **If missing**: Proceed with credential exchange
+3. Discover versions and endpoints (including `credentials`).
+4. If no stored Token C (or reset requested):
    - Generate Token B.
    - POST body: `{token: TokenB, url: "https://example-emsp/ocpi/versions", business_details, country_code, party_id}` using `Authorization: Token <TokenA>`.
    - Extract Token C from response (`data.token`).
-   - Persist Token C.
-4. Replace Authorization header with `Token <TokenC>` for subsequent `/locations` fetch.
-5. If a 409 Conflict occurs, perform GET `/credentials` with Token A to retrieve existing Token C.
-6. Errors raise `OCPIRegistrationError`; GB-INS is marked failed without affecting other CPO processing.
+   - Persist Token C with acquired timestamp, version, and locations URL.
+5. Replace Authorization header with `Token <TokenC>` **and** add `x-api-key: Token <TokenC>` for subsequent `/locations` fetch.
+6. If a 409 Conflict occurs, perform GET `/credentials` with Token A to retrieve existing Token C.
+7. Errors raise `OCPIRegistrationError`; GB-INS is marked failed without affecting other CPO processing.
 
 ### CLI Flag
 
@@ -194,15 +207,23 @@ If this file contains a valid `token_c`, the pipeline skips re-registration and 
 
 ### Logging Examples
 
+**First-time credential exchange**:
+
 ```text
 [GB-INS] Discovering OCPI endpoints (versions negotiation)
 [GB-INS] Negotiated version 2.1.1 locations=https://.../locations credentials=https://.../credentials
 [GB-INS] Performing OCPI credentials exchange (Token A -> B)
 [GB-INS] Acquired Token C (redacted)
-[GB-INS] Using stored Token C (redacted)
 ```
 
-(Full token values are never logged.)
+**Subsequent runs with stored Token C**:
+
+```text
+[GB-INS] Using stored Token C - skipping version negotiation
+[GB-INS] Starting paginated fetch from https://.../locations
+```
+
+(Full token values are never logged. Authorization header shows first 8 characters only in debug mode.)
 
 ### Testing Without Real Token A
 
@@ -937,3 +958,89 @@ Get-ChildItem data/output/GB-TSL-PUB/, data/output/GB-TSL-PRI/ -Filter *.csv
 - **OCPI Support**: 2.2, 2.2.1 with automatic fallback
 - **Python Requirements**: 3.10+
 - **Key Features**: Cache management, per-CPO processing, enriched GeoJSON, error resilience
+
+## Static Data Sources
+
+Some CPOs do not yet provide automated OCPI endpoints and instead supply data via downloadable static files. These require manual processes to obtain and update.
+
+### Motor Fuels Group (GB-MFG)
+
+- **Data Format**: JSON file (OCPI-like structure)
+- **Acquisition**: Request from Customer Care (<CustomerCare@motorfuelgroup.com>)
+- **Storage**: Place file in `data/downloaded/`, preprocess with `preprocess_mfg_locations.py`, then move to `data/static/GB-MFG_locations.json`
+- **Configuration**: Uses `file://` URL scheme in `cpo_overrides.yml`
+- **Update Frequency**: Manual - request new file as needed
+
+### Zest (GB-ZST)
+
+- **Data Format**: JSON file (OCPI-like structure)
+- **Acquisition**: Request from Zest Support
+- **Storage**: Place file in `data/downloaded/`, copy/rename to `data/static/GB-ZST_Locations.json`
+- **Configuration**: Uses `file://` URL scheme in `cpo_overrides.yml`
+- **Update Frequency**: Manual - request new file as needed
+
+**Note**: Static data sources bypass API fetching and caching logic. The pipeline reads directly from the file:// path specified in `cpo_overrides.yml`.
+
+## Known Issues
+
+### ev-smart (GB-EVS) - AMPECO API Unavailable
+
+- **Issue**: API endpoint returns 404 errors
+- **API**: `https://cp.ev-smart.co.uk/public-api/charge-points/v1.0`
+- **Status**: Missing endpoint or authentication credentials not provided
+- **Impact**: No data collection possible from ev-smart
+- **Workaround**: None available - requires CPO to provide working endpoint/credentials
+- **Recommendation**: Contact ev-smart support to obtain valid API access
+
+### be.EV (believ) - Rate Limiting
+
+- **Issue**: Aggressive rate limiting on OCPI endpoint (429 Too Many Requests)
+- **Endpoint**: `https://ocpi.be-ev.co.uk/open/2.2.1/8INsTB0dPWp6FRW/locations/`
+- **Behavior**: Returns 429 immediately with no `Retry-After` header
+- **Impact**: No realistic prospect of collecting complete dataset
+- **Attempted Solutions**:
+  - Conservative throttling (5+ seconds per request)
+  - Exponential backoff with jitter
+  - Pagination with small page sizes
+- **Result**: Still triggers rate limiting after minimal requests
+- **Status**: Unresolved - CPO's rate limits are incompatible with bulk data collection
+- **Workaround**: None viable with current API configuration
+- **Recommendation**: Contact be.EV to request increased rate limits or bulk data export
+
+### GRIDSERVE (GB-GRD) - Authentication
+
+- **Issue**: Subscription key placeholder not replaced (shows `paste-your-key-here`)
+- **Cause**: Missing or invalid `GRIDSERVE_SUBSCRIPTION_KEY` in `secrets.yml`
+- **Solution**: Obtain subscription key from GRIDSERVE and add to `config/secrets.yml`
+
+## Future Enhancements
+
+### InstaVolt Token C Expiration Handling
+
+**Current Implementation**: Token C is acquired once via OCPI credential exchange and persisted indefinitely in `config/ocpi_credentials.yml`. The pipeline assumes Token C remains valid across runs.
+
+**Potential Issues**:
+1. **Token Expiration**: If InstaVolt expires Token C after a period (e.g., 90 days, 1 year), requests will begin failing with 401 Unauthorized
+2. **OCPI Version Deprecation**: If InstaVolt deprecates OCPI 2.1.1 and the stored credentials reference an unsupported version, endpoints may become unavailable
+
+**Planned Enhancements**:
+- **Automatic Re-registration**: Detect 401 errors on Token C usage and automatically trigger credential re-exchange using Token A
+- **Token Age Monitoring**: Log warnings when Token C exceeds a configurable age threshold (e.g., 60 days)
+- **Version Migration**: Implement automatic version upgrade negotiation when stored version is deprecated
+- **Token A Validation**: Before re-registration, verify Token A is still valid (may require separate out-of-band token refresh from InstaVolt)
+
+**Current Workaround**: If Token C expires:
+1. Contact InstaVolt support to obtain a new Token A
+2. Update `INSTAVOLT_TOKEN` in `config/secrets.yml`
+3. Manually delete `config/ocpi_credentials.yml`
+4. Re-run pipeline to trigger fresh credential exchange
+
+**Implementation Note**: The `--reset-instavolt-credentials` flag exists but currently raises an error explaining that Token A has been revoked (per OCPI spec). Future implementation should allow re-registration with a fresh Token A.
+
+### Additional Planned Enhancements
+
+- **Pagination Performance**: Parallel page fetching for CPOs with large datasets
+- **Differential Updates**: Track individual site/EVSE changes for more granular delta processing
+- **Data Validation**: Enhanced schema validation with OCPI specification compliance checks
+- **Retry Intelligence**: ML-based prediction of optimal retry timings for rate-limited endpoints
+- **Health Monitoring**: Automated alerting for stale data or failed CPO runs

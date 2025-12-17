@@ -8,6 +8,7 @@ import logging
 import random
 import time
 from typing import List, Optional, Dict, Any
+from email.utils import parsedate_to_datetime
 import requests
 
 logger = logging.getLogger("pagination")
@@ -27,6 +28,40 @@ def _compute_backoff(base: float, attempt: int, jitter: float = 0.3) -> float:
     b = base or 1.5
     return b * (attempt + 1) + random.uniform(0, jitter)
 
+def parse_retry_after(header_value: Optional[str], default_backoff: float = 30.0) -> float:
+    """
+    Parse Retry-After header per RFC 7231.
+    Supports both delay-seconds (integer) and HTTP-date formats.
+    
+    Args:
+        header_value: Value of Retry-After header (e.g., "27" or "Wed, 21 Oct 2015 07:28:00 GMT")
+        default_backoff: Fallback value if parsing fails
+        
+    Returns:
+        Sleep duration in seconds (float)
+    """
+    if not header_value:
+        return default_backoff
+    
+    # Try parsing as integer seconds first
+    try:
+        return float(header_value)
+    except ValueError:
+        pass
+    
+    # Try parsing as HTTP-date format
+    try:
+        retry_time = parsedate_to_datetime(header_value)
+        now = time.time()
+        # Convert to timestamp and compute delta
+        retry_timestamp = retry_time.timestamp()
+        delta = retry_timestamp - now
+        # Ensure non-negative and reasonable (cap at 5 minutes)
+        return max(1.0, min(delta, 300.0))
+    except (ValueError, TypeError, OverflowError) as e:
+        logger.warning(f"Failed to parse Retry-After header '{header_value}': {e}")
+        return default_backoff
+
 def fetch_paginated_locations(
     urls: List[str],
     session: requests.Session,
@@ -42,7 +77,7 @@ def fetch_paginated_locations(
 ) -> Optional[List[dict]]:
     """Perform offset-based pagination across provided URLs returning accumulated location dicts.
     Raises PaginationIncomplete if a page ultimately fails; caller decides error handling.
-    """
+    """    
     all_locations: List[dict] = []
     for url in urls:
         offset = 0
@@ -66,23 +101,31 @@ def fetch_paginated_locations(
                     preq = r.request
                     logger.debug(f"Outgoing request: {preq.method} {preq.url}")
                     logger.debug("Outgoing headers:\n" + "\n".join(f"  {k}: {v}" for k,v in preq.headers.items()))
+                    
                     if r.status_code == 429:
                         retry_after_hdr = r.headers.get("Retry-After")
-                        if retry_after_hdr:
-                            try:
-                                sleep_secs = float(retry_after_hdr)
-                            except ValueError:
-                                sleep_secs = _compute_backoff(backoff_base, attempt)
-                        else:
-                            sleep_secs = _compute_backoff(backoff_base, attempt)
-                        logger.warning(
-                            f"429 Too Many Requests (page {page_count} attempt {attempt+1}); sleeping {sleep_secs:.2f}s"
-                        )
+                        sleep_secs = parse_retry_after(retry_after_hdr, default_backoff=backoff_base or 30.0)
+                        
+                        # Enhanced logging for rate limits
+                        logger.warning(f"429 Rate Limit Hit (page {page_count}, attempt {attempt+1}/{retries+1})")
+                        logger.warning(f"  Retry-After header: {retry_after_hdr}")
+                        logger.warning(f"  Waiting {sleep_secs:.1f}s before retry")
+                        logger.debug(f"  Response headers: {dict(r.headers)}")
+                        logger.debug(f"  Response body (first 500 chars): {r.text[:500]}")
+                        
                         time.sleep(sleep_secs)
                         attempt += 1
                         continue
+                    
                     if r.status_code == 401:
                         logger.warning(f"401 Unauthorized body: {r.text[:300]}")
+                    
+                    # Log non-2xx responses for diagnostics
+                    if r.status_code >= 400:
+                        logger.debug(f"HTTP {r.status_code} response")
+                        logger.debug(f"  Response headers: {dict(r.headers)}")
+                        logger.debug(f"  Response body: {r.text[:1000]}")
+                    
                     r.raise_for_status()
                     data = r.json()
                     if isinstance(data, dict) and "data" in data:
