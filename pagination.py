@@ -170,3 +170,116 @@ def fetch_paginated_locations(
         return all_locations
     logger.error("Pagination: no URLs processed successfully")
     return None
+
+
+def fetch_ampeco_paginated(
+    session: requests.Session,
+    base_url: str,
+    retries: int = 3,
+    backoff_base: Optional[float] = None,
+    throttle_seconds: float = 0.0,
+    limit: Optional[int] = None
+) -> Optional[List[dict]]:
+    """
+    Fetch all pages from AMPECO API using page-based pagination.
+    
+    AMPECO uses Laravel-style pagination with:
+    - Response: {data: [...], links: {next: "url"}, meta: {...}}
+    - Follow links.next until it's null
+    
+    Args:
+        session: requests.Session with auth headers configured
+        base_url: Initial URL (e.g., .../locations/v1.0)
+        retries: Number of retry attempts per page
+        backoff_base: Base backoff duration for retries
+        throttle_seconds: Delay between successful page fetches
+        limit: Optional max records to fetch
+        
+    Returns:
+        List of all data items, or None if initial fetch fails
+        
+    Raises:
+        PaginationIncomplete: If pagination fails mid-stream
+    """
+    all_data = []
+    next_url = base_url
+    page_count = 0
+    
+    logger.info(f"AMPECO pagination starting at {base_url}")
+    
+    while next_url:
+        page_count += 1
+        attempt = 0
+        
+        while attempt <= retries:
+            try:
+                logger.info(f"Fetching AMPECO page {page_count}: {next_url}")
+                r = session.get(next_url, timeout=60)
+                
+                # Handle 429 rate limiting before raise_for_status
+                if r.status_code == 429:
+                    retry_after_hdr = r.headers.get("Retry-After")
+                    sleep_secs = parse_retry_after(retry_after_hdr, default_backoff=backoff_base or 30.0)
+                    logger.warning(
+                        f"429 Rate Limit Hit (AMPECO page {page_count}, attempt {attempt+1}/{retries+1})"
+                    )
+                    logger.warning(f"  Retry-After header: {retry_after_hdr}")
+                    logger.warning(f"  Calculated wait time: {sleep_secs:.1f}s")
+                    logger.warning(f"  Response headers: {dict(r.headers)}")
+                    logger.warning(f"  Response body: {r.text[:200]}")
+                    time.sleep(sleep_secs)
+                    attempt += 1
+                    continue
+                
+                # Log diagnostic info for non-2xx responses
+                if r.status_code >= 300:
+                    logger.warning(f"Non-2xx response: {r.status_code}")
+                    logger.warning(f"  Headers: {dict(r.headers)}")
+                    logger.warning(f"  Body excerpt: {r.text[:300]}")
+                
+                r.raise_for_status()
+                payload = r.json()
+                
+                # Extract data array
+                data_list = payload.get("data", [])
+                if not isinstance(data_list, list):
+                    raise DataEmptyError(f"AMPECO response 'data' is not a list: {type(data_list)}")
+                
+                all_data.extend(data_list)
+                logger.info(f"  Page {page_count}: fetched {len(data_list)} records (total: {len(all_data)})")
+                
+                # Check limit
+                if limit and len(all_data) >= limit:
+                    logger.info(f"Reached limit of {limit} records")
+                    return all_data[:limit]
+                
+                # Get next page URL from links.next
+                links = payload.get("links", {})
+                next_url = links.get("next")
+                
+                if next_url:
+                    logger.info(f"  Next page URL: {next_url}")
+                    if throttle_seconds > 0:
+                        time.sleep(throttle_seconds)
+                else:
+                    logger.info(f"  No more pages (links.next is null)")
+                
+                break  # Success - exit retry loop
+                
+            except Exception as e:
+                if attempt == retries:
+                    logger.error(
+                        f"AMPECO page {page_count} failed after {retries+1} attempts: {e}"
+                    )
+                    raise PaginationIncomplete(
+                        all_data, f"AMPECO pagination incomplete at page {page_count}: {e}"
+                    )
+                sleep_secs = _compute_backoff(backoff_base or 1.5, attempt, jitter=0.3)
+                logger.warning(
+                    f"  Attempt {attempt+1} failed for page {page_count}: {e}; sleeping {sleep_secs:.2f}s"
+                )
+                time.sleep(sleep_secs)
+                attempt += 1
+    
+    logger.info(f"AMPECO pagination complete: {len(all_data)} total records from {page_count} pages")
+    return all_data

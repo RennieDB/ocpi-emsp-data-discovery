@@ -117,6 +117,133 @@ def negotiate_versions(session: requests.Session, ocpi_base: str, req_headers: d
     req_headers.setdefault('OCPI-Version', target['version'])
     return [loc_url]
 
+
+# ---- AMPECO multi-endpoint fetch ----
+
+def fetch_ampeco_data(
+    ocpi_base: str,
+    headers: Optional[dict] = None,
+    timeout: int = 60,
+    retries: int = 2,
+    limit: Optional[int] = None,
+    throttle_seconds: float = 0.5,
+    backoff_base: float = 1.5,
+) -> Optional[List[dict]]:
+    """
+    Fetch AMPECO data from multiple endpoints and merge.
+    
+    AMPECO requires:
+    1. Fetch /locations/v1.0 - location data with public_charge_points_ids
+    2. Fetch /evses/v2.0 - EVSE data with connectors and chargePointId
+    3. Merge EVSEs into locations by matching chargePointId to public_charge_points_ids
+    
+    Args:
+        ocpi_base: Base URL (e.g., .../resources/locations/v1.0)
+        headers: Auth headers
+        timeout: Request timeout
+        retries: Retry attempts per page
+        limit: Optional limit on locations        throttle_seconds: Delay between page fetches
+        backoff_base: Base backoff for retries
+        
+    Returns:
+        List of location dicts with merged EVSE data
+    """
+    from pagination import fetch_ampeco_paginated
+    
+    session = requests.Session()
+    req_headers = DEFAULT_HEADERS.copy()
+    if headers:
+        req_headers.update(headers)
+    
+    # Set headers on the session so they're used for all requests
+    session.headers.update(req_headers)
+    
+    # Log headers (redact sensitive values)
+    safe_headers = {k: (f"Bearer {v.split()[-1][:8]}..." if k.lower() == "authorization" else v) 
+                   for k, v in req_headers.items()}
+    logger.info(f"AMPECO request headers: {safe_headers}")
+    
+    # Construct endpoint URLs
+    # ocpi_base might be .../locations/v1.0 or .../charge-points/v1.0
+    # We need to extract base and construct both endpoints
+    
+    base_path = ocpi_base.rsplit("/resources/", 1)[0] if "/resources/" in ocpi_base else ocpi_base.rsplit("/", 2)[0]
+    locations_url = f"{base_path}/resources/locations/v1.0"
+    evses_url = f"{base_path}/resources/evses/v2.0"
+    
+    logger.info(f"AMPECO fetch starting:")
+    logger.info(f"  Locations URL: {locations_url}")
+    logger.info(f"  EVSEs URL: {evses_url}")
+    
+    try:
+        # Fetch all locations
+        logger.info("Fetching AMPECO locations...")
+        locations = fetch_ampeco_paginated(
+            session,
+            locations_url,
+            retries=retries,
+            backoff_base=backoff_base,
+            throttle_seconds=throttle_seconds,
+            limit=limit
+        )
+        
+        if not locations:
+            logger.error("No locations returned from AMPECO")
+            return None
+        
+        logger.info(f"Fetched {len(locations)} locations")
+        
+        # Fetch all EVSEs
+        logger.info("Fetching AMPECO EVSEs...")
+        evses = fetch_ampeco_paginated(
+            session,
+            evses_url,
+            retries=retries,
+            backoff_base=backoff_base,
+            throttle_seconds=throttle_seconds,
+            limit=None  # Fetch all EVSEs
+        )
+        
+        if not evses:
+            logger.warning("No EVSEs returned from AMPECO - locations will have no EVSE data")
+            return locations
+        
+        logger.info(f"Fetched {len(evses)} EVSEs")
+        
+        # Build EVSE lookup by chargePointId
+        evse_by_cp_id = {}
+        for evse in evses:
+            cp_id = evse.get("chargePointId")
+            if cp_id:
+                if cp_id not in evse_by_cp_id:
+                    evse_by_cp_id[cp_id] = []
+                evse_by_cp_id[cp_id].append(evse)
+        
+        logger.info(f"Built EVSE lookup for {len(evse_by_cp_id)} charge points")
+        
+        # Merge EVSEs into locations
+        matched_count = 0
+        for location in locations:
+            # Get the list of EVSE IDs for this location
+            evse_ids = location.get("public_charge_points_ids", [])
+            location["_ampeco_evses"] = []  # Store merged EVSEs here
+            
+            # For each EVSE ID, look up the corresponding charge point
+            # Note: public_charge_points_ids contains chargePointId values
+            for cp_id in evse_ids:
+                if cp_id in evse_by_cp_id:
+                    location["_ampeco_evses"].extend(evse_by_cp_id[cp_id])
+                    matched_count += 1
+        
+        logger.info(f"Merged EVSEs into locations: {matched_count} matches")
+        
+        return locations
+        
+    except Exception as e:
+        logger.error(f"AMPECO fetch failed: {e}")
+        return None
+
+
 # ---- Public fetch function ----
 
 def fetch_ocpi_locations(
@@ -134,10 +261,11 @@ def fetch_ocpi_locations(
     throttle_seconds: float = 0.0,
     backoff_base: float = 0.0,
     propagate_version_error: bool = False,
-    instavolt_registration: bool = False,  # new flag
+    instavolt_registration: bool = False,  # new flag    
     reset_credentials: bool = False,       # new flag
 ) -> Optional[List[dict]]:
     urls = None  # ensure defined for later checks
+    
     # Check if this is a local file reference (file:// protocol or non-HTTP path ending in .json)
     is_local_file = (
         ocpi_base.startswith("file://") or 
@@ -150,6 +278,19 @@ def fetch_ocpi_locations(
         if limit is not None and isinstance(data, list):
             return data[:limit]
         return data
+    
+    # Route to AMPECO-specific handler if pagination_mode is "ampeco"
+    if pagination_mode == "ampeco":
+        logger.info("Routing to AMPECO multi-endpoint fetch")
+        return fetch_ampeco_data(
+            ocpi_base,
+            headers=headers,
+            timeout=timeout,
+            retries=retries,
+            limit=limit,
+            throttle_seconds=throttle_seconds,
+            backoff_base=backoff_base
+        )
     
     session = requests.Session()
     req_headers = DEFAULT_HEADERS.copy()

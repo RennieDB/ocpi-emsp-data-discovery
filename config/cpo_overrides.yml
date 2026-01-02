@@ -181,7 +181,6 @@ overrides:
     enable_pagination: true
     pagination_size: 1000
     notes: "Eco‑Movement Data API (OCPI 2.2) evyve feed. Add ECO_MOVEMENT_TOKEN_EVYVE to secrets.yml. Trailing slash required to avoid 301 redirect losing auth headers. https://developers.eco-movement.com/v2.2.1/reference/locations-pcpr-api"
-  
   # -----------------------------
   # ev-smart (UK) via AMPECO API
   # -----------------------------
@@ -189,16 +188,16 @@ overrides:
     operator_name: "ev-smart"
     operator_id: "GB*EVS"          # Verify the actual EV Roam party ID
     website: "https://www.ev-smart.co.uk/"
-    ocpi_base: "https://cp.ev-smart.co.uk/public-api/charge-points/v1.0"
+    ocpi_base: "https://cp.ev-smart.co.uk/public-api/resources/locations/v1.0"
     raw_url: true
     headers:
       Authorization: "Bearer {{SECRET:EVSMART_AMPECO_TOKEN}}"
       Accept: "application/json"
     enable_pagination: true
-    pagination_size: 100          # Adjust based on API limits (check AMPECO docs)
-    pagination_mode: "ampeco"     # Custom flag for AMPECO-specific pagination
+    pagination_size: 100          # AMPECO v1.0/v2.0 uses 100 per page
+    pagination_mode: "ampeco"     # Custom flag for AMPECO-specific multi-endpoint handling
     throttle_seconds: 0.5         # Be respectful to their API
-    notes: "ev-smart via AMPECO Public API v1.0. See https://developers.ampeco.com for full spec. Response format may differ from standard OCPI; requires custom normalisation."
+    notes: "ev-smart via AMPECO Public API. Fetches locations/v1.0 + evses/v2.0 and merges. Response format differs from standard OCPI; uses custom AMPECO normalisation. See https://developers.ampeco.com for full spec."
 
   # -----------------------------
   # evyve via Eco-Movement (UK)
@@ -278,11 +277,11 @@ overrides:
     operator_name: "GRIDSERVE"
     website: "https://www.gridserve.com/"
     operator_id: "GB*GRD"
-    ocpi_base: "https://api.gridserve.com/ocpi/v1"
+    ocpi_base: "https://api.gridserve.com/ocpi/v1/locations"
     # GRIDSERVE 'Open Data' requires a subscription key header.
     headers:
       ec-subscription-key: "{{SECRET:GRIDSERVE_SUBSCRIPTION_KEY}}"
-    notes: "Add your subscription key to the secrets file."
+    notes: "For API documentation see here https://www.gridserve.com/open-data-api-thank-you/ and note that the 'Open Data' API requires an ec-subscription-key header."
 
   # -----------------------------
   # InstaVolt (UK)

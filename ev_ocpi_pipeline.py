@@ -23,7 +23,7 @@ from regions import load_regions, apply_region_filter
 from fetch import fetch_ocpi_locations, FetchPaginationIncomplete as PaginationIncomplete, VersionsNegotiationError
 from pagination import PaginationIncomplete as CorePaginationIncomplete, DataEmptyError
 # Note: VersionsNegotiationError defined in fetch.py if needed for specialised handling
-from normalise import normalise_locations, derive_site_last_updated_from_children
+from normalise import normalise_locations, normalise_ampeco_locations, derive_site_last_updated_from_children
 from quality import log_data_quality
 from results import CPOResult, RunResult
 # Tesla temporary data source (until official OCPI feed available)
@@ -228,8 +228,7 @@ def process_single_cpo(cpo_row: dict, args, region_poly=None, secrets: Optional[
                 backoff_base=backoff_base,
                 propagate_version_error=False,
                 instavolt_registration=(cpo_id == "GB-INS" and ocpi_base.rstrip('/').endswith('/versions')),
-                reset_credentials=args.reset_instavolt_credentials if cpo_id == "GB-INS" else False,
-            )
+                reset_credentials=args.reset_instavolt_credentials if cpo_id == "GB-INS" else False,            )
             # ✅ ADD: Log result summary
             if locs:
                 logger.info(f"[{cpo_id}] fetch_ocpi_locations returned {len(locs) if isinstance(locs, list) else 'dict/unknown'} location(s)")
@@ -249,7 +248,14 @@ def process_single_cpo(cpo_row: dict, args, region_poly=None, secrets: Optional[
                 if isinstance(_v, list):
                     loc_list = _v
                     break
-        sites_df, evses_df, conns_df = normalise_locations(cpo_id, cpo_name, loc_list)
+        
+        # Route to AMPECO-specific normalizer if pagination_mode is "ampeco"
+        if pagination_mode == "ampeco":
+            logger.info(f"[{cpo_id}] Using AMPECO normalizer")
+            sites_df, evses_df, conns_df = normalise_ampeco_locations(cpo_id, cpo_name, loc_list)
+        else:
+            sites_df, evses_df, conns_df = normalise_locations(cpo_id, cpo_name, loc_list)
+        
         sites_df = derive_site_last_updated_from_children(sites_df, evses_df, conns_df)
         if region_poly:
             sites_df = apply_region_filter(sites_df, region_poly)
